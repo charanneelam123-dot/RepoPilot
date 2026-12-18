@@ -8,6 +8,10 @@
 
 Give RepoPilot a public GitHub issue URL, or a repository URL and a reproducible Python bug. It runs the original tests first. If they fail, a local language model proposes edits. You can inspect the diff, compare test output and decide whether to open a draft pull request.
 
+## What improved on 105 BugsInPy cases
+
+With the faulty lines already identified, Qwen matched 2 maintainer patches in the original run, 6 with failing tests and retries, and 9 with additional rules. Median latency rose from 2.75 to 6.11 seconds. [Inspect the paired results and limitations](BENCHMARK.md).
+
 ## Run locally
 
 Use Python 3.12, Docker with Linux containers and Ollama. From the repository root, activate a fresh virtual environment, then run

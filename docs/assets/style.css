@@ -3,3 +3,9 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.trace circle:last-child{display:none}}
 
 td summary{cursor:pointer;color:#384c68;font-size:13px}td pre{max-width:min(430px,72vw);min-height:0;font-size:13px;padding:12px;margin:8px 0;border-radius:6px}
+
+.versions{display:flex;gap:5px;flex-wrap:wrap;margin:20px 0 10px}
+.versions button{background:white;color:#384c68;border:1px solid #ced5e2;width:auto;margin:0;padding:10px 15px}
+.versions button[aria-pressed=true]{background:#2445da;color:white;border-color:#2445da}
+#protocol{font-size:14px;min-height:2.8em}
+@media(max-width:650px){.versions button{font-size:12px;padding:9px}}

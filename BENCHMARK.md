@@ -1,6 +1,40 @@
 # How often does a small model recover a maintainer's fix?
 
-Qwen reproduced two changes in 105 attempts. Llama reproduced none. Even with the faulty region marked, both models often returned a different, syntactically valid program. This is why RepoPilot makes a failing example and verification a prerequisite for human review.
+On the same 105 historical bugs, Qwen went from 2 to 6 reference matches with regression examples and a retry. Adding evidence-based rules brought the total to 9. The best configuration still missed 96 reference edits. Llama reproduced no fixes on its own in either round.
+
+## Paired rerun
+
+| Configuration | Original | Test-guided model | Model + rules | Median time, original → rerun | p95, rerun |
+|---|---:|---:|---:|---:|---:|
+| Qwen2.5-Coder 3B | 2/105 | 6/105 | 9/105 (8.57%) | 2.747 → 6.110 s | 13.552 s |
+| Llama 3.2 | 0/105 | 0/105 | 4/105 (3.81%) | 3.744 → 6.976 s | 22.910 s |
+
+Each number is a **full-file syntax-tree match** on one final proposal per case. The raw and hybrid columns reuse the same inference records. The exercise supplies the faulty location, so these figures cannot measure discovery or end-to-end issue resolution. Unchanged, malformed and empty proposals remain in the denominator.
+
+[Compare all results](https://charanneelam123-dot.github.io/RepoPilot/#results) · [Qwen traces](bench/qwen-v2.jsonl) · [Llama traces](bench/llama-v2.jsonl) · [Scoring code](bench/comparison.py)
+
+### What changed
+
+- Model digests, original files, case IDs and scoring stayed fixed. No weights were trained. The second round used source context and test excerpts from the historical regression test files at the fixing revisions. The corrected implementation was excluded from the prompts. Tests may directly reveal expected values, and some excerpts are truncated.
+- The new prompt uses plain code with a 136-token response limit. A malformed, empty or unchanged response gets one retry. Qwen used 157 recorded model calls and Llama used 153. Request times include retries, exclude scoring and Docker, and retain two Llama outliers over 200 seconds. An interrupted request was restarted at the last saved case and has no recorded timing.
+- [Rules](pilot/evidence.py) use test evidence such as command arguments or exception names. They activated on the same seven bugs for both models. The rules were developed after inspecting examples in this dataset. Treat the results as development scores. They do not estimate performance on unseen repositories.
+- Qwen lost its two original exact matches in the test-guided model-only run. The rules recovered those cases and added a platform delimiter fix. All four Llama matches came from rules. More context and retries increased median latency for both models.
+
+### Reproduce the comparison
+
+Run the one-command replay below for the saved experiment. To perform fresh inference after preparing the data, use new log files so the original traces stay intact.
+
+~~~sh
+python -m bench.enhance reports/data reports/qwen-new.jsonl qwen2.5-coder:3b
+python -m bench.enhance reports/data reports/llama-new.jsonl llama3.2
+python -m bench.comparison reports/data reports/qwen-new.jsonl reports/llama-new.jsonl
+~~~
+
+The comparison checks 105 unique cases per model and verifies the test excerpt and first prompt hashes before scoring. The [Docker replay](bench/controls.py) repeats the same seven behavioral probes separately from the full-file comparison. The [additional checks](bench/spotcheck.py) target new matches selected after scoring. These are diagnostic examples, not a second independent benchmark.
+
+## Original experiment
+
+In the first run Qwen reproduced two changes in 105 attempts. Llama reproduced none.
 
 [Explore the data](https://charanneelam123-dot.github.io/RepoPilot/#results) · [Raw predictions](bench/results.jsonl) · [File hashes](bench/manifest.json) · [Scorer](bench/score.py)
 

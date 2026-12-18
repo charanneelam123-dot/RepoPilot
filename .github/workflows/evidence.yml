@@ -36,7 +36,19 @@ jobs:
           git diff --exit-code -- docs/assets/metrics.json
       - name: Check seven isolated regressions in Docker
         run: python -m bench.behavior reports/data
+      - name: Check test context and paired scores
+        run: |
+          python -m bench.context reports/data
+          python -m bench.comparison reports/data
+          git diff --exit-code -- docs/assets/comparison.json
+      - name: Run original Docker probes on test-guided and hybrid proposals
+        run: python -m bench.controls reports/data
+      - name: Spot check additional matches against isolated cases
+        run: python -m bench.spotcheck reports/data
       - uses: actions/upload-artifact@v4
         with:
           name: behavioral-evidence
-          path: behavior.json
+          path: |
+            behavior.json
+            controls.json
+            spotcheck.json

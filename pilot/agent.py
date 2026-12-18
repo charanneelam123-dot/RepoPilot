@@ -30,6 +30,7 @@ class State(TypedDict, total=False):
     issue_url: str
     issue_updated: str | None
     focus: dict
+    inference: list
     prior: list
     plan: list
     snippets: dict
@@ -214,7 +215,7 @@ def plan(s):
 
 def generate(s):
     if (
-        s["before"]["code"] != 0
+        s["before"]["code"] not in (0, 5)
         or s["before"].get("truncated")
         or "test_repopilot_issue.py" in s["files"]
     ):
@@ -254,6 +255,7 @@ def baseline(s):
 
 
 def repair(s):
+    trace = []
     try:
         if s.get("focus") and not s.get("attempts"):
             task = s["focus"] | dict(
@@ -264,6 +266,7 @@ def repair(s):
             ) as c:
                 attempts = localized.solve(c, s["model"], **task)
             pred, reason = evidence.choose(task, attempts)
+            trace = [dict(method=reason, candidates=attempts, path=task["path"])]
             err = localized.check(task["source"], task["start"], task["old"], pred)
             if err:
                 raise ValueError(err)
@@ -273,10 +276,13 @@ def repair(s):
             )
         else:
             proposal = propose(s)
-        return apply_edits(s, proposal) | dict(status="test")
+        return apply_edits(s, proposal) | dict(
+            status="test", inference=s.get("inference", []) + trace
+        )
     except (ValueError, SyntaxError) as e:
         return dict(
             status="rejected",
+            inference=s.get("inference", []) + trace,
             attempts=s.get("attempts", []) + [dict(error=str(e)[:300])],
         )
 

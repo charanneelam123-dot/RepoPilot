@@ -23,7 +23,15 @@ def main():
             ["git", "-C", str(root), "checkout", "--detach", REV], check=True
         )
     expected = Path("bench/manifest.json").read_text()
-    for stage in ("archive", "score", "behavior"):
+    for stage in (
+        "archive",
+        "context",
+        "score",
+        "behavior",
+        "comparison",
+        "controls",
+        "spotcheck",
+    ):
         subprocess.run([sys.executable, "-m", "bench." + stage, str(root)], check=True)
         if stage == "archive" and Path("bench/manifest.json").read_text() != expected:
             Path("bench/manifest.json").write_text(expected)

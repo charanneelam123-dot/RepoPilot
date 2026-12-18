@@ -47,7 +47,7 @@ function render(r,live=false){
  current=r;el('approval').hidden=!live||r.status!=='review';set('filename',r.repo+' · '+r.sha.slice(0,8))
  step(r.status==='review'?4:-1,r.status.toUpperCase())
  set('code',r.diff||r.context.join('\n')||'No source available')
- set('output',[r.issue_url,r.issue,r.sha,r.diagnosis,r.retrieval,...r.plan,r.generated_test,...[r.before,r.after].filter(Boolean).map((t,i)=>(i?'AFTER':'BEFORE')+' · '+t.seconds+'s · exit '+t.code+'\n'+t.log)].filter(Boolean).join('\n\n'))
+ set('output',[r.issue_url,r.issue,r.sha,r.diagnosis,r.retrieval,...r.plan,r.generated_test,...[[r.original,'BASELINE'],[r.before,r.generated_test?'REPRODUCTION':'BEFORE'],[r.after,'AFTER']].filter(([t])=>t).map(([t,label])=>label+' · '+t.seconds+'s · exit '+t.code+'\n'+t.log)].filter(Boolean).join('\n\n'))
  const a=document.createElement('a');a.textContent='Download report';a.download=r.id+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(r,null,2)],{type:'application/json'}))
  el('output').prepend(a,'\n\n')
 }
@@ -83,22 +83,67 @@ if(local){
 }
 function node(tag,value){let x=document.createElement(tag);x.textContent=value;return x}
 function link(url,value){let a=node('a',value);a.href=url;return a}
-fetch('assets/metrics.json').then(r=>r.json()).then(({summary,rows})=>{
- for(const s of summary){
- const card=node('div','');card.append(node('h3',s.model),node('b',(s.outcomes['reference AST']||0)+' / '+s.n),node('span','Reference AST matches · '+s.median+'s median · '+s.p95+'s p95'))
- el('summary').append(card)}
- for(const o of new Set(rows.map(r=>r.outcome)))el('outcome').add(new Option(o,o))
- function draw(){
- const filtered=rows.filter(r=>(r.case+' '+r.file+' '+r.model).toLowerCase().includes(el('query').value.toLowerCase())&&(!el('outcome').value||r.outcome===el('outcome').value))
- set('count',filtered.length+' attempts');el('rows').replaceChildren()
- for(const r of filtered){
- const tr=node('tr',''),id=node('td',''),src=node('td','')
- id.append(link(r.dataset,r.case));id.title=r.file;src.append(link(r.source,'Commit ↗'))
- const peek=node('details',''),button=node('summary','View prediction')
- peek.append(button,node('pre',r.file+'\n'+(r.prediction||'No usable replacement')));src.append(peek)
- if(r.outcome==='reference AST')tr.className='match'
- tr.append(id,node('td',r.model),node('td',r.outcome),node('td',r.seconds+'s'),src)
- el('rows').append(tr)}
+async function dataset(path){
+ const res=await fetch('assets/'+path+'.json')
+ if(!res.ok)throw Error('Missing '+path)
+ return res.json()
+}
+async function benchmark(){
+ const base=await dataset('metrics')
+ const round=await dataset('comparison').catch(()=>null)
+ const baseline=new Map(base.rows.map(r=>[r.model+' '+r.case,r]))
+ const modes={
+  base:'Original prompt with a single attempt and no regression example.',
+  raw:'Same model weights. Each model saw a test excerpt and could retry once after a rejected edit.',
+  hybrid:'The agent can substitute an edit based on test evidence. The model-only tab separates the effect of those rules.'
  }
- el('query').oninput=draw;el('outcome').onchange=draw;draw()
-}).catch(()=>set('count','Evidence file unavailable'))
+ let rows=[]
+ function change(mode){
+  const summary=mode==='base'?base.summary:mode==='raw'?round.model_only:round.summary
+  rows=mode==='base'?base.rows:mode==='raw'?round.rows.map(r=>({...r,prediction:r.raw,outcome:r.raw_outcome,method:'model'})):round.rows
+  set('protocol',modes[mode])
+  document.querySelectorAll('[data-version]').forEach(b=>{
+   b.setAttribute('aria-pressed',String(b.dataset.version===mode))
+   b.disabled=!round&&b.dataset.version!=='base'
+  })
+  el('summary').replaceChildren()
+  for(const s of summary){
+   const card=node('div','')
+   const hits=s.outcomes['reference AST']||0
+   card.append(node('h3',s.model),node('b',hits+' / '+s.n),node('span','Reference AST matches · '+s.median+'s median · '+s.p95+'s p95'))
+   if(mode!=='base'){
+    const original=base.summary.find(b=>b.model===s.model)
+    const delta=hits-(original.outcomes['reference AST']||0)
+    card.append(node('small',(delta>0?'+':'')+delta+' matches compared with original'))
+   }
+   el('summary').append(card)
+  }
+  const prev=el('outcome').value
+  el('outcome').replaceChildren(new Option('All outcomes',''))
+  const outcomes=new Set(rows.map(r=>r.outcome))
+  for(const o of outcomes)el('outcome').add(new Option(o,o))
+  if(outcomes.has(prev))el('outcome').value=prev
+  draw()
+ }
+ function draw(){
+  const filtered=rows.filter(r=>(r.case+' '+r.file+' '+r.model).toLowerCase().includes(el('query').value.toLowerCase())&&(!el('outcome').value||r.outcome===el('outcome').value))
+  set('count',filtered.length+' results');el('rows').replaceChildren()
+  for(const r of filtered){
+   const tr=node('tr',''),id=node('td',''),src=node('td','')
+   id.append(link(r.dataset,r.case));id.title=r.file;src.append(link(r.source,'Commit ↗'))
+   const peek=node('details',''),button=node('summary','View prediction')
+   const baseRow=baseline.get(r.model+' '+r.case)
+   const header=r.calls?('Selected by '+r.method+' · '+r.calls+' model call'+(r.calls===1?'':'s')+'\nOriginal result: '+baseRow.outcome+'\n'):''
+   peek.append(button,node('pre',header+r.file+'\n'+(r.prediction||'No usable replacement')))
+   if(r.method&&r.method!=='model')peek.append(node('pre','Model output before rules\n'+(r.raw||'Empty')))
+   src.append(peek)
+   if(r.outcome==='reference AST')tr.className='match'
+   tr.append(id,node('td',r.model),node('td',r.outcome),node('td',r.seconds+'s'),src)
+   el('rows').append(tr)
+  }
+ }
+ el('query').oninput=draw;el('outcome').onchange=draw
+ document.querySelectorAll('[data-version]').forEach(b=>b.onclick=()=>change(b.dataset.version))
+ change(round?'hybrid':'base')
+}
+benchmark().catch(()=>set('count','Evidence file unavailable'))
