@@ -20,6 +20,25 @@ Each number is a **full-file syntax-tree match** on one final proposal per case.
 - [Rules](pilot/evidence.py) use test evidence such as command arguments or exception names. They activated on the same seven bugs for both models. The rules were developed after inspecting examples in this dataset. Treat the results as development scores. They do not estimate performance on unseen repositories.
 - Qwen lost its two original exact matches in the test-guided model-only run. The rules recovered those cases and added a platform delimiter fix. All four Llama matches came from rules. More context and retries increased median latency for both models.
 
+### What actually passed in Docker
+
+The [paired replay](https://github.com/charanneelam123-dot/RepoPilot/actions/runs/50295430369) checked the same seven isolated functions or blocks as the first experiment. Each original failed, and each upstream repair passed. We ran additional edge cases on every passing second-round candidate.
+
+| Configuration | Original seven probes | Seven probes plus edge cases |
+|---|---:|---:|
+| Qwen, original prompt | 2/7 | Not measured |
+| Llama, original prompt | 0/7 | Not measured |
+| Qwen, test-guided | 1/7 | 0/7 |
+| Llama, test-guided | 0/7 | 0/7 |
+| Qwen with rules | 5/7 | 4/7 |
+| Llama with rules | 5/7 | 4/7 |
+
+The model-only Qwen score improved across the 105 syntax comparisons but dropped on these seven behavioral probes. In pandas 76 the model caught overflow but dropped the existing TypeError handler. The rule preserved the old exceptions. For youtube-dl 11 the rule handled integer input but failed when given a float. Both are examples of a plausible patch passing a narrow test while leaving a real failure.
+
+The hybrid rows share the same rule edits on five passing probes. They are correlated. The remaining two cases, youtube-dl 28 and tqdm 7, failed the original checks.
+
+**Follow-up verification.** Seven additional cases were chosen after seeing Qwen's new matches. The [spot checks](bench/spotcheck.py) tested platform-specific path splitting, argument replacement, HTTP header case, file output, Unicode decoding, exception handling and a CLI option. All seven original cases failed. All seven upstream controls and all seven Qwen hybrid candidates passed. Together with the two existing checks, this gives targeted behavioral evidence for all nine of Qwen's matched edits. These fixtures use extracted code and lightweight stand-ins. None of these ratios measures the success rate of running 105 complete repositories. [Engineering test results](https://github.com/charanneelam123-dot/RepoPilot/actions/runs/50295430071) are tracked separately.
+
 ### Reproduce the comparison
 
 Run the one-command replay below for the saved experiment. To perform fresh inference after preparing the data, use new log files so the original traces stay intact.

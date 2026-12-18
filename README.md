@@ -10,7 +10,7 @@ Give RepoPilot a public GitHub issue URL, or a repository URL and a reproducible
 
 ## What improved on 105 BugsInPy cases
 
-With the faulty lines already identified, Qwen matched 2 maintainer patches in the original run, 6 with failing tests and retries, and 9 with additional rules. Median latency rose from 2.75 to 6.11 seconds. [Inspect the paired results and limitations](BENCHMARK.md).
+With the faulty lines already identified, Qwen matched 2 maintainer patches in the original run, 6 with failing tests and retries, and 9 with additional rules. Median latency rose from 2.75 to 6.11 seconds. The rule-assisted version passed five of seven isolated Docker probes, falling to four with extra edge cases. [Inspect the paired results and limitations](BENCHMARK.md).
 
 ## Run locally
 
@@ -67,6 +67,6 @@ The last command starts an MCP stdio server. Configure your client to use the vi
 
 ## Limits
 
-This first version targets small, trusted, public Python repositories using the standard library and pytest. No dependency installation, non-Python fixtures, private clones or cross-repository forks. A passing suite stops the run unless the issue contains a literal example that can reproduce the failure. Missing dependencies can prevent reproduction. The model sees limited context and can misdiagnose an issue.
+The local service targets small, trusted, public Python repositories using the standard library and pytest. No dependency installation, non-Python fixtures, private clones or cross-repository forks. A passing suite stops the run unless the issue contains a literal example that can reproduce the failure. Missing dependencies can prevent reproduction. The model sees limited context and can misdiagnose an issue.
 
 Treat model output and repository code as untrusted. Docker reduces exposure but is not a hostile-code security boundary. Use a disposable machine for unfamiliar code. Repository tests can falsify logs, hide failures or miss the reported problem. Check the evidence yourself and review any CI workflows that a branch push might trigger. Do not put sensitive data in issues or reports.
