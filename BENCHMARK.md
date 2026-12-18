@@ -2,11 +2,17 @@
 
 On the same 105 historical bugs, Qwen went from 2 to 6 reference matches with regression examples and a retry. Adding evidence-based rules brought the total to 9. The 3B configuration still missed 96 reference edits. Llama reproduced no fixes on its own in either round.
 
+## Scorer validation
+
+Run `python -m pytest -q bench/reference_checks.py` after preparing the archive and dataset in reports/data. Each of the 105 cases supplies the maintainer patch as a positive control and the unchanged buggy lines as a negative control. This tests patch placement and full-file syntax comparison only. It gives the scorer the answer and earns no agent credit. The project regression suites are separate.
+
+An earlier scorer rejected two known fixes. It read indentation from a blank line in httpie/4 and forced an exception handler into the wrong block in pandas/135. The corrected scorer uses the first nonblank line and retries the supplied indentation only on a syntax error. All saved predictions were rescored without regenerating edits.
+
 ## Separate interactive review
 
 Codex proposed one replacement per case from localized source and test excerpts during an interactive review. I froze [the 105 edits](bench/interactive.json) before scoring this batch. The session had prior exposure to earlier experiments on these cases, including some successful edits. This is a development-set comparison, outside the autonomous RepoPilot leaderboard. Generation was interactive and only scoring is reproducible.
 
-[Full-file replay](docs/assets/interactive.json) produced **47/105** matching syntax trees (44.76%), 57 different trees and one rejected edit. Different trees require behavioral tests. None of these counts measures how many original project suites passed. The seven original probes and seven post-hoc examples in CI are isolated fixtures.
+[Full-file replay](docs/assets/interactive.json) produced **47/105** matching syntax trees (44.76%), 58 different trees and no rejected edits. Different trees require behavioral tests. None of these counts measures how many original project suites passed. The seven original probes and seven post-hoc examples in CI are isolated fixtures.
 
 After preparing the archive, run `python -m bench.interactive reports/data`. The scorer checks the normalized proposal SHA-256 and rejects missing or duplicate cases.
 
@@ -88,8 +94,8 @@ In the first run Qwen reproduced two changes in 105 attempts. Llama reproduced n
 | Distinct historical bugs | 105 | 105 |
 | Trimmed replacement exactly matches | 2 | 0 |
 | Full module matches reference syntax tree | 2 (1.90%) | 0 |
-| Different syntax tree | 61 | 50 |
-| Rejected by edit or syntax checks | 24 | 38 |
+| Different syntax tree | 63 | 50 |
+| Rejected by edit or syntax checks | 22 | 38 |
 | Unchanged | 13 | 9 |
 | Empty or unusable response | 5 | 8 |
 | Median response | 2.747 s | 3.744 s |

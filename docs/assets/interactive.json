@@ -380,7 +380,7 @@
     "prediction": "\n        if 'host' not in [h.lower() for h in headers]:",
     "seconds": null,
     "exact": false,
-    "outcome": "rejected",
+    "outcome": "different AST",
     "source": "https://github.com/jakubroztocil/httpie/commit/040d981f00c3f6830b2d0db3daf3c64c080e96e3",
     "dataset": "https://github.com/soarsmu/BugsInPy/tree/11c5f1eea954a42132cfd06bf257766a7963e0fd/projects/httpie/bugs/4"
   },

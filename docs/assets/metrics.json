@@ -5,8 +5,8 @@
       "n": 105,
       "exact": 2,
       "outcomes": {
-        "rejected": 24,
-        "different AST": 61,
+        "rejected": 22,
+        "different AST": 63,
         "unchanged": 13,
         "empty": 5,
         "reference AST": 2
@@ -874,7 +874,7 @@
       "prediction": "                output.write(s)",
       "seconds": 2.004,
       "exact": false,
-      "outcome": "rejected",
+      "outcome": "different AST",
       "source": "https://github.com/cool-RR/PySnooper/commit/15555ed760000b049aff8fecc79d29339c1224c3",
       "dataset": "https://github.com/soarsmu/BugsInPy/tree/11c5f1eea954a42132cfd06bf257766a7963e0fd/projects/PySnooper/bugs/3"
     },
@@ -1050,7 +1050,7 @@
       "prediction": "            obj = json.load(file_handle, object_pairs_hook=OrderedDict)",
       "seconds": 2.051,
       "exact": false,
-      "outcome": "rejected",
+      "outcome": "different AST",
       "source": "https://github.com/cookiecutter/cookiecutter/commit/7f6804c4953a18386809f11faf4d86898570debc",
       "dataset": "https://github.com/soarsmu/BugsInPy/tree/11c5f1eea954a42132cfd06bf257766a7963e0fd/projects/cookiecutter/bugs/1"
     },

@@ -49,23 +49,31 @@ def attempt(item, src, ref, pred):
         return "empty"
     if pred.strip() == old.strip():
         return "unchanged"
-    padding = old[: len(old) - len(old.lstrip(" \t"))]
+    first = next(line for line in old.splitlines() if line.strip())
+    padding = first[: len(first) - len(first.lstrip(" \t"))]
     candidate = indent(dedent(pred.rstrip("\n")), padding)
     if candidate == old:
         return "unchanged"
     path = item["file"]
     s = {"context": [path], "files": {path: src}}
-    try:
-        with warnings.catch_warnings():
-            warnings.simplefilter("ignore")
-            fix = apply_edits(
-                s,
-                Proposal(
-                    diagnosis="Localized benchmark",
-                    edits=[dict(path=path, old=aligned, new=replace(candidate))],
-                ),
-            )
-    except (SyntaxError, ValueError):
+    # Preserve a deliberate scope change if aligning to the old block cannot parse.
+    for replacement in dict.fromkeys((candidate, pred.rstrip("\n"))):
+        try:
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore")
+                fix = apply_edits(
+                    s,
+                    Proposal(
+                        diagnosis="Localized benchmark",
+                        edits=[dict(path=path, old=aligned, new=replace(replacement))],
+                    ),
+                )
+        except SyntaxError:
+            continue
+        except ValueError:
+            return "rejected"
+        break
+    else:
         return "rejected"
     return "reference AST" if shape(fix["changes"][path]) == target else "different AST"
 

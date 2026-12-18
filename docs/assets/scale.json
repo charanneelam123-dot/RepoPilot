@@ -5,8 +5,8 @@
       "n": 105,
       "exact": 9,
       "outcomes": {
-        "rejected": 19,
-        "different AST": 71,
+        "rejected": 18,
+        "different AST": 72,
         "reference AST": 9,
         "unchanged": 6
       },
@@ -21,8 +21,8 @@
       "n": 105,
       "exact": 7,
       "outcomes": {
-        "rejected": 20,
-        "different AST": 71,
+        "rejected": 19,
+        "different AST": 72,
         "reference AST": 7,
         "unchanged": 7
       },
@@ -549,13 +549,13 @@
       "prediction": "if 'Host' not in headers:\n    headers['Host'] = url.netloc.split('@')[-1]",
       "seconds": 13.256,
       "exact": false,
-      "outcome": "rejected",
+      "outcome": "different AST",
       "source": "https://github.com/jakubroztocil/httpie/commit/040d981f00c3f6830b2d0db3daf3c64c080e96e3",
       "dataset": "https://github.com/soarsmu/BugsInPy/tree/11c5f1eea954a42132cfd06bf257766a7963e0fd/projects/httpie/bugs/4",
       "method": "model",
       "calls": 2,
       "raw": "if 'Host' not in headers:\n    headers['Host'] = url.netloc.split('@')[-1]",
-      "raw_outcome": "rejected"
+      "raw_outcome": "different AST"
     },
     {
       "case": "scrapy/32",
@@ -1615,8 +1615,8 @@
         "n": 105,
         "exact": 10,
         "outcomes": {
-          "rejected": 8,
-          "different AST": 84,
+          "rejected": 7,
+          "different AST": 85,
           "reference AST": 10,
           "unchanged": 3
         },
@@ -1631,8 +1631,8 @@
         "n": 105,
         "exact": 8,
         "outcomes": {
-          "rejected": 8,
-          "different AST": 86,
+          "rejected": 7,
+          "different AST": 87,
           "reference AST": 8,
           "unchanged": 3
         },
@@ -2159,13 +2159,13 @@
         "prediction": "if 'Host' not in headers:\n    headers['Host'] = url.netloc.split('@')[-1]",
         "seconds": 18.667,
         "exact": false,
-        "outcome": "rejected",
+        "outcome": "different AST",
         "source": "https://github.com/jakubroztocil/httpie/commit/040d981f00c3f6830b2d0db3daf3c64c080e96e3",
         "dataset": "https://github.com/soarsmu/BugsInPy/tree/11c5f1eea954a42132cfd06bf257766a7963e0fd/projects/httpie/bugs/4",
         "method": "model",
         "calls": 4,
         "raw": "if 'Host' not in headers:\n    headers['Host'] = url.netloc.split('@')[-1]",
-        "raw_outcome": "rejected"
+        "raw_outcome": "different AST"
       },
       {
         "case": "scrapy/32",
