@@ -6,7 +6,9 @@ from fastapi import FastAPI, HTTPException, Header
 from fastapi.responses import FileResponse
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 from pydantic import BaseModel, Field
-from . import agent, github
+from . import agent, github, memory
+import uuid
+from fastapi.staticfiles import StaticFiles
 
 app = FastAPI(title="RepoPilot")
 app.add_middleware(
@@ -29,7 +31,12 @@ class Approval(BaseModel):
 
 @app.get("/")
 def home():
-    return FileResponse(Path(__file__).with_name("index.html"))
+    return FileResponse(Path(__file__).parents[1] / "docs" / "index.html")
+
+
+@app.get("/walkthrough.mp4")
+def video():
+    return FileResponse(Path(__file__).parents[1] / "docs" / "walkthrough.mp4")
 
 
 @app.post("/runs")
@@ -72,8 +79,74 @@ def approve(key: str, data: Approval, x_review_key: str = Header()):
         url = github.publish(report)
     except Exception as e:
         report["status"] = "publication_uncertain"
+        memory.save(report)
         raise HTTPException(
             502, "Check GitHub for a partial branch before retrying. " + str(e)[:220]
         )
     report.update(status="published", pr=url)
+    memory.save(report)
     return dict(pr=url)
+
+
+jobs = {}
+
+
+@app.post("/jobs", status_code=202)
+def start(data: Request, x_pilot: str = Header()):
+    if x_pilot != "local":
+        raise HTTPException(403)
+    if not work.acquire(False):
+        raise HTTPException(429, "Workers busy")
+    key = uuid.uuid4().hex
+    task = dict(events=[], state="running")
+    with lock:
+        if len(jobs) >= 30:
+            expired = next(k for k, j in jobs.items() if j["state"] != "running")
+            jobs.pop(expired)
+        jobs[key] = task
+
+    def execute():
+        try:
+            r = agent.investigate(
+                data.url, data.issue, lambda events: task.update(events=events)
+            )
+            with lock:
+                if len(reports) >= 30:
+                    reports.pop(next(iter(reports)))
+                reports[r["id"]] = r
+            task.update(state="done", report=r)
+        except Exception as e:
+            task.update(state="error", error=str(e)[:450])
+        finally:
+            work.release()
+
+    threading.Thread(target=execute, daemon=True).start()
+    return dict(id=key)
+
+
+@app.get("/jobs/{key}")
+def poll(key: str, x_pilot: str = Header()):
+    if x_pilot != "local" or key not in jobs:
+        raise HTTPException(404)
+    return jobs[key]
+
+
+@app.get("/history")
+def history(x_pilot: str = Header()):
+    if x_pilot != "local":
+        raise HTTPException(403)
+    return memory.history()
+
+
+@app.get("/history/{key}")
+def previous(key: str, x_pilot: str = Header()):
+    if x_pilot != "local" or not (r := memory.read(key)):
+        raise HTTPException(404)
+    return r
+
+
+app.mount(
+    "/assets",
+    StaticFiles(directory=Path(__file__).parents[1] / "docs" / "assets"),
+    name="assets",
+)

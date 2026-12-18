@@ -1,0 +1,535 @@
+[
+  {
+    "case": "keras/39",
+    "fix": "1055cebc93393d13d3dbf449673779162e9c8bef9468e210e7fc7a950322675a",
+    "base": "0fd58eb72490283eded95f81f90e624359f02e6a5664b2bcd9f603e5aa46fde0"
+  },
+  {
+    "case": "pandas/115",
+    "fix": "8f9fec53111a4e0c48420612cd6b4c17d125205b4dea227ccd7caa593ef5e07a",
+    "base": "4d02f06a7b2abb08fe08a9fdc0d200dc77013da18a0c2419056867cc5331d3c0"
+  },
+  {
+    "case": "scrapy/37",
+    "fix": "81ffeb6c7831b64b4e0d4e8f0aac22c94d836dca5680f25e0e8acc1e8b32bf4b",
+    "base": "34116a3d981702613f84df0d38f8dd0792236a9df67d936cb0a23022bd7cfe52"
+  },
+  {
+    "case": "luigi/13",
+    "fix": "f95205b22097b2fb2828f72272a01014cdfe266a84cf9530797e275cad71cbb4",
+    "base": "9e70f33e1a0ad2c0f294f24898f456b12de6f105705fb1528208aeafb0629086"
+  },
+  {
+    "case": "youtube-dl/12",
+    "fix": "0d2b62113d5fe0414df094d3e52c5d4fa27ea5cda05c835583be261ecd591ca5",
+    "base": "9c009b1dd7c2d1d05f6abb2ff694ab2a908e0c234bd40b90ace319b30d60bbb5"
+  },
+  {
+    "case": "scrapy/20",
+    "fix": "18edfdba87e941f2720764eb4400a5cb896ea01c5e5a80468c35a68d07f38dc5",
+    "base": "3eddda4cf530c7aa751c1d9b605a5faede2335b03baa71c25675a43b82eb93c3"
+  },
+  {
+    "case": "fastapi/12",
+    "fix": "4f0cb5a049d58c2643648b9a48d39c35f00f527be3b05ee64e37147bcbd43b15",
+    "base": "c9c3f6c2fabef7c39afc476f38056cc7d91d812dcee80cead41247318e927538"
+  },
+  {
+    "case": "tornado/2",
+    "fix": "31e59fde0e6975bd1dac34759322afd4bc5631bb572280999e2695bd836a6dd7",
+    "base": "cf37a84a1687899b1881916dbc52b56d166374a8a8baaba02a228daf4eaff93a"
+  },
+  {
+    "case": "youtube-dl/10",
+    "fix": "8636d8381816a2cce3e56ef4c65e44f27d5ac4d45713005aedc39a2307c656cf",
+    "base": "134527e1083abae5741a6e29d58bc8399492d2cff0bee2503115e9a82d8e2620"
+  },
+  {
+    "case": "keras/7",
+    "fix": "dc363c2ca8002eaf29001b6d903f9f6cd863b252131c154ad6d29f5608e78567",
+    "base": "6b898cf0b79520a72d8bec97fd3d77a1472bf0d6c265e71a6d7e09e690df3022"
+  },
+  {
+    "case": "pandas/88",
+    "fix": "a407016da135f80ea702f9b6e2b33289859c4820c1fc45190489d45c7618b640",
+    "base": "7305faa9643e50b3b08f973842f9aa774152471ed96b5eb07f31d26e29fce55f"
+  },
+  {
+    "case": "sanic/4",
+    "fix": "e6e0d0ba241f9930ae6bdfca19e33edfde916b5eb00627e5e41385eb52261907",
+    "base": "d783b7e2851e90cf150dee25ce9a2997728a514aa995f7d995ff2e2273b9e7f6"
+  },
+  {
+    "case": "youtube-dl/28",
+    "fix": "82bb5a25ebcff9832d4e3a6fd4742723e69527e39fc51ad360e4f54df53b5078",
+    "base": "3554d592bad825b2dae17f088f0fa7d0811324d352794be8172fedbf9eadeefc"
+  },
+  {
+    "case": "matplotlib/28",
+    "fix": "4d73c4587d732d9abc7fa290806b38078661a34acf0a4e6414b644aeb3808b0c",
+    "base": "20b7bf8ae000d13bdb3f6b07dd341a6e1c283ba7370d77bb1de3ba02fc3787b2"
+  },
+  {
+    "case": "thefuck/19",
+    "fix": "35199ef12031540b3b54fc6612c59fda87436701d3cd94b911be9665092cd167",
+    "base": "5b6a315fae79b1ffa09ff50569270673fda7cb483b6a1f22a10486ca6f7588b6"
+  },
+  {
+    "case": "luigi/7",
+    "fix": "de55447a55e51deec66c7df45a9ae651bfe9d937ff0633b9638547c59442d9f3",
+    "base": "af3590f42ba85e06111a8d13b3e4b9f7c1615c8bd00ba61819384458c290fd11"
+  },
+  {
+    "case": "pandas/106",
+    "fix": "082db718f4295e3643602db8feca8ced99489152c975edb9595d3f5d24078913",
+    "base": "74046639e3727d6a7e17b75820624537c4cde8bdb8bb459c2b727ed64fef9372"
+  },
+  {
+    "case": "scrapy/35",
+    "fix": "755fd1c92f9855740828b7e285bb37174998006362d8a24b39a12448c9056432",
+    "base": "2a6aefc59e095275596d3a91d9d2398a3294be1b9d6b8d1baa4d6763a64b1bf5"
+  },
+  {
+    "case": "thefuck/32",
+    "fix": "c89281b4660fbd64abd9007dd649fdf88f63849314a796af58e6c3210dca2ca4",
+    "base": "d34fcf45876859ad0511438aa687968e533e32cc44414ad3560fc28d318fc147"
+  },
+  {
+    "case": "luigi/3",
+    "fix": "339ebf9c92cd3ea9c926658746157728baf95f8fc0d27d0a34c716a5fc2baf9e",
+    "base": "5d41cb8f71847f3ce05e55476f19b550ce21c486e64a442df61fcf06277d5aa0"
+  },
+  {
+    "case": "scrapy/21",
+    "fix": "801dde45283085af33e6f74d9e2cd8466515b1b873e81c3026a68db7baa6e831",
+    "base": "99b99a95f136583938e313c78bd6a5b1b2bfe814064414c49f215916737327a8"
+  },
+  {
+    "case": "luigi/19",
+    "fix": "085ceead744ed59059746a5e3f0bd8f6f557872d0db8531422b4994147df2dfa",
+    "base": "7dae9a4b54f0df32231ddc81aabc56e766f04d59c5754b591c8e2ab1e705bf51"
+  },
+  {
+    "case": "luigi/18",
+    "fix": "edb57a04161b16b2d926f077721b5b4f6294159a30a75f1f98900284565be701",
+    "base": "085ceead744ed59059746a5e3f0bd8f6f557872d0db8531422b4994147df2dfa"
+  },
+  {
+    "case": "pandas/151",
+    "fix": "ebb34ad75914f4cc419bed5071c61a8b38c1b2578fb31917ce477c2fdf1731bc",
+    "method": "reverse patch + Git blob prefix",
+    "base": "9036e31cfee83db1a063f94c08d8a20c01c992a9c3ba4a0283cc36b4c0623822"
+  },
+  {
+    "case": "pandas/61",
+    "fix": "f9d591c64d4bfb1fecb61debe0ba6ea7fde19d04b4481e72373ae4e6c6f00afc",
+    "base": "54ae0a70113893bb1dabf1b0f0ceb0abfc41e9ce9c9a2380da34363ebd635dad"
+  },
+  {
+    "case": "matplotlib/23",
+    "fix": "b88132bfd29b3fd5eec2d5e0daa4b574926da04fa5e8896533917c823fa1e8a2",
+    "base": "2f5abd345fa2673b98b3bfb38fb20fdf34b38409f57307376e6d0b22a47afc71"
+  },
+  {
+    "case": "thefuck/29",
+    "fix": "b49394c296c400909559fbe86d42fe3b7e94d58b8cdcf854d4078e5c39894cde",
+    "base": "b6eeeb7a9272c048a6969911634755013dde9aedd2080321dba652707a4df7f6"
+  },
+  {
+    "case": "tqdm/7",
+    "fix": "e5ff3ade9dbf6ace16987c3bfb06eafe77e3223d7f68129934bdbbb7ff94d256",
+    "base": "1ab4c5eba754112c94f465973614a5612e99ebce727d528a8451c9244334c65b"
+  },
+  {
+    "case": "pandas/116",
+    "fix": "06dc28c6a225a832860d306aaf5b937e3fe34a8f4a9b01fb27efd03d37b43a9e",
+    "base": "b5375fe3d69a93bf56f3d0ca7a075c3afad31b0cffb81c504ac78dc93b3f4707"
+  },
+  {
+    "case": "thefuck/21",
+    "fix": "2c930fbeb126c525ba32f7868b084ec460c2f4a023ed07e0c0940b18483c670b",
+    "base": "7c916835c99c11c04309893f9897eadad4640d4852a035ba5fca9e1f09f2f5a1"
+  },
+  {
+    "case": "black/4",
+    "fix": "85d85692127c50e6aae405e3ca86a59f395225a04deef259e1a427f552afecd0",
+    "base": "27cf595a1e2123db23bf106f5be08d161485bc0760a9a1a8b043eb2ca9c7b4bd"
+  },
+  {
+    "case": "youtube-dl/11",
+    "fix": "6188f91ef3c8034d0ae2b77def0bfbcb31940648ecaba06f03cb8be20b41cf53",
+    "base": "83b54c3c5e5829be05cf538d9faf554bd9b80c292b065d86e1668b9b7ffc4477"
+  },
+  {
+    "case": "pandas/126",
+    "fix": "be6b6c1a36041da901c60fb1fc1c9a7d39a95ea776c3bb1bb7ab0a6516af02b9",
+    "method": "reverse patch + Git blob prefix",
+    "base": "2dc0d7c827d437dc2592518d833089cc40e147353fb89357f0cb0e20229e7f82"
+  },
+  {
+    "case": "youtube-dl/15",
+    "fix": "1e31b59f1dfff70f1a18abd3d3345a6b2558a86b2248367d3cd7c10da4aa84bc",
+    "base": "2e7f581fcb2ed1547de47cbc93e0a4e97376fc3fce0352ccb37de6b090a525c4"
+  },
+  {
+    "case": "httpie/4",
+    "fix": "2b0b74fc797a8716f5020024b4f6dc88c343e99b70db93daa298201f323cd153",
+    "base": "ea94fc1b01a56fe1630ef24af396d97ad536b9b98c7f301acea23eeb8111ab39"
+  },
+  {
+    "case": "scrapy/32",
+    "fix": "5c6621a2f2d2c9e9d6a155dd73c4ba659e781c8ea1d65e2976a20a4a522abc7a",
+    "base": "35a544fe84525e64f6031db619cf467be51146b1795d842d3a95600f58b0fc76"
+  },
+  {
+    "case": "pandas/64",
+    "fix": "aedf1b3f95c040a16ae19db633cd7bc58f24e27a0c57ba2671139f70318c090d",
+    "base": "6c74f9fc2101fb62f51bf00b8a61e654af528d5eeb516eea7cb7e1c0be14061e"
+  },
+  {
+    "case": "keras/6",
+    "fix": "a31204f2c6b28b9b1cd1de84d75dc274854c4c3e4d3f5fac5aed6350060c1e4d",
+    "base": "5388247a30b9aa1343d28ae69ed1e034717df7ecc9ea7679450ec67dd2938ae6"
+  },
+  {
+    "case": "cookiecutter/3",
+    "fix": "a7a2432107e8f6d6e75b2b110a8d9f773ff1f81eb3ee5255b65d1701531b6732",
+    "base": "05b13d1d0305c2277f46426ea1f2f84a64a3a8c28d3e94e6417e0e515a0f83e3"
+  },
+  {
+    "case": "luigi/28",
+    "fix": "06e5d489bc303f5cc8eb559b103c42e516568117723a7f2d863b5c9c3846085c",
+    "base": "a3d3098c80168d30ef26b52ba1f8b5b3c3b7b838671f4d3ed5fb165f3a9c860c"
+  },
+  {
+    "case": "scrapy/2",
+    "fix": "c8cf1ea104a1cfbad125a73c984a951caf77288cee137f653909c1ca7c2c0362",
+    "base": "33d1dbfc6232d84ed98bbf5a73121e3c3f163ff9ecd20238186ce5ae3fca5e15"
+  },
+  {
+    "case": "scrapy/18",
+    "fix": "ba23338d8bf2035897aef94148b2ab4fe877a4a663647835db623a760026b6d0",
+    "base": "23f464888c36c4d06de5f3bfa8bc5adf0ebe8eac94d01af3e86f820f0153e6e4"
+  },
+  {
+    "case": "scrapy/29",
+    "fix": "bbdba6017349cd6ad383753d7e64fa2a1c38d17c79e88873290fdb28e467a4fc",
+    "base": "86116bbcaaf21adee0a99caffdb9fc28dac4fd22264de8fb7411391b43684a11"
+  },
+  {
+    "case": "keras/38",
+    "fix": "477ad439cd52121ac3125ea86fd6274d2ea373238371dfff95415e2f8604dbba",
+    "base": "4f698dfce9396155c2a18e7c27f1bd8e79ef9a4f374be7ba41161feb661db622"
+  },
+  {
+    "case": "youtube-dl/26",
+    "fix": "961a35bdef9ee46864e7789ace2a3563ce6eea7d83dda7ca7f4624f56a5e98b3",
+    "base": "08e47cbf378b6b73cb38f77f5263a0526ea6282b3d84e7a76a0f92db2304908c"
+  },
+  {
+    "case": "pandas/50",
+    "fix": "419e82f2c1b2b7700af9e2660a6d84caf52123dd3068f16da1ef4705c4b1fecd",
+    "base": "8e37d533939e5fdb1cf7bb8a76fcb01d44c3ef78e9312c0d4c75d10f6fca8af3"
+  },
+  {
+    "case": "thefuck/2",
+    "fix": "3abb188fe1bbdc5b2760adba73d38e1b38f73ced7376f4d52debc79e0b53210a",
+    "base": "7bfcce58e8c5ba715b670571ba5cd62508215564343cd5df54bf707e924a0c58"
+  },
+  {
+    "case": "scrapy/40",
+    "fix": "c43277ad31bf45c2699f9592876eb5ae5cebb27adc37efc42da42d03c79a7e9b",
+    "base": "dd65fc1735add62b181f8f4f2a920b7bd5cda129b455e8ff51cb85dd3ff3b190"
+  },
+  {
+    "case": "youtube-dl/29",
+    "fix": "3554d592bad825b2dae17f088f0fa7d0811324d352794be8172fedbf9eadeefc",
+    "base": "bf5c6fa30dff0c7c0d6eedf4edf3b6784dcdd8e7323dc0c8236018d079da49c9"
+  },
+  {
+    "case": "thefuck/27",
+    "fix": "e99fb7ca4e7b60faf3cf2d645a66750489b5097decd1b72eecbf2c23297cd0a3",
+    "base": "f219bcf78672878dfdc668a9708cae1b4851611a427f3a69440edc163669f058"
+  },
+  {
+    "case": "luigi/30",
+    "fix": "60a256a5090bb4fb3edb08e1eefb002e537bea7d748de2bf0f8b5bd643dda2be",
+    "base": "7d3a99a33b3fe35b58da4130f6cab671c3a149a7b3f446bc239874b3c4d06b44"
+  },
+  {
+    "case": "thefuck/9",
+    "fix": "cabbd5b9dc3078fa9215b1df5e6f15d983d6f75c638cbcc8c88773363d7ddcf3",
+    "base": "30949db00882d2711f4fe4ad5078706a3daa62dcd1c4fe03481487be1cc7f470"
+  },
+  {
+    "case": "pandas/144",
+    "fix": "f435f37e079ec5bcb984f6278e2567c531a4d1c312eede476d597d192aaa12b2",
+    "base": "adda1b6748754b663c20625e6aae3e12dafcbcc2adadad311fa401acec4a6f20"
+  },
+  {
+    "case": "keras/45",
+    "fix": "7e6dab94e23f0bc516876d1c66deb713af30c2e9a1a5f7a11bb7caf19ebd0bf2",
+    "base": "80e8d23184cc23cea18ba4c1c3ee7c52ded6c2840423d7fab3997dcbcfe6e1d6"
+  },
+  {
+    "case": "pandas/56",
+    "fix": "033ee27b6885e90eb64d5a2b7c02d1501395752c84a40bc9afca13c0535cc92d",
+    "method": "reverse patch + Git blob prefix",
+    "base": "5515156b8d2d9b6811630aae317c0ff525ae8c80b0c38e6174690c3ca8917170"
+  },
+  {
+    "case": "luigi/31",
+    "fix": "30d2775ad05531dca33c6d587a15aa9e8d594220be60d191e52b830645e05e35",
+    "base": "d3bf40db6a2a71e5487589523348729449a21f5b511aadc3ffbc1ac205bafded"
+  },
+  {
+    "case": "luigi/22",
+    "fix": "67b37d099b0ec58c08a9ecb9e2d9b0fb7843eac0736d61a05763f0142f8c784c",
+    "base": "a9316dabd2a47dd851c8b39b7d5348bfcb35f764f361e22c13df26cfd1911a0d"
+  },
+  {
+    "case": "pandas/58",
+    "fix": "e05784efb3455785cfea0ae3e410540e8cadfac83169e59fc033213de59a84c9",
+    "base": "acbcdd7a90b28351cb62b39621f0c9d50d6a756218062e61c590386500ce1399"
+  },
+  {
+    "case": "pandas/96",
+    "fix": "557ebb05780ea200e24b15739aa23c5013d02441f6fce61eb377afbc2e6b2285",
+    "method": "reverse patch + Git blob prefix",
+    "base": "a28dc803cbc793d37be0bae76a80a9833b0fc58e7fdc5dc4c138e7990d2d72e3"
+  },
+  {
+    "case": "pandas/150",
+    "fix": "b87bbfd00a22964c1e40c0e5269753e2b3fa468050ea724df98c01bf85147086",
+    "method": "reverse patch + Git blob prefix",
+    "base": "ac95f44c6411ca0cfa48b7971e893779d538a18fddd6e9464d72adf7f4a33441"
+  },
+  {
+    "case": "pandas/117",
+    "fix": "94bd02c55867099952c8116c65d597d8b7c4bfa53ca78042d06c726ead622edf",
+    "base": "bce005a27127e605837c0d31f464e373aea0aa28d4b5749dbd34bafdfeb49080"
+  },
+  {
+    "case": "keras/4",
+    "fix": "30102df5051ac6e7fce9c48377b2ff8d9edbccf05d57de1d99220f361a788a1a",
+    "base": "ebbb4b05130439242e7f769d90c53d5b2826b89954cd2e4169f9528f8bfd8ed3"
+  },
+  {
+    "case": "tqdm/4",
+    "fix": "d9534a4b6ed568ab50ebbc989ea8575ff621b8defe1b5dfd102f5a7f42f998df",
+    "base": "62fff8cc0cbb11126dc7ef734e8fba4e67d1b9272d449b8203aaddaccd354a58"
+  },
+  {
+    "case": "tqdm/6",
+    "fix": "c4e471809936be5e63768d6c480148403d6cd18e18c6052006af41fe1a5b2438",
+    "base": "f01312f7c421b308675812d9cabe5e7efce09eac5aae0474cae0b7d5154b90c4"
+  },
+  {
+    "case": "ansible/15",
+    "fix": "cc847af1917f7923acbad5fbd6f1ce324fdcc2ba9e367c1c72d2a9c448ece22b",
+    "base": "469dbef386fd6f605622961b58e0d07b90f244bd793cc04fdb79d87e72950d16"
+  },
+  {
+    "case": "pandas/59",
+    "fix": "a8651c901d4c14ec53808f9c02e38c05e1ce57fd0c7fa2e34cd03932a02543bc",
+    "base": "815fe8a6d51ba5a313457e3c7ccb35a7b40dd834ef0268293a5bd1347a2673a1"
+  },
+  {
+    "case": "tornado/11",
+    "fix": "9d6aa2c51448b6c14393588dcf0f6a325b7d94e0b7bbc39be106210fea79e76e",
+    "base": "26902e6e5489cd68e699074100754e61359fb247e597e5833d133ee4ab165650"
+  },
+  {
+    "case": "pandas/10",
+    "fix": "7d61c0b30f8922ca74cbadd4b3b8391e42ea79c15ff289ce880f1f720864f576",
+    "base": "be4cf18cdca7099a5df4b0f9bfafe688d9f7a27888bd2e270b6934d652f97f0c"
+  },
+  {
+    "case": "matplotlib/30",
+    "fix": "3f6930997f3ca692f678a8299e51528d51321392804b4ebae2b46e2e82682c6c",
+    "base": "eeccac37c92a25417553c588290291e2905b08201d97b560b1e49cf3df17b5e8"
+  },
+  {
+    "case": "pandas/143",
+    "fix": "9ccce64895aee6b7bc1de7f29258bd4b5a902794bc26db239a5d620969744238",
+    "base": "bc28124f4dffbe716a2c9945073a45cdca11d360040c1406e44b9cfa105e507e"
+  },
+  {
+    "case": "luigi/24",
+    "fix": "b69aa821fb79c82ac843ee3c220fd61eec4e7dfc5da17c66dd2603c14fa89f96",
+    "base": "45b1b1e4916411a5fa953411e6b0cf338cc4ed9f818baa0671e0b0f611a21ab9"
+  },
+  {
+    "case": "pandas/63",
+    "fix": "9a20c7db38e6e10e4814e7c47e29b31d20c8c145f77b473294f6fffb2b24d1ce",
+    "base": "8febc3679f57647c5072480ff2bcc8aa7eed2ea709123710a772997bd45d12a7"
+  },
+  {
+    "case": "pandas/76",
+    "fix": "690f8b53614167aa8f8c1dec4112b02f5f819bcb2d1aee5c31df24082dfcd573",
+    "base": "a8c353936f4d339fda2a1ae676bb0cb35629b48917de6293c2e5b807ef51f850"
+  },
+  {
+    "case": "luigi/15",
+    "fix": "262f5abed7d77c3daa9815ae78504414978faba240bec6fdc9cfac6ddac0ee8d",
+    "base": "0a5816689520dc673c619a069ad8b444c8d58c2f2d40f2d6f3d911120b30f7b4"
+  },
+  {
+    "case": "fastapi/6",
+    "fix": "8addbe5e878c2d5e96a9a51a4ef4b3889c3b3447ab33079704cfbcddec8d5571",
+    "base": "44a5977816470b227430c36789b75a19e84aa46581442ec93f7592659d0c2eb5"
+  },
+  {
+    "case": "luigi/17",
+    "fix": "b7ea28797a166598db15920298dc35083b8a6316a6d9643927f18dd920e71295",
+    "base": "ec7d2a9a87c534bf91c32fddb68148394bc2b29a26c1e3891f39404c7a3c6d93"
+  },
+  {
+    "case": "PySnooper/3",
+    "fix": "188d29b6ae6c9971e80d1935b65a376ab351daa286c597f1b6e6bccb6e8b0c4b",
+    "base": "dfcdc4d446cd61a10721dc7691821c24cdf029af4b4ee7aff59a7fc07fd94d77"
+  },
+  {
+    "case": "pandas/135",
+    "fix": "4c488c24b2409e816bef0b3df4c05662fa6aea6d52b764c4efc762f444fb2ddb",
+    "method": "reverse patch + Git blob prefix",
+    "base": "cb4967ee2361d599739dd224c8eeb234634b4ed55b20ec6ac12e634a988cf2b5"
+  },
+  {
+    "case": "pandas/11",
+    "fix": "12300b59ba5d7b8282fa61b887b7951b59cd8e7a0b70c3a0a0d99a6597440f23",
+    "base": "430b914e8b6e771a696d70da992fdfd7ed1dd260b0b4387df220cc74f7e4b028"
+  },
+  {
+    "case": "youtube-dl/8",
+    "fix": "83a0cb1990102626d54f2e634c4e529efe5f3e2d542408d68e836a7912050957",
+    "base": "879e23733ef5fcc310b8dc67dd73a219340e61768095aa89ef1692329002aa19"
+  },
+  {
+    "case": "tornado/14",
+    "fix": "dfbeb219761aafce14f639baad5bac7936e176a60feed77fa432831f7decc124",
+    "base": "d858c0efcc1db871081355d0466db2598cb09602387576be8d68dbcbf330d205"
+  },
+  {
+    "case": "keras/24",
+    "fix": "cce97735b16605b90296980b13d5e9e28edb89dc69f37cf22880da544ca2547d",
+    "base": "8906cdc79b3d2c095d4da94e896448e2cb0c82566a290605a165003a37619402"
+  },
+  {
+    "case": "scrapy/38",
+    "fix": "5276b171191b7b1981a66b9d8fd2ab03c292e7ab5dd14c24aa81058775889727",
+    "base": "25e4d03bca1ce19f0ec0b48d3be64e26a4afca65241b2514c94bf3548ab84a8a"
+  },
+  {
+    "case": "pandas/69",
+    "fix": "5663462138c5454f0c84229bcb4ffaf9606f68bcf5b3002486ddd466da881120",
+    "base": "4862ecebeb2b30efd3db716aadee78dffeedde6523b4401b41740a682213ca11"
+  },
+  {
+    "case": "luigi/25",
+    "fix": "14f75e4b9f33203f555a06a6477c70fa481e7e09f36fb1bcc61bcc1e430e020d",
+    "base": "37fd98590c3d8cd7eae7ff788a460a5079b406884c13093386b53aaf05f87e84"
+  },
+  {
+    "case": "pandas/140",
+    "fix": "e9cd500aacee87618a4b3ddca1f3a6111ed476fb47bd11dca7111340d0737f65",
+    "method": "reverse patch + Git blob prefix",
+    "base": "6fa338ed8209d53e98f19c6ee10705d604c4d6d692cb2deb25fc1adf0683769a"
+  },
+  {
+    "case": "keras/14",
+    "fix": "4ff8fb249ad3f89f22828f8e588548e0bd968705f4a0e0493bf7dcbf16f156a2",
+    "base": "053b95c0f78b63ffedbfa4ab51b1899648f2df4bfec42e2f622005b5dc813725"
+  },
+  {
+    "case": "pandas/163",
+    "fix": "799834009e40076b89a1d8c59a17fa5d8f7d4a96ee02738e4a0ac3c0ff1e09e0",
+    "base": "6083c337905175cb9312b75bb743bacd4c82a449cac16032358d6ec43cb15ffd"
+  },
+  {
+    "case": "thefuck/22",
+    "fix": "22326913e59184e41d66ec6f3dff0951e53c648afa93c776fe2b0f6b9c99ff43",
+    "base": "1546a45638fadd7e44901090cea88b069a77dd19c06f0b6be4c3f0a5f23e25c6"
+  },
+  {
+    "case": "black/20",
+    "fix": "0d69b79a8352f3bf628057fd12e79b26c72144f780a4ca34ea0a57dbdf22d335",
+    "base": "af6d1c32ec24c25ae7be18a657df9392e1666b7961c45d596abbeaed52044cdc"
+  },
+  {
+    "case": "luigi/20",
+    "fix": "22fa6789d773027fee6b0f908341d08a112763ff91af332fff787d883b2eb547",
+    "base": "3a3ef57b1ec18e83498911ad1ce4e707bfbaefde2da765164c3b41ea6b465e30"
+  },
+  {
+    "case": "pandas/28",
+    "fix": "2a13283b506ceb3521024580d172e6583d988057f7100922145ca42ba3f2d497",
+    "base": "0704eed0faad05cedd24c9213337e8251452f17f170646d1de057f7a8793ec59"
+  },
+  {
+    "case": "cookiecutter/1",
+    "fix": "2b4dd2d26aa6db86413391bd678363b4d084b1aa0624a43afa6edd50e4b0c77e",
+    "base": "d2ddeb8d16a7fb13f2f71aa3e1b7ce50335ecb5198f6b4030c4a0151f8e96dea"
+  },
+  {
+    "case": "pandas/82",
+    "fix": "9474b113db4a6f1fa8bf0ed164beb9cf0522ba935dea441b8e5b8ab01758906b",
+    "method": "reverse patch + Git blob prefix",
+    "base": "e5211a3c63cb9d2ac625c66c22d8397bfe39066cc73527e32826285bb5276f8a"
+  },
+  {
+    "case": "spacy/4",
+    "fix": "43f44b558d3c47bcd8655980b2007cc26f2086fe068bf880de46f8d8b6527e5c",
+    "base": "a45867775c96d647ff541b7b49d1e4b9b1bb1d9e05977454cbaeb7200d6a6851"
+  },
+  {
+    "case": "pandas/48",
+    "fix": "01a8e87e448e3611f35fd58b8f8218ff0467c8a559c2d805253d7eec9fd4573a",
+    "base": "88a2063837833719663d301dd5bb23aa8b6adce8d09560321f5bce8c18f8298e"
+  },
+  {
+    "case": "matplotlib/26",
+    "fix": "b0873efa98f60ea57dea6f76bf1a23132dc0774ddafd1c37009265ca49732b6a",
+    "base": "9d8d7cbb777c811802b95683cdcdffe0739675762f182eee4f20aa613a8df10d"
+  },
+  {
+    "case": "matplotlib/3",
+    "fix": "a1e072d45196d4e45e25610f77616f990377ec1988d8ba59ea00cc71ce9ed795",
+    "base": "725cd905b3ce20811bb66699406faa0b237e6f109e05470f432371be34f8cac1"
+  },
+  {
+    "case": "pandas/33",
+    "fix": "572514e80618d36aca7ae87eac4b063e8a2da3d2211945db2453457d12b9efbe",
+    "base": "7d4bcaad0ffb3b8c357bdb6135793abdbc9535384fe00ac01379608f2f4ee78d"
+  },
+  {
+    "case": "youtube-dl/18",
+    "fix": "21b0b614e1f36eb8d254ebf8a82fe078bcfb68451e9415de97ee53e69984f96a",
+    "base": "b5739eea3678ebcb3d248929463c7d40f632bbc0e689763fbc9773271082e97b"
+  },
+  {
+    "case": "luigi/11",
+    "fix": "d61845bcc1f676884dd56cdba18b9c25efb1b794cdc81518c84432b88fb5ce50",
+    "base": "e95d95bd9a38806c005161325f1e67f82d6f542faba68ba65c5427c9a0513c06"
+  },
+  {
+    "case": "black/3",
+    "fix": "7c52be7ab3fb18c7cb476f65214826efe095f4f0562b46b532d7a8005f13d9fd",
+    "base": "39028a4006e67238efea16ffee98c8d72084741bcddc79440ce3e3285d2fe22d"
+  },
+  {
+    "case": "thefuck/4",
+    "fix": "01e741bd137a3b7251581ec5df2deb7dfdbc5fa9bfb1b81950105aae6eac1f1c",
+    "base": "320b6a8eccc79686c09e99d54d6a437550f1ed173a3a7c9f70bfff57cef02e46"
+  },
+  {
+    "case": "pandas/152",
+    "fix": "bcf1e5c3163eeb00a73ebf48ca2c8cc9e120c41ff5cd5263fc9233a7443aa480",
+    "base": "c93489d61e4b598c14b76faa732f4d17e279fed40cb4e35f42dbe00f1faf6d7d"
+  },
+  {
+    "case": "pandas/4",
+    "fix": "325bdb5464c7d8488853ba6933b0dc3fd7a308b473b3068b8c507e689bb369ba",
+    "base": "ff6dd8e67ff6034ded912facad27b62785e2ce1af0fb12c7bea1ab482f1a848d"
+  }
+]

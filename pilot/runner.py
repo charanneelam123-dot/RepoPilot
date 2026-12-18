@@ -10,6 +10,14 @@ import shutil
 def run(files):
     if not shutil.which("docker"):
         raise RuntimeError("Docker unavailable. No tests executed.")
+    for path in files:
+        if (
+            not path.endswith(".py")
+            or "\\" in path
+            or ":" in path
+            or any(n in ("", ".", "..") for n in path.split("/"))
+        ):
+            raise ValueError("Unsafe archive member")
     buf = io.BytesIO()
     with tarfile.open(fileobj=buf, mode="w") as t:
         for path, src in files.items():
@@ -51,9 +59,14 @@ def run(files):
 
     output = bytearray()
 
+    truncated = False
+
     def read():
+        nonlocal truncated
         while data := proc.stdout.read(4096):
             output.extend(data)
+            if len(output) > 24000:
+                truncated = True
             del output[:-24000]
 
     threading.Thread(target=feed, daemon=True).start()
@@ -68,6 +81,7 @@ def run(files):
     reader.join(3)
     return dict(
         code=code,
+        truncated=truncated,
         log=output.decode(errors="replace"),
         seconds=round(time.monotonic() - start, 2),
         image="repopilot-tests:1",

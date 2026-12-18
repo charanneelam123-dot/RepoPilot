@@ -2,6 +2,10 @@
 
 [![Repair checks](https://github.com/charanneelam123-dot/RepoPilot/actions/workflows/ci.yml/badge.svg)](https://github.com/charanneelam123-dot/RepoPilot/actions/workflows/ci.yml)
 
+[Try the interactive demo](https://charanneelam123-dot.github.io/RepoPilot/) | [Watch the walkthrough](https://charanneelam123-dot.github.io/RepoPilot/walkthrough.mp4) | [105-bug study](BENCHMARK.md) | [Architecture](ARCHITECTURE.md)
+
+![RepoPilot repair desk with the original failure and a proposed patch](docs/assets/preview.png)
+
 Give RepoPilot a public GitHub URL and a reproducible Python bug. It runs the original tests first. If they fail, a local language model proposes edits. You can inspect the diff, compare test output and decide whether to open a draft pull request.
 
 ## Run locally
@@ -25,11 +29,19 @@ Open [the repair desk](http://127.0.0.1:8000) or [API docs](http://127.0.0.1:800
 4. Reject ambiguous replacements, syntax errors and edits to recognized test paths. Re-run pytest on the changed snapshot. Only an originally failing run followed by the same reported test IDs all passing reaches review.
 5. Download the JSON report. It contains the issue, commit, dependency map, diagnosis when available, patch attempts, logs and review digest.
 
+## Follow a run
+
+The service streams LangGraph node completions into a job record. The browser polls that record for progress and offers a downloadable report. The planner scores symbols, local dependencies and prior review paths. For semantic reranking, install nomic-embed-text with Ollama and set REPOPILOT_EMBED=1 before starting the server. A failed embedding call falls back to lexical ranking.
+
+For an issue like `add(2,3) == 5`, the generator can turn an explicit example into a new temporary test if the original suite passes. Only a reproduced failure triggers repair. Check the [data flow and trust boundaries](ARCHITECTURE.md).
+
+The public site runs the three packaged examples with Pyodide in the browser. Only the local service can download repositories, run Ollama and Docker, or request a draft PR.
+
 ## Approval and GitHub writes
 
 Publishing is disabled by default. To enable it, provision REPOPILOT_REVIEW_KEY as a strong private review secret and REPOPILOT_GITHUB_TOKEN as a fine-grained token scoped to a repository you control with contents and pull request write permissions. Supply them through your local environment. Never commit them.
 
-Inspect the complete diff and logs before approving. The review key and exact report digest are required. RepoPilot checks the base SHA again, creates a new codex/repopilot-* branch and opens a draft PR. It never merges. A failed publication may leave a branch. Check GitHub before retrying. Only the last 30 reports remain available in memory and restarting clears them.
+Inspect the complete diff and logs before approving. The review key and exact report digest are required. RepoPilot checks the base SHA again, creates a new codex/repopilot-* branch and opens a draft PR. It never merges. A failed publication may leave a branch. Check GitHub before retrying. Approval is limited to 30 current in-memory reports. SQLite retains 100 local reports for inspection, including diffs and logs. Keep the reports directory private.
 
 ## Tests and MCP
 
@@ -45,6 +57,6 @@ The last command starts an MCP stdio server. Configure your client to use the vi
 
 ## Limits
 
-This first version targets small, trusted, public Python repositories using the standard library and pytest. No dependency installation, non-Python fixtures, private clones or cross-repository forks. A passing original suite stops the run. Missing dependencies can prevent reproduction. The model sees limited context and can misdiagnose an issue.
+This first version targets small, trusted, public Python repositories using the standard library and pytest. No dependency installation, non-Python fixtures, private clones or cross-repository forks. A passing suite stops the run unless the issue contains a literal example that can reproduce the failure. Missing dependencies can prevent reproduction. The model sees limited context and can misdiagnose an issue.
 
 Treat model output and repository code as untrusted. Docker reduces exposure but is not a hostile-code security boundary. Use a disposable machine for unfamiliar code. Repository tests can falsify logs, hide failures or miss the reported problem. Check the evidence yourself and review any CI workflows that a branch push might trigger. Do not put sensitive data in issues or reports.

@@ -1,0 +1,42 @@
+name: Historical regression replay
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['bench/results.jsonl','bench/behavior.py','.github/workflows/evidence.yml']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: soarsmu/BugsInPy
+          ref: 11c5f1eea954a42132cfd06bf257766a7963e0fd
+          path: reports/data
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - run: docker build -t repopilot-tests:1 .
+      - name: Fetch pinned source and check hashes
+        run: |
+          python -m bench.archive reports/data
+          git diff --exit-code -- bench/manifest.json
+      - name: Recompute full-file scores
+        run: |
+          python -m bench.score reports/data
+          git diff --exit-code -- docs/assets/metrics.json
+      - name: Check seven isolated regressions in Docker
+        run: python -m bench.behavior reports/data
+      - uses: actions/upload-artifact@v4
+        with:
+          name: behavioral-evidence
+          path: behavior.json
