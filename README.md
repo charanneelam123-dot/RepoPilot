@@ -33,7 +33,9 @@ Open [the repair desk](http://127.0.0.1:8000) or [API docs](http://127.0.0.1:800
 
 1. Fetch a snapshot of the default branch pinned to its commit SHA. Only Python files enter the test container. The loader limits compressed size to 8 MB, expanded size to 20 MB and individual Python files to 512 KB.
 2. Run pytest in a fresh non-root container with networking disabled, a read-only root filesystem, temporary scratch storage, no host mounts, one CPU, 512 MB memory and a 60-second timeout.
-3. Rank paths and imported modules using the issue and failure log. Pass excerpts from up to eight files to Ollama. LangGraph allows two attempts against the original snapshot.
+3. Rank paths and imported modules using the issue and failure log. Pass excerpts from up to eight files to Ollama. LangGraph allows up to four patch proposals against the original snapshot. Each unique valid patch runs in a fresh Docker container. RepoPilot compares pytest outcomes by test ID and sends the latest failed diff, remaining failures, repaired tests, regressions and traceback excerpts back to the model. Repeated diffs consume budget without running again. Incomplete logs and abnormal test exits stop verification. Only a clean run with the same test IDs reaches human review.
+
+   The historical 105-case leaderboard measures localized edits. It does not measure this interactive retry loop. The Docker integration test uses scripted model responses so the failure and recovery are reproducible.
 4. Reject ambiguous replacements, syntax errors and edits to recognized test paths. Re-run pytest on the changed snapshot. Only an originally failing run followed by the same reported test IDs all passing reaches review.
 5. Download the JSON report. It contains the issue, commit, dependency map, diagnosis when available, patch attempts, logs and review digest.
 

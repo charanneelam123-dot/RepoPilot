@@ -115,7 +115,7 @@ def test_missing_test(mock, monkeypatch):
         else dict(code=0, log="different.py::test_other PASSED"),
     )
     r = agent.investigate(URL, ISSUE)
-    assert r["status"] == "failed" and len(r["attempts"]) == 2
+    assert r["status"] == "failed" and len(r["attempts"]) == 1
 
 
 def test_retry(mock, monkeypatch):
@@ -151,3 +151,81 @@ def test_container(mock, monkeypatch):
 
 
 REAL_RUN = runner.run
+
+
+def test_regression_analysis():
+    old = dict(log="x.py::a PASSED\nx.py::b FAILED\nx.py::c PASSED")
+    new = dict(
+        log="x.py::a FAILED\nx.py::b PASSED\nE   assert 3 == 4\n" + "noise" * 500
+    )
+    analysis = agent.analyze(old, new)
+    assert analysis["regressions"] == ["x.py::a", "x.py::c"]
+    assert analysis["missing"] == ["x.py::c"]
+    assert analysis["fixed"] == ["x.py::b"]
+    assert "assert 3" in analysis["evidence"]
+
+
+def test_duplicate_budget(mock, monkeypatch):
+    calls = []
+
+    def fail(files):
+        calls.append(files)
+        return result(False)
+
+    monkeypatch.setattr(runner, "run", fail)
+    report = agent.investigate(URL, ISSUE)
+    assert len(report["attempts"]) == 4
+    assert len(calls) == 2
+    assert report["status"] == "rejected"
+    assert "Repeated" in report["attempts"][-1]["error"]
+
+
+@pytest.mark.parametrize(
+    "docker",
+    [
+        False,
+        pytest.param(
+            True,
+            marks=pytest.mark.skipif(
+                not os.getenv("PILOT_DOCKER_TEST"), reason="requires Docker"
+            ),
+        ),
+    ],
+)
+def test_revision_loop(mock, monkeypatch, docker):
+    if docker:
+        monkeypatch.setattr(runner, "run", REAL_RUN)
+    seen = []
+
+    def revise(url, **kwargs):
+        import httpx
+        import json
+
+        payload = json.loads(kwargs["json"]["prompt"].split("\n", 1)[1])
+        prev = payload["previous"]
+        seen.append(prev)
+        if len(seen) > 1:
+            assert prev["failures"]["remaining"] == ["test_calc.py::test_add"]
+            assert "+    return a+b" in prev["failed_patch"]
+            if docker:
+                assert "minus" in prev["traceback"]
+        edits = FIX.edits[:1] if len(seen) <= 2 else FIX.edits
+        if len(seen) == 3:
+            assert "Repeated" in prev["rejected"][0]
+        proposal = agent.Proposal(diagnosis="repair", edits=edits)
+        return httpx.Response(
+            200,
+            request=httpx.Request("POST", url),
+            json={"response": proposal.model_dump_json()},
+        )
+
+    monkeypatch.setattr(agent, "propose", REAL_PROPOSE)
+    monkeypatch.setattr(agent.httpx, "post", revise)
+    report = agent.investigate(URL, ISSUE)
+    assert report["status"] == "review"
+    assert len(seen) == 3
+    assert report["after"]["code"] == 0
+    assert report["attempts"][-1]["analysis"]["fixed"] == ["test_calc.py::test_add"]
+
+
+REAL_PROPOSE = agent.propose

@@ -47,7 +47,7 @@ function render(r,live=false){
  current=r;el('approval').hidden=!live||r.status!=='review';set('filename',r.repo+' · '+r.sha.slice(0,8))
  step(r.status==='review'?4:-1,r.status.toUpperCase())
  set('code',r.diff||r.context.join('\n')||'No source available')
- set('output',[r.issue_url,r.issue,r.sha,r.model,r.diagnosis,r.retrieval,...r.plan,r.generated_test,...[[r.original,'BASELINE'],[r.before,r.generated_test?'REPRODUCTION':'BEFORE'],[r.after,'AFTER']].filter(([t])=>t).map(([t,label])=>label+' · '+t.seconds+'s · exit '+t.code+'\n'+t.log)].filter(Boolean).join('\n\n'))
+ set('output',[r.issue_url,r.issue,r.sha,r.model,r.diagnosis,r.retrieval,...r.plan,...(r.attempts||[]).map((a,i)=>"Attempt "+(i+1)+"\n"+(a.error||[a.diff,JSON.stringify(a.analysis,null,2)].join("\n"))),r.generated_test,...[[r.original,'BASELINE'],[r.before,r.generated_test?'REPRODUCTION':'BEFORE'],[r.after,'AFTER']].filter(([t])=>t).map(([t,label])=>label+' · '+t.seconds+'s · exit '+t.code+'\n'+t.log)].filter(Boolean).join('\n\n'))
  const a=document.createElement('a');a.textContent='Download report';a.download=r.id+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(r,null,2)],{type:'application/json'}))
  el('output').prepend(a,'\n\n')
 }
