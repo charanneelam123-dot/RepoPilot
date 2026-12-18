@@ -28,7 +28,7 @@
 <section id="lab"><div class="sectionhead"><h2>Repair desk</h2><span class="tag" id="runtime">PYTHON · WEB WORKER</span></div>
 <div class="desk"><aside>
 <form id="job"><div id="sample"><label for="example">Choose a case</label><select id="example"><option value="0">01 &nbsp; Incorrect sum</option><option value="1">02 &nbsp; Shell command match</option><option value="2">03 &nbsp; Numeric input</option></select><p id="issue"></p><small id="details"></small></div>
-<div hidden id="local"><label>GitHub repository<input type="url" name="url" placeholder="https://github.com/org/repo"></label><label>Issue<textarea name="issue" minlength="5" maxlength="2000" placeholder="add(2,3) == 5"></textarea></label></div>
+<div hidden id="local"><label>GitHub repository or issue URL<input type="url" name="url" placeholder="https://github.com/org/repo"></label><label>Issue (optional with issue URL)<textarea name="issue" maxlength="2000" placeholder="add(2,3) == 5"></textarea></label></div>
 <button id="go">Run repair &nbsp; →</button></form>
 <ol id="steps"><li>Load source</li><li>Reproduce failure</li><li>Apply candidate</li><li>Verify &amp; review</li></ol>
 <div id="history" hidden><label>Run history<select id="saved"><option>Previous reports</option></select></label></div>

@@ -4,7 +4,8 @@ A public demo is served from GitHub Pages. The full service listens on localhost
 
 ~~~mermaid
 flowchart LR
-  A[FastAPI or MCP] --> B[Pin GitHub commit]
+  A[FastAPI or MCP] --> Intake[Issue URL or developer description]
+  Intake --> B[Pin GitHub commit]
   B --> C[Docker baseline]
   C --> D{Failing case?}
   D -- no --> E[Generate literal issue example]
@@ -12,7 +13,11 @@ flowchart LR
   F -- no --> G[Stop with report]
   F -- yes --> H[Planner]
   D -- yes --> H
-  H --> I[Ollama debugging agent]
+  H --> Focal{Unique location?}
+  Focal -- yes --> LLM[Local edit with failing test]
+  LLM --> Rules[Test evidence and syntax checks]
+  Rules --> J
+  Focal -- no --> I[Ollama debugging agent]
   I --> J[Validate unique edits]
   J --> K[Fresh Docker verifier]
   K -- failed, one retry left --> I

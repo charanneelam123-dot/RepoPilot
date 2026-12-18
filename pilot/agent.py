@@ -10,7 +10,7 @@ from pathlib import PurePosixPath
 import httpx
 from pydantic import BaseModel, Field
 from langgraph.graph import StateGraph, START, END
-from . import github, runner, memory, probes, index
+from . import github, runner, memory, probes, index, localized, evidence
 from .index import rank as rank
 import time
 
@@ -27,6 +27,9 @@ class Proposal(BaseModel):
 
 
 class State(TypedDict, total=False):
+    issue_url: str
+    issue_updated: str | None
+    focus: dict
     prior: list
     plan: list
     snippets: dict
@@ -138,10 +141,67 @@ def load(s):
     return github.snapshot(s["repo"]) | dict(prior=memory.prior(s["repo"]))
 
 
+def identify_region(files, issue, log):
+    """Use a reported file:line[-line] or the innermost Python traceback frame."""
+    pattern = r"(?<![\w./-])(?:/tmp/)?([\w./-]+\.py):([1-9]\d{0,6})(?:-([1-9]\d{0,6}))?"
+    locations = re.findall(pattern, issue) + list(reversed(re.findall(pattern, log)))
+    for path, a, b in locations:
+        if path not in files or not editable(path):
+            continue
+        lines = files[path].splitlines(keepends=True)
+        first, last = int(a) - 1, int(b or a)
+        if not first < last <= len(lines) or last - first > 15:
+            continue
+        old = "".join(lines[first:last]).rstrip("\r\n")
+        if not old.strip() or len(old) > 1500 or files[path].count(old) != 1:
+            continue
+        return dict(path=path, start=sum(map(len, lines[:first])), old=old)
+    return {}
+
+
+def test_context(s):
+    chunks = []
+    for case, status in outcomes(s["before"]).items():
+        if status != "FAILED":
+            continue
+        path, *parts = case.split("::")
+        if not parts or path not in s["files"] or editable(path):
+            continue
+        name = parts[-1].split("[")[0]
+        try:
+            module = ast.parse(s["files"][path])
+        except (SyntaxError, ValueError, RecursionError):
+            continue
+        for node in ast.walk(module):
+            if (
+                isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
+                and node.name == name
+            ):
+                start = min([d.lineno for d in node.decorator_list] + [node.lineno]) - 1
+                chunks.append(
+                    "\n".join(s["files"][path].splitlines()[start : node.end_lineno])
+                )
+                break
+        if len(chunks) >= 2:
+            break
+    return ("\n".join(chunks) + "\n# " + s["issue"].replace("\n", "\n# ")[:450])[:1800]
+
+
 def plan(s):
     b = s["before"]
     failed = [k for k, v in outcomes(b).items() if v == "FAILED"]
-    result = index.search(s["files"], s["issue"] + " " + b["log"][-1600:], s.get("prior", []))
+    result = index.search(
+        s["files"], s["issue"] + " " + b["log"][-1600:], s.get("prior", [])
+    )
+    focus = identify_region(s["files"], s["issue"], b["log"])
+    if focus:
+        path = focus["path"]
+        result["context"] = [path] + [k for k in result["context"] if k != path][:7]
+        result["snippets"] = {
+            k: result["snippets"].get(k, s["files"][k][:2400])
+            for k in result["context"]
+        }
+        result["focus"] = focus
     suspects = [k for k in result["context"] if editable(k)]
     return result | dict(
         plan=[
@@ -195,7 +255,25 @@ def baseline(s):
 
 def repair(s):
     try:
-        return apply_edits(s, propose(s)) | dict(status="test")
+        if s.get("focus") and not s.get("attempts"):
+            task = s["focus"] | dict(
+                source=s["files"][s["focus"]["path"]], test=test_context(s)
+            )
+            with httpx.Client(
+                base_url="http://127.0.0.1:11434", trust_env=False, timeout=240
+            ) as c:
+                attempts = localized.solve(c, s["model"], **task)
+            pred, reason = evidence.choose(task, attempts)
+            err = localized.check(task["source"], task["start"], task["old"], pred)
+            if err:
+                raise ValueError(err)
+            proposal = Proposal(
+                diagnosis=f"Investigate {task['path']} at the reported failure. Selected edit via {reason}.",
+                edits=[Edit(path=task["path"], old=task["old"], new=pred)],
+            )
+        else:
+            proposal = propose(s)
+        return apply_edits(s, proposal) | dict(status="test")
     except (ValueError, SyntaxError) as e:
         return dict(
             status="rejected",
@@ -251,8 +329,7 @@ def investigate(url, issue, progress=None):
     started = time.monotonic()
     s = dict(
         id=uuid.uuid4().hex,
-        repo=github.repo_name(url),
-        issue=issue,
+        **github.intake(url, issue),
         model=os.getenv("REPOPILOT_MODEL", "qwen2.5-coder:3b"),
     )
     events = []

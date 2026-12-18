@@ -21,7 +21,7 @@ work = threading.BoundedSemaphore(2)
 
 class Request(BaseModel):
     url: str = Field(max_length=250)
-    issue: str = Field(min_length=5, max_length=2000)
+    issue: str = Field(default="", max_length=2000)
 
 
 class Approval(BaseModel):

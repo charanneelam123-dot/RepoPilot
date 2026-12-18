@@ -15,6 +15,36 @@ def repo_name(url):
     return match[1]
 
 
+def intake(url, issue=""):
+    """Resolve exactly one public issue. Never follow URLs found in its text."""
+    match = re.fullmatch(
+        r"(https://github\.com/[^/]+/[^/]+)/issues/([1-9][0-9]{0,11})/?", url
+    )
+    if not match:
+        repo = repo_name(url)
+        if len(issue.strip()) < 5:
+            raise ValueError("Enter an issue description or paste a GitHub issue URL")
+        return dict(repo=repo, issue=issue.strip())
+    repo = repo_name(match[1])
+    endpoint = f"https://api.github.com/repos/{repo}/issues/{match[2]}"
+    result = (
+        httpx.get(endpoint, timeout=15, follow_redirects=False)
+        .raise_for_status()
+        .json()
+    )
+    if "pull_request" in result or result.get("number") != int(match[2]):
+        raise ValueError("Expected a GitHub issue, not a pull request")
+    text = result["title"] + "\n" + (result.get("body") or "")[:4000]
+    if issue.strip():
+        text += "\nDeveloper context:\n" + issue.strip()
+    return dict(
+        repo=repo,
+        issue=text,
+        issue_url=url.rstrip("/"),
+        issue_updated=result.get("updated_at"),
+    )
+
+
 def snapshot(name):
     api = "https://api.github.com/repos/" + name
     with httpx.Client(timeout=20) as c:
@@ -50,7 +80,7 @@ def snapshot(name):
                 or path in files
             ):
                 raise ValueError("Unsupported path or link")
-            if i.file_size > 150000:
+            if i.file_size > 512000:
                 raise ValueError("Python source too large")
             files[path] = z.read(i).decode("utf8")
     if not files:

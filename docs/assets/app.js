@@ -47,7 +47,7 @@ function render(r,live=false){
  current=r;el('approval').hidden=!live||r.status!=='review';set('filename',r.repo+' · '+r.sha.slice(0,8))
  step(r.status==='review'?4:-1,r.status.toUpperCase())
  set('code',r.diff||r.context.join('\n')||'No source available')
- set('output',[r.diagnosis,r.retrieval,...r.plan,r.generated_test,...[r.before,r.after].filter(Boolean).map((t,i)=>(i?'AFTER':'BEFORE')+' · '+t.seconds+'s · exit '+t.code+'\n'+t.log)].filter(Boolean).join('\n\n'))
+ set('output',[r.issue_url,r.issue,r.sha,r.diagnosis,r.retrieval,...r.plan,r.generated_test,...[r.before,r.after].filter(Boolean).map((t,i)=>(i?'AFTER':'BEFORE')+' · '+t.seconds+'s · exit '+t.code+'\n'+t.log)].filter(Boolean).join('\n\n'))
  const a=document.createElement('a');a.textContent='Download report';a.download=r.id+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(r,null,2)],{type:'application/json'}))
  el('output').prepend(a,'\n\n')
 }
@@ -76,9 +76,9 @@ el('approve').onclick=async()=>{
 }
 if(local){
  el('local').hidden=false;el('sample').hidden=true;set('mode','LOCAL');set('runtime','OLLAMA · DOCKER')
- set('filename','Repository');set('code','Enter a public GitHub URL and a reproducible issue.')
+ set('filename','Repository');set('code','Paste a public GitHub issue URL, or a repository with a description. Include file.py:42 for a known location.')
  set('note','Local review only. Inspect the entire patch and test logs before publishing. Previous runs are read-only.')
- el('local').querySelectorAll('input,textarea').forEach(x=>x.required=true)
+ el('local').querySelector('input').required=true
  historyList().catch(()=>set('output','Start FastAPI to load local runs.'))
 }
 function node(tag,value){let x=document.createElement(tag);x.textContent=value;return x}

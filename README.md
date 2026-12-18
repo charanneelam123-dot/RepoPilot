@@ -6,7 +6,7 @@
 
 ![RepoPilot repair desk with the original failure and a proposed patch](docs/assets/preview.png)
 
-Give RepoPilot a public GitHub URL and a reproducible Python bug. It runs the original tests first. If they fail, a local language model proposes edits. You can inspect the diff, compare test output and decide whether to open a draft pull request.
+Give RepoPilot a public GitHub issue URL, or a repository URL and a reproducible Python bug. It runs the original tests first. If they fail, a local language model proposes edits. You can inspect the diff, compare test output and decide whether to open a draft pull request.
 
 ## Run locally
 
@@ -23,11 +23,17 @@ Open [the repair desk](http://127.0.0.1:8000) or [API docs](http://127.0.0.1:800
 
 ## What happens on a run
 
-1. Fetch a snapshot of the default branch pinned to its commit SHA. Only Python files enter the test container. The loader limits compressed size to 8 MB, expanded size to 20 MB and individual Python files to 150 KB.
+1. Fetch a snapshot of the default branch pinned to its commit SHA. Only Python files enter the test container. The loader limits compressed size to 8 MB, expanded size to 20 MB and individual Python files to 512 KB.
 2. Run pytest in a fresh non-root container with networking disabled, a read-only root filesystem, temporary scratch storage, no host mounts, one CPU, 512 MB memory and a 60-second timeout.
 3. Rank paths and imported modules using the issue and failure log. Pass excerpts from up to eight files to Ollama. LangGraph allows two attempts against the original snapshot.
 4. Reject ambiguous replacements, syntax errors and edits to recognized test paths. Re-run pytest on the changed snapshot. Only an originally failing run followed by the same reported test IDs all passing reaches review.
 5. Download the JSON report. It contains the issue, commit, dependency map, diagnosis when available, patch attempts, logs and review digest.
+
+## From a GitHub issue to human review
+
+In the local desk, paste an issue link such as `https://github.com/owner/project/issues/123`. You may also paste the repository URL and supply the issue text. The API fetches the issue title and body, records its update time, and pins the current default branch to a commit SHA. It does not assume the bug still exists on that revision. A public issue does not authorize publication.
+
+If you know the location, include `package/module.py:42` or `package/module.py:42-45` in the description. Otherwise the planner can use a production traceback frame. For a unique region the local model receives the failing test excerpt and source. It gets one retry on malformed or unchanged output. Evidence-based edits can supplement the model proposal. If this path fails the workflow can try the general multi-file agent. All changes still require a passing Docker verification and an explicit human decision. The report includes the source SHA and issue URL when available.
 
 ## Follow a run
 
