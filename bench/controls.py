@@ -9,6 +9,7 @@ from .stress import stress
 from .score import get_pair
 from .run import cases, MODELS
 from .scale import LARGE
+from .interactive import LABEL
 
 
 def main(root):
@@ -21,6 +22,12 @@ def main(root):
     }
     fallback = json.loads(Path("docs/assets/scale.json").read_text())["fallback"]
     rows.update({(r["case"], r["model"]): r for r in fallback["rows"]})
+    rows.update(
+        {
+            (r["case"], LABEL): r
+            for r in json.loads(Path("docs/assets/interactive.json").read_text())
+        }
+    )
     report = {}
     for key in CASES:
         item = items[key]
@@ -31,9 +38,9 @@ def main(root):
         pos = sum(map(len, src.splitlines(keepends=True)[: item["line"] - 1]))
         old = item["old"]
         assert src[pos : pos + len(old)] == old
-        for model in (*MODELS, LARGE, "7B with 3B fallback"):
+        for model in (*MODELS, LARGE, "7B with 3B fallback", LABEL):
             r = rows[key, model]
-            for field in ("raw", "prediction"):
+            for field in ("prediction",) if model == LABEL else ("raw", "prediction"):
                 pred = r[field]
                 replacement = indent(
                     dedent(pred.rstrip("\n")), old[: len(old) - len(old.lstrip(" \t"))]

@@ -162,6 +162,7 @@ def main(root):
     rows = json.loads(Path("docs/assets/comparison.json").read_text())["rows"]
     rows += json.loads(Path("docs/assets/scale.json").read_text())["rows"]
     rows += json.loads(Path("docs/assets/scale.json").read_text())["fallback"]["rows"]
+    rows += json.loads(Path("docs/assets/interactive.json").read_text())
     results = {}
     for key in KEYS:
         item = items[key]
@@ -173,7 +174,10 @@ def main(root):
         old = item["old"]
         assert src[start : start + len(old)] == old
         for row in rows:
-            if row["case"] != key or row["outcome"] != "reference AST":
+            if row["case"] != key or (
+                row["outcome"] != "reference AST"
+                and row["model"] != "Codex interactive review"
+            ):
                 continue
             edit = indent(
                 dedent(row["prediction"].rstrip("\n")),

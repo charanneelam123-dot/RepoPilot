@@ -30,6 +30,7 @@ def main():
         "behavior",
         "comparison",
         "scale",
+        "interactive",
         "controls",
         "spotcheck",
     ):

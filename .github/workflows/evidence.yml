@@ -41,6 +41,8 @@ jobs:
           python -m bench.context reports/data
           python -m bench.comparison reports/data
           python -m bench.scale reports/data
+          python -m bench.interactive reports/data
+          git diff --exit-code -- docs/assets/interactive.json
           git diff --exit-code -- docs/assets/comparison.json docs/assets/scale.json
       - name: Run original Docker probes on test-guided and hybrid proposals
         run: python -m bench.controls reports/data

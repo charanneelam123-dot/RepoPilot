@@ -2,6 +2,14 @@
 
 On the same 105 historical bugs, Qwen went from 2 to 6 reference matches with regression examples and a retry. Adding evidence-based rules brought the total to 9. The 3B configuration still missed 96 reference edits. Llama reproduced no fixes on its own in either round.
 
+## Separate interactive review
+
+Codex proposed one replacement per case from localized source and test excerpts during an interactive review. I froze [the 105 edits](bench/interactive.json) before scoring this batch. The session had prior exposure to earlier experiments on these cases, including some successful edits. This is a development-set comparison, outside the autonomous RepoPilot leaderboard. Generation was interactive and only scoring is reproducible.
+
+[Full-file replay](docs/assets/interactive.json) produced **47/105** matching syntax trees (44.76%), 57 different trees and one rejected edit. Different trees require behavioral tests. None of these counts measures how many original project suites passed. The seven original probes and seven post-hoc examples in CI are isolated fixtures.
+
+After preparing the archive, run `python -m bench.interactive reports/data`. The scorer checks the normalized proposal SHA-256 and rejects missing or duplicate cases.
+
 ## Does a bigger model help?
 
 | Configuration | Model only | With rules | Recorded calls | Median | p95 |
