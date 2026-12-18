@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RepoPilot · Repair desk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ef;color:#182c28;font:16px/1.55 system-ui}header{background:#12352f;color:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center}strong{font-size:22px}small,label{font:600 12px monospace;letter-spacing:1px}header small{color:#b7ebbe}main{max-width:1060px;margin:7vh auto;padding:0 5%}h1{font:normal clamp(36px,6vw,64px)/1 Georgia;letter-spacing:-2px;margin:18px 0}p{color:#48635b}section,form{background:white;border:1px solid #d7dfd6;padding:clamp(16px,3vw,32px);border-radius:12px;margin:24px 0}input,textarea,button{font:inherit;padding:13px;border-radius:6px}input,textarea{width:100%;border:1px solid #bccbc5;margin:8px 0 20px}button{background:#155847;border:0;color:white;cursor:pointer;padding:12px 22px}button:disabled{opacity:.55}pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#c4f6d1;background:#122e28;padding:18px;border-radius:6px;max-height:460px;overflow:auto}a{color:#155847}summary{cursor:pointer}#msg{overflow-wrap:anywhere}h2{font:normal 30px Georgia}</style>
+<header><strong>⎇ &nbsp; RepoPilot</strong><small>LOCAL / PYTHON</small></header><main>
+<small>01 &nbsp; INVESTIGATE &nbsp; / &nbsp; 02 &nbsp; TEST &nbsp; / &nbsp; 03 &nbsp; REVIEW</small>
+<h1>From issue to tested patch.</h1>
+<p>Use a small public Python repository with a failing pytest case. Nothing is pushed during investigation.</p>
+<form id="job"><label>GITHUB REPOSITORY<input name="url" required type="url" placeholder="https://github.com/owner/project"></label>
+<label>WHAT WENT WRONG?<textarea name="issue" required minlength="5" rows="4" placeholder="Which test fails? What did you expect instead?"></textarea></label>
+<button>Investigate issue →</button> &nbsp; <a href="/docs">API reference</a></form>
+<p id="msg" role="status"></p>
+<section id="result" hidden><small id="status"></small><h2 id="title"></h2><p id="diagnosis"></p><pre id="diff"></pre>
+<details open><summary>Verification evidence</summary><pre id="logs"></pre></details>
+<a id="download" download="repopilot-report.json">Download full JSON report</a>
+<form id="publish" hidden><label>REVIEW KEY<input type="password" autocomplete="off" required></label><button>Approve this patch and open draft PR</button><p id="pr"></p></form></section>
+</main><script>
+const el=id=>document.getElementById(id);let report
+async function send(url,data,headers={}){let res=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','X-Pilot':'local',...headers},body:JSON.stringify(data)});let out=await res.json();if(!res.ok)throw Error(JSON.stringify(out.detail));return out}
+el('job').onsubmit=async e=>{e.preventDefault();let b=e.target.querySelector('button');b.disabled=true;el('result').hidden=true;el('msg').textContent='Investigating the repository and checking tests. Local inference may take a few minutes.'
+try{report=await send('/runs',Object.fromEntries(new FormData(e.target)));let r=report;el('msg').textContent='';el('result').hidden=false;el('status').textContent=r.status.toUpperCase()+' / '+r.sha.slice(0,10);el('title').textContent=r.repo;el('diagnosis').textContent=r.diagnosis||'No verified patch. Check the original test output.';el('diff').textContent=r.diff||r.context.join('\n');el('logs').textContent=[r.before,r.after].filter(Boolean).map((t,i)=>(i?'AFTER':'BEFORE')+' · exit '+t.code+' · '+t.seconds+'s\n'+t.log).join('\n\n');el('download').href=URL.createObjectURL(new Blob([JSON.stringify(r,null,2)],{type:'application/json'}));el('publish').hidden=r.status!=='review';el('pr').textContent='';el('publish').reset();el('result').scrollIntoView()}catch(err){el('msg').textContent=err.message}finally{b.disabled=false}}
+el('publish').onsubmit=async e=>{e.preventDefault();let r=report;if(!confirm('Create a public branch and draft pull request in '+r.repo+' for '+r.digest+'?'))return;try{let o=await send('/runs/'+r.id+'/approve',{digest:r.digest,approve:true},{'X-Review-Key':e.target.querySelector('input').value});el('pr').textContent=o.pr}catch(err){el('pr').textContent=err.message}finally{e.target.reset()}}
+</script></html>
