@@ -9,3 +9,8 @@ td summary{cursor:pointer;color:#384c68;font-size:13px}td pre{max-width:min(430p
 .versions button[aria-pressed=true]{background:#2445da;color:white;border-color:#2445da}
 #protocol{font-size:14px;min-height:2.8em}
 @media(max-width:650px){.versions button{font-size:12px;padding:9px}}
+
+#summary{grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
+.filters{flex-wrap:wrap;gap:12px}
+.filters input{min-width:160px;flex:1}
+@media(max-width:650px){.filters input{flex:1 0 100%}.filters select{width:100%;margin:0}}

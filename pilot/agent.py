@@ -331,12 +331,12 @@ for node in ["repair", "verify"]:
 workflow = graph.compile()
 
 
-def investigate(url, issue, progress=None):
+def investigate(url, issue, progress=None, *, model=""):
     started = time.monotonic()
     s = dict(
         id=uuid.uuid4().hex,
         **github.intake(url, issue),
-        model=os.getenv("REPOPILOT_MODEL", "qwen2.5-coder:3b"),
+        model=model or os.getenv("REPOPILOT_MODEL", "qwen2.5-coder:3b"),
     )
     events = []
     for update in workflow.stream(s, stream_mode="updates"):

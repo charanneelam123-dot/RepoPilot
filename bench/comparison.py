@@ -12,13 +12,13 @@ from pilot.evidence import choose
 LOGS = (Path("bench/qwen-v2.jsonl"), Path("bench/llama-v2.jsonl"))
 
 
-def predictions(root, logs=LOGS):
+def predictions(root, logs=LOGS, models=MODELS):
     tasks = dict(prepare(root))
     expected = {k for k in tasks}
     if len(expected) != 105:
         raise ValueError("Expected 105 unique bugs")
     candidates = []
-    for model, path in zip(MODELS, logs, strict=True):
+    for model, path in zip(models, logs, strict=True):
         rows = list(map(json.loads, path.read_text(encoding="utf8").splitlines()))
         if len(rows) != 105 or {r["case"] for r in rows} != expected:
             raise ValueError("Incomplete or duplicate cases")
@@ -52,7 +52,7 @@ def predictions(root, logs=LOGS):
     return candidates
 
 
-def compare(root, selected):
+def compare(root, selected, models=MODELS):
     refs = {x["case"]: x["new"].strip() for x in list(cases(root))[:105]}
 
     def score(rows):
@@ -82,7 +82,9 @@ def compare(root, selected):
             )
         )
     return dict(
-        summary=summarize(compiled), model_only=summarize(original), rows=compiled
+        summary=summarize(compiled, models),
+        model_only=summarize(original, models),
+        rows=compiled,
     )
 
 

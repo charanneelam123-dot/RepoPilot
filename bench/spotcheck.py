@@ -160,6 +160,8 @@ def main(root):
     items = {x["case"]: x for x in list(cases(root))[:105]}
     hashes = {r["case"]: r for r in json.loads(Path("bench/manifest.json").read_text())}
     rows = json.loads(Path("docs/assets/comparison.json").read_text())["rows"]
+    rows += json.loads(Path("docs/assets/scale.json").read_text())["rows"]
+    rows += json.loads(Path("docs/assets/scale.json").read_text())["fallback"]["rows"]
     results = {}
     for key in KEYS:
         item = items[key]

@@ -29,6 +29,7 @@ def main():
         "score",
         "behavior",
         "comparison",
+        "scale",
         "controls",
         "spotcheck",
     ):

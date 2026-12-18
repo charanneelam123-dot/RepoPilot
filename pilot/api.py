@@ -1,3 +1,4 @@
+from typing import Literal
 import os
 import secrets
 import threading
@@ -22,6 +23,7 @@ work = threading.BoundedSemaphore(2)
 class Request(BaseModel):
     url: str = Field(max_length=250)
     issue: str = Field(default="", max_length=2000)
+    model: Literal["", "qwen2.5-coder:7b", "qwen2.5-coder:3b", "llama3.2"] = ""
 
 
 class Approval(BaseModel):
@@ -46,7 +48,7 @@ def investigate(data: Request, x_pilot: str = Header()):
     if not work.acquire(False):
         raise HTTPException(429, "Both workers busy")
     try:
-        report = agent.investigate(data.url, data.issue)
+        report = agent.investigate(data.url, data.issue, model=data.model)
         with lock:
             if len(reports) >= 30:
                 reports.pop(next(iter(reports)))
@@ -108,7 +110,10 @@ def start(data: Request, x_pilot: str = Header()):
     def execute():
         try:
             r = agent.investigate(
-                data.url, data.issue, lambda events: task.update(events=events)
+                data.url,
+                data.issue,
+                lambda events: task.update(events=events),
+                model=data.model,
             )
             with lock:
                 if len(reports) >= 30:

@@ -111,9 +111,9 @@ def replay(root, rows):
     return result
 
 
-def summarize(rows):
+def summarize(rows, models=MODELS):
     result = []
-    for model in MODELS:
+    for model in models:
         sample = [r for r in rows if r["model"] == model]
         if not sample:
             continue

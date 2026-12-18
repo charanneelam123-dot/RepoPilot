@@ -28,7 +28,8 @@
 <section id="lab"><div class="sectionhead"><h2>Repair desk</h2><span class="tag" id="runtime">PYTHON · WEB WORKER</span></div>
 <div class="desk"><aside>
 <form id="job"><div id="sample"><label for="example">Choose a case</label><select id="example"><option value="0">01 &nbsp; Incorrect sum</option><option value="1">02 &nbsp; Shell command match</option><option value="2">03 &nbsp; Numeric input</option></select><p id="issue"></p><small id="details"></small></div>
-<div hidden id="local"><label>GitHub repository or issue URL<input type="url" name="url" placeholder="https://github.com/org/repo"></label><label>Issue (optional with issue URL)<textarea name="issue" maxlength="2000" placeholder="add(2,3) == 5"></textarea></label></div>
+<div hidden id="local"><label>GitHub repository or issue URL<input type="url" name="url" placeholder="https://github.com/org/repo"></label><label>Issue (optional with issue URL)<textarea name="issue" maxlength="2000" placeholder="add(2,3) == 5"></textarea></label>
+<label>Local model<select name="model"><option value="">Server default</option><option value="qwen2.5-coder:7b">Qwen2.5-Coder 7B</option><option value="qwen2.5-coder:3b">Qwen2.5-Coder 3B</option><option value="llama3.2">Llama 3.2</option></select></label></div>
 <button id="go">Run repair &nbsp; →</button></form>
 <ol id="steps"><li>Load source</li><li>Reproduce failure</li><li>Apply candidate</li><li>Verify &amp; review</li></ol>
 <div id="history" hidden><label>Run history<select id="saved"><option>Previous reports</option></select></label></div>
@@ -41,7 +42,7 @@
 <p class="note" id="note">The browser runs packaged Python cases in a disposable Pyodide worker. The first uses a recorded Qwen proposal. The other two use reference edits for illustration. No repository is modified.</p>
 </section>
 <section id="results"><div class="sectionhead"><h2>How the repairs compare</h2><a href="https://github.com/charanneelam123-dot/RepoPilot/blob/main/BENCHMARK.md">Methodology ↗</a></div>
-<p>105 historical bugs · 17 GitHub projects · 2 local models. Both rounds were given the affected lines. The second round added regression test context, retries and optional rule-based repairs. A match means the patched file has the same Python syntax tree as the maintainer’s fix. It does not establish that the full test suite passes.</p>
+<p>105 historical bugs · 17 GitHub projects · 3 local models. Each received the affected lines. Compare Qwen 7B and 3B on identical test-guided prompts. The fallback replays saved 3B attempts when both 7B edits fail validation. The original round only included Qwen 3B and Llama. A match means the patched file has the same Python syntax tree as the maintainer’s fix. It does not establish that the full test suite passes.</p>
 <div class="versions" role="group" aria-label="Evaluation mode">
 <button data-version="base">Original</button>
 <button data-version="raw">Test-guided model</button>
@@ -49,7 +50,7 @@
 </div>
 <p id="protocol" aria-live="polite"></p>
 <div id="summary"></div>
-<div class="filters"><input type="search" id="query" placeholder="Search by project or file" aria-label="Search cases"><select id="outcome" aria-label="Filter by outcome"><option value="">All outcomes</option></select><span id="count"></span></div>
+<div class="filters"><input type="search" id="query" placeholder="Search by project or file" aria-label="Search cases"><select id="modelFilter" aria-label="Filter by model"><option value="">All models</option></select><select id="outcome" aria-label="Filter by outcome"><option value="">All outcomes</option></select><span id="count"></span></div>
 <div class="table"><table><thead><tr><th>Bug</th><th>Model</th><th>Patch result</th><th>Time</th><th>Evidence</th></tr></thead><tbody id="rows"></tbody></table></div>
 <p class="note">Times cover local generation and retries. Select a prediction for the exact proposed change. Open a bug ID for its BugsInPy record or a commit for the upstream change.</p></section>
 <footer>Built by Charan Neelam <a href="https://charanneelam123-dot.github.io/">Portfolio ↗</a></footer>

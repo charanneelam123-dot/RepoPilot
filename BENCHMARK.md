@@ -1,6 +1,22 @@
 # How often does a small model recover a maintainer's fix?
 
-On the same 105 historical bugs, Qwen went from 2 to 6 reference matches with regression examples and a retry. Adding evidence-based rules brought the total to 9. The best configuration still missed 96 reference edits. Llama reproduced no fixes on its own in either round.
+On the same 105 historical bugs, Qwen went from 2 to 6 reference matches with regression examples and a retry. Adding evidence-based rules brought the total to 9. The 3B configuration still missed 96 reference edits. Llama reproduced no fixes on its own in either round.
+
+## Does a bigger model help?
+
+| Configuration | Model only | With rules | Recorded calls | Median | p95 |
+|---|---:|---:|---:|---:|---:|
+| Qwen 3B | 6/105 | 9/105 | 157 | 6.110 s | 13.552 s |
+| Qwen 7B | 7/105 | 9/105 | 156 | 15.194 s | 46.295 s |
+| 7B with 3B fallback (replay) | 8/105 | 10/105 | 201 | 16.429 s | 52.862 s |
+
+I verified identical first-prompt and test hashes for all 105 pairs. The models shared five rule-assisted matches. Each found four the other missed. The fallback checks the last validation error after two 7B attempts and tries the saved 3B result on those 28 cases. It recovered black/3. It cannot detect a plausible but incorrect edit. One extra match on this development set is weak evidence of general improvement.
+
+Times sum recorded generation attempts per case, excluding an interrupted request and downtime. Replay omits model switching overhead. The benchmark provides faulty lines and a test excerpt, and measures full-file syntax-tree agreement. It cannot establish end-to-end resolution.
+
+[7B predictions and model digest](bench/qwen7.jsonl) · [Scored cases including fallback](docs/assets/scale.json)
+
+After preparing the dataset and context below, run `python -m bench.scale reports/data` to replay. For new predictions use `python -m bench.enhance reports/data reports/new7.jsonl qwen2.5-coder:7b` with Ollama running and the model installed.
 
 ## Paired rerun
 
