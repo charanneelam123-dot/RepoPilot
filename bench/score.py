@@ -99,6 +99,7 @@ def replay(root, rows):
                 case=r["case"],
                 file=item["file"],
                 model=r["model"],
+                prediction=r["prediction"],
                 seconds=r["seconds"],
                 exact=r["exact"],
                 outcome=outcome,

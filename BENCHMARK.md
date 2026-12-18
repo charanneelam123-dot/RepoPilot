@@ -37,6 +37,20 @@ This measures **localized reconstruction** through RepoPilot's edit validator. T
 
 [Docker replay](.github/workflows/evidence.yml) checks seven isolated regressions with small hand-authored examples. Each must fail on the original and pass on the upstream control before model output is evaluated. The subset includes the two matching edits and was selected for ease of isolation after seeing results. Functions are extracted without decorators. The pandas probe isolates the conversion block with a fake object that raises OverflowError. These are targeted controls, not an independent accuracy sample.
 
+The [GitHub Actions replay](https://github.com/charanneelam123-dot/RepoPilot/actions/runs/50219723964) reproduced all seven failures and all seven upstream fixes.
+
+| Isolated probe | Qwen | Llama |
+|---|---|---|
+| Luigi 24, Spark argument quoting | Passed | Invalid |
+| pandas 76, integer overflow | Passed | Invalid |
+| thefuck 21, missing subcommand | Failed | Failed |
+| thefuck 32, command boundary | Failed | Failed |
+| youtube-dl 11, numeric input | Invalid | Failed |
+| youtube-dl 28, Unicode range | Failed | Failed |
+| tqdm 7, hyphenated words | Invalid | Empty |
+
+Invalid means the candidate could not be parsed or the targeted block could no longer be extracted. Empty means no usable replacement was returned. Every executable candidate ran in a fresh Docker container. The engineering suite ran separately and [passed 157 tests](https://github.com/charanneelam123-dot/RepoPilot/actions/runs/50219723877).
+
 ## Reproduction
 
 After installing the dependencies and building the Docker image in the [setup guide](README.md), run the following from the repository root.

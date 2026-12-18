@@ -141,7 +141,7 @@ def load(s):
 def plan(s):
     b = s["before"]
     failed = [k for k, v in outcomes(b).items() if v == "FAILED"]
-    result = index.search(s["files"], s["issue"] + " " + b["log"][-1600:], s["prior"])
+    result = index.search(s["files"], s["issue"] + " " + b["log"][-1600:], s.get("prior", []))
     suspects = [k for k in result["context"] if editable(k)]
     return result | dict(
         plan=[

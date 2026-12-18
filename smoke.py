@@ -1,6 +1,6 @@
 """Exercise the actual model with a fixed example. Never execute its output."""
 
-from pilot.agent import propose, apply_edits
+from pilot.agent import plan, propose, apply_edits
 
 if __name__ == "__main__":
     s = dict(
@@ -13,4 +13,5 @@ if __name__ == "__main__":
         },
         before={"log": "test_calc.py::test_sum FAILED: assert -1 == 5"},
     )
+    s.update(plan(dict(s, prior=[])))
     print(apply_edits(s, propose(s))["diff"])

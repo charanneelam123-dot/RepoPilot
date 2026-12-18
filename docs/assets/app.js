@@ -94,6 +94,8 @@ fetch('assets/metrics.json').then(r=>r.json()).then(({summary,rows})=>{
  for(const r of filtered){
  const tr=node('tr',''),id=node('td',''),src=node('td','')
  id.append(link(r.dataset,r.case));id.title=r.file;src.append(link(r.source,'Commit ↗'))
+ const peek=node('details',''),button=node('summary','View prediction')
+ peek.append(button,node('pre',r.file+'\n'+(r.prediction||'No usable replacement')));src.append(peek)
  if(r.outcome==='reference AST')tr.className='match'
  tr.append(id,node('td',r.model),node('td',r.outcome),node('td',r.seconds+'s'),src)
  el('rows').append(tr)}

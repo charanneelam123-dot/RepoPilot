@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['bench/results.jsonl','bench/behavior.py','.github/workflows/evidence.yml']
+    paths: ['bench/**','docs/assets/metrics.json','.github/workflows/evidence.yml']
 permissions:
   contents: read
 jobs:
