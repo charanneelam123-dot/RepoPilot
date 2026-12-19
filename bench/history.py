@@ -96,7 +96,22 @@ def checkout(x, folder, project):
                 with tar.extractfile(member) as src, dest.open("wb") as out:
                     shutil.copyfileobj(src, out)
     else:
-        package = "matplotlib" if project == "matplotlib" else project
+        package = project
+        lib = (
+            "/usr/local/lib/python3.7/site-packages"
+            if project == "spacy"
+            else "/usr/local/lib/python3.8/site-packages"
+        )
+        if x["case"] in {
+            "pandas/4",
+            "pandas/33",
+            "pandas/48",
+            "pandas/56",
+            "pandas/61",
+        }:
+            lib = "/opt/pd11"
+        if x["case"] in {"pandas/140", "pandas/152", "pandas/106", "pandas/126"}:
+            lib = "/opt/pd025"
         dest = folder / ("lib" if project == "matplotlib" else "") / package
         dest.parent.mkdir(parents=True, exist_ok=True)
         with (dest.parent / "package.tar").open("wb") as stream:
@@ -110,7 +125,7 @@ def checkout(x, folder, project):
                     "tar",
                     "-c",
                     "-C",
-                    "/usr/local/lib/python3.8/site-packages",
+                    lib,
                     package,
                 ],
                 stdout=stream,
@@ -119,6 +134,14 @@ def checkout(x, folder, project):
         with tarfile.open(dest.parent / "package.tar") as tar:
             tar.extractall(dest.parent, filter="data")
         (dest.parent / "package.tar").unlink()
+        if project == "matplotlib":
+            (dest / "tests" / "baseline_images").mkdir(exist_ok=True)
+    if project == "cookiecutter" and x["case"] == "cookiecutter/1":
+        asset = "tests/test-generate-context/non_ascii.json"
+        (folder / asset).parent.mkdir(parents=True, exist_ok=True)
+        (folder / asset).write_bytes(
+            download(f"https://raw.githubusercontent.com/{repo}/{x['fix']}/{asset}")
+        )
     for path in x["test"].split(";"):
         path = path.strip()
         if (

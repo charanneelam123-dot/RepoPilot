@@ -32,7 +32,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -r requirements.txt
-      - run: docker build --build-arg GROUP=${{ matrix.group }} -t history -f bench/history.Dockerfile bench
+      - run: docker build --build-arg PY=${{ matrix.group == 'ml' && '3.7.17' || '3.8.20' }} --build-arg GROUP=${{ matrix.group }} -t history -f bench/history.Dockerfile bench
       - run: python -m bench.history ${{ matrix.group }}
       - uses: actions/upload-artifact@v4
         if: always()
