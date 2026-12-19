@@ -14,7 +14,7 @@ def attribution(attempts):
         field = attempt["field"]
         if field in ("mutation", "search", "prediction"):
             rule = True
-        elif field not in ("raw", "revision") or rule:
+        elif field not in ("raw", "revision", "file_model") or rule:
             raise ValueError("Expected model candidates before rules")
     return "rules" if rule else "model"
 

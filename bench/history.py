@@ -407,7 +407,31 @@ def suspicious(old, value):
     return before.startswith("else ") and after == "else 0)"
 
 
-def trial(x, manifest, rows):
+def file_trial(src, proposals, run, result):
+    from .file_model import apply, digest
+
+    for proposal in proposals:
+        if proposal["source_hash"] != digest(src):
+            raise ValueError("source mismatch")
+        edits = proposal["edits"]
+        if not edits:
+            continue
+        updated = apply(src, edits)
+        outcome = run(updated)
+        result["attempts"].append(
+            dict(
+                model=proposal["model"],
+                field="file_model",
+                prediction=json.dumps(edits),
+                **outcome,
+            )
+        )
+        if outcome["status"] == "pass" and outcome["ids"] == result["base"]["ids"]:
+            return result | dict(status="verified")
+    return result | dict(status="unresolved")
+
+
+def trial(x, manifest, rows, file_only=False):
     key = x["case"]
     project, number = key.split("/")
     names = targets(
@@ -443,6 +467,8 @@ def trial(x, manifest, rows):
         fixed = result["control"] = run(ref)
         if fixed["status"] != "pass" or fixed["ids"] != base["ids"]:
             return result | dict(status="control_blocked")
+        if file_only:
+            return file_trial(src, rows[key], run, result)
         seen = set()
         first = next(line for line in old.splitlines() if line.strip())
 
@@ -475,21 +501,30 @@ def trial(x, manifest, rows):
         return result | dict(status="unresolved")
 
 
-def main(which):
+def main(which, file_only=False):
     TEST_CACHE.mkdir(exist_ok=True, parents=True)
     Path("reports/archive").mkdir(exist_ok=True)
     manifest = {
         r["case"]: r for r in json.loads(Path("bench/manifest.json").read_text())
     }
-    rows = {
-        (r["case"], r["model"]): r
-        for f in ("strong", "scale", "comparison")
-        for r in json.loads(Path("docs/assets/" + f + ".json").read_text())["rows"]
-    }
-    for path in sorted(Path("bench").glob("retry-*.jsonl")):
+    rows = (
+        {}
+        if file_only
+        else {
+            (r["case"], r["model"]): r
+            for f in ("strong", "scale", "comparison")
+            for r in json.loads(Path("docs/assets/" + f + ".json").read_text())["rows"]
+        }
+    )
+    for path in sorted(
+        Path("bench").glob("file-round*.jsonl" if file_only else "retry-*.jsonl")
+    ):
         for line in path.read_text(encoding="utf8").splitlines():
             record = json.loads(line)
-            rows.setdefault((record["case"], "revisions"), []).append(record)
+            k = record["case"] if file_only else (record["case"], "revisions")
+            rows.setdefault(k, []).append(record)
+    if file_only and set(rows) != set(manifest):
+        raise ValueError("Incomplete model-only inputs")
     counts = Counter()
     with Path("reports/history-" + which + ".jsonl").open("w") as log:
         for x in list(cases(ROOT))[:105]:
@@ -497,7 +532,7 @@ def main(which):
             if NATIVE.get(key, group(key.split("/")[0])) != which:
                 continue
             try:
-                result = trial(x, manifest[key], rows)
+                result = trial(x, manifest[key], rows, file_only)
             except Exception as exc:
                 result = dict(status="setup_error", error=str(exc)[:350])
             print(json.dumps(dict(case=key, **result)), file=log, flush=True)
@@ -507,4 +542,4 @@ def main(which):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(sys.argv[1], "--file-only" in sys.argv)
