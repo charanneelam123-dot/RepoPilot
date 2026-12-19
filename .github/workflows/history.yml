@@ -1,6 +1,11 @@
 name: Original regression trials
 on:
   workflow_dispatch:
+    inputs:
+      groups:
+        description: JSON list of groups
+        default: '["core","data","ml"]'
+        required: true
   push:
     paths: ['bench/history*', '.github/workflows/history.yml']
 permissions:
@@ -12,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: [core, data, ml]
+        group: ${{ fromJSON(inputs.groups || '["core","data","ml"]') }}
     steps:
       - uses: actions/checkout@v4
         with:

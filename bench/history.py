@@ -20,9 +20,14 @@ from .scale import LARGE, SMALL
 
 ROOT = Path("reports/data")
 BOOT = """import os,sys,shutil,subprocess
-shutil.copytree('/src','/tmp/work')
+def stage(a,b):
+    if a.endswith('.so'):
+        os.symlink(a,b)
+    else:
+        shutil.copyfile(a,b)
+shutil.copytree('/src','/tmp/work',copy_function=stage)
 os.chdir('/tmp/work')
-sys.exit(subprocess.call([sys.executable,'-B','-m','pytest','-v','--tb=short','-o','addopts=','--disable-warnings',*sys.argv[1:]]))
+sys.exit(subprocess.call([sys.executable,'-B','-m','pytest','-v','--tb=short','-o','addopts=','--disable-warnings','-p','no:cacheprovider',*sys.argv[1:]]))
 """
 
 
@@ -132,6 +137,13 @@ def checkout(x, folder, project):
 
 
 def execute(folder, tests):
+    extra = ""
+    if (folder / "thefuck").exists():
+        extra = ":/opt/oldpytest"
+    if (folder / "fastapi").exists():
+        extra = ":/opt/legacy" if "bearer" in tests[0] else ":/opt/forms"
+    if (folder / "sanic").exists():
+        extra = ":/opt/sanic"
     name = "trial-" + uuid.uuid4().hex
     cmd = [
         "docker",
@@ -154,7 +166,11 @@ def execute(folder, tests):
         "-e",
         "HOME=/tmp",
         "-e",
-        "PYTHONPATH=/tmp/work/lib:/tmp/work:/tmp/work/test:/tmp/work/src",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1"
+        if extra == ":/opt/oldpytest"
+        else "PYTEST_ADDOPTS=",
+        "-e",
+        "PYTHONPATH=/tmp/work/lib:/tmp/work:/tmp/work/test:/tmp/work/src" + extra,
         "-e",
         "MPLBACKEND=Agg",
         "history",
