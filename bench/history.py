@@ -130,7 +130,13 @@ def checkout(x, folder, project):
             "pandas/69",
         }:
             lib = "/opt/pd110"
-        if x["case"] in {"pandas/163"}:
+        if x["case"] in {
+            "pandas/163",
+            "pandas/150",
+            "pandas/144",
+            "pandas/140",
+            "pandas/152",
+        }:
             lib = "/opt/pd025"
         dest = folder / ("lib" if project == "matplotlib" else "") / package
         dest.parent.mkdir(parents=True, exist_ok=True)
@@ -177,6 +183,25 @@ def checkout(x, folder, project):
                     continue
                 rel = Path(*parts)
                 if rel.as_posix() == x["file"] or rel.name == "_version.py":
+                    continue
+                if "data" not in parts and (
+                    x["case"] in ("pandas/116", "pandas/76")
+                    or parts[1]
+                    not in (
+                        "core",
+                        "compat",
+                        "util",
+                        "tests",
+                        "_typing.py",
+                        "io",
+                        "plotting",
+                        "tseries",
+                        "api",
+                        "errors",
+                        "testing.py",
+                        "_testing.py",
+                    )
+                ):
                     continue
                 if rel.suffix != ".py" and "data" not in parts:
                     continue
