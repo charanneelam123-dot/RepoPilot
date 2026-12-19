@@ -372,7 +372,12 @@ def execute(folder, tests):
         and states <= {"PASSED", "FAILED"}
     ):
         status = "fail"
-    return dict(status=status, ids=ids, tail=log[-1600:])
+    failure = log.split(" FAILURES ", 1)[-1].split(" Captured ", 1)[0]
+    return dict(
+        status=status,
+        ids=ids,
+        tail=failure[-3500:] if status == "fail" else log[-1600:],
+    )
 
 
 def candidates(key, rows):
@@ -467,6 +472,11 @@ def trial(x, manifest, rows, file_only=False):
         fixed = result["control"] = run(ref)
         if fixed["status"] != "pass" or fixed["ids"] != base["ids"]:
             return result | dict(status="control_blocked")
+        if file_only == "repository":
+            from .repo_trial import verify
+
+            module.write_text(src)
+            return verify(folder, rows[key], lambda: execute(folder, names), result)
         if file_only:
             return file_trial(src, rows[key], run, result)
         seen = set()
@@ -517,7 +527,13 @@ def main(which, file_only=False):
         }
     )
     for path in sorted(
-        Path("bench").glob("file-round*.jsonl" if file_only else "retry-*.jsonl")
+        Path("bench").glob(
+            "repo-round*.jsonl"
+            if file_only == "repository"
+            else "file-round*.jsonl"
+            if file_only
+            else "retry-*.jsonl"
+        )
     ):
         for line in path.read_text(encoding="utf8").splitlines():
             record = json.loads(line)
@@ -542,4 +558,7 @@ def main(which, file_only=False):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], "--file-only" in sys.argv)
+    main(
+        sys.argv[1],
+        "repository" if "--repository" in sys.argv else "--file-only" in sys.argv,
+    )

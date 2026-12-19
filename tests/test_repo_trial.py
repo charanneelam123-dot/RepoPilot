@@ -1,0 +1,57 @@
+import json
+import pytest
+from bench import repo_model
+from bench.repo_trial import verify
+from bench.file_model import MODEL, digest
+
+
+def test_search_then_select(monkeypatch):
+    files = {"first.py": "def here(): return 1", "second.py": "def there(): return 0"}
+    replies = iter(
+        [
+            dict(search="there"),
+            dict(read="second.py"),
+            dict(edits=[dict(before="0", after="1")]),
+        ]
+    )
+
+    def infer(prompt):
+        assert "gold_target" not in prompt
+        return json.dumps(next(replies))
+
+    monkeypatch.setattr(repo_model, "infer", infer)
+    r = repo_model.agent(files, "there should return one")
+    assert r["path"] == "second.py"
+    assert len(r["trace"]) == 3
+
+
+def test_isolation(tmp_path):
+    file = tmp_path / "module.py"
+    file.write_text("x=0")
+    data = dict(base=dict(ids=["case"]), attempts=[])
+    row = dict(
+        path=file.name,
+        model=MODEL,
+        edits=[dict(before="0", after="1")],
+        source_hash=digest("x=0"),
+    )
+
+    def run():
+        assert file.read_text() == "x=1"
+        return dict(status="pass", ids=["case"])
+
+    assert verify(tmp_path, [row], run, data)["status"] == "verified"
+    assert file.read_text() == "x=0"
+    for name in ["../module.py", "tests/module.py", "test_case.py", "/module.py"]:
+        with pytest.raises(ValueError):
+            verify(tmp_path, [dict(row, path=name)], run, data)
+    assert (
+        verify(tmp_path, [dict(row, path="missing.py")], run, data)["status"]
+        == "unresolved"
+    )
+    assert (
+        verify(tmp_path, [row], lambda: dict(status="pass", ids=["other"]), data)[
+            "status"
+        ]
+        == "unresolved"
+    )
