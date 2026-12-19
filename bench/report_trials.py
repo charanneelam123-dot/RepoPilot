@@ -4,14 +4,14 @@ from pathlib import Path
 from collections import Counter
 import json
 import sys
-from .history import group
+from .history import group, NATIVE
 
 
 def summarize(streams):
     expected = {r["case"] for r in json.loads(Path("bench/manifest.json").read_text())}
     records = {}
-    runs={stream.stem.split("-")[-1] for stream in streams}
-    if len(runs)!=1 or not next(iter(runs)).isdigit():
+    runs = {stream.stem.split("-")[-1] for stream in streams}
+    if len(runs) != 1 or not next(iter(runs)).isdigit():
         raise ValueError("Require one consistent workflow run")
     for stream in streams:
         for line in stream.read_text(encoding="utf8").splitlines():
@@ -21,7 +21,7 @@ def summarize(streams):
                 key in records
                 or key not in expected
                 or not stream.name.startswith(
-                    "history-" + group(key.split("/")[0]) + "-"
+                    "history-" + NATIVE.get(key, group(key.split("/")[0])) + "-"
                 )
             ):
                 raise ValueError(key)
@@ -60,7 +60,9 @@ def summarize(streams):
     if len(records) != 105 or set(records) != expected:
         raise ValueError("Incomplete set of 105 cases")
     return dict(
-        run=next(iter(runs)),counts=dict(Counter(x["status"] for x in records.values())), cases=records
+        run=next(iter(runs)),
+        counts=dict(Counter(x["status"] for x in records.values())),
+        cases=records,
     )
 
 

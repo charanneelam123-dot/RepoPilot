@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: [core, data, ml]
+        group: [core, data, ml, native0, native1, native2, native3, native4]
     steps:
       - uses: actions/checkout@v4
         with:

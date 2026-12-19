@@ -33,6 +33,7 @@ os.chdir('/tmp/work')
 if os.path.isdir('httpie'):
     import http.server,threading
     class LocalGet(http.server.BaseHTTPRequestHandler):
+        protocol_version="HTTP/1.1"
         def do_GET(self):
             self.send_response(200 if self.path=='/get' else 404)
             self.send_header("Content-Length","0")
@@ -41,6 +42,12 @@ if os.path.isdir('httpie'):
     threading.Thread(target=server.serve_forever,daemon=True).start()
 sys.exit(subprocess.call([sys.executable,'-B','-m','pytest','-v','--tb=short','-o','addopts=','--disable-warnings','-rs','-p','no:cacheprovider',*sys.argv[1:]]))
 """
+
+
+NATIVE = {
+    f"pandas/{n}": f"native{i%5}"
+    for i, n in enumerate([106, 61, 126, 144, 56, 150, 143, 135, 11, 69, 140, 48, 152])
+}
 
 
 def group(project):
@@ -86,10 +93,12 @@ def checkout(x, folder, project):
         re.fullmatch("[a-f0-9]{7,40}", x[k]) for k in ["base", "fix"]
     ):
         raise ValueError("bad source")
-    if project not in ("pandas", "matplotlib", "spacy"):
+    native = x["case"] in NATIVE
+    if native or project not in ("pandas", "matplotlib", "spacy"):
+        revision = x["fix"] if native else x["base"]
         archive = folder.parent / "src.tar.gz"
         archive.write_bytes(
-            download(f"https://codeload.github.com/{repo}/tar.gz/{x['base']}")
+            download(f"https://codeload.github.com/{repo}/tar.gz/{revision}")
         )
         with tarfile.open(archive) as tar:
             for member in tar:
@@ -176,10 +185,31 @@ def checkout(x, folder, project):
         (dest.parent / "package.tar").unlink()
         if project == "matplotlib":
             (dest / "tests" / "baseline_images").mkdir(exist_ok=True)
-    if project == "pandas" and x["case"] in {
-        "pandas/" + str(n)
-        for n in (106, 61, 116, 126, 144, 56, 150, 143, 76, 135, 11, 69, 140, 48, 152)
-    }:
+    if (
+        not native
+        and project == "pandas"
+        and x["case"]
+        in {
+            "pandas/" + str(n)
+            for n in (
+                106,
+                61,
+                116,
+                126,
+                144,
+                56,
+                150,
+                143,
+                76,
+                135,
+                11,
+                69,
+                140,
+                48,
+                152,
+            )
+        }
+    ):
         archive = folder.parent / "pandas.tar.gz"
         archive.write_bytes(
             download(f"https://codeload.github.com/{repo}/tar.gz/{x['fix']}")
@@ -371,6 +401,12 @@ def trial(x, manifest, rows):
         module = folder / x["file"]
         module.parent.mkdir(parents=True, exist_ok=True)
 
+        if key in NATIVE:
+            from .native import compile_extensions
+
+            module.write_text(src)
+            compile_extensions(folder)
+
         def run(text):
             module.write_text(text)
             return execute(folder, names)
@@ -427,7 +463,7 @@ def main(which):
     with Path("reports/history-" + which + ".jsonl").open("w") as log:
         for x in list(cases(ROOT))[:105]:
             key = x["case"]
-            if group(key.split("/")[0]) != which:
+            if NATIVE.get(key, group(key.split("/")[0])) != which:
                 continue
             try:
                 result = trial(x, manifest[key], rows)
