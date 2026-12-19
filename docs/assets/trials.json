@@ -1,12 +1,12 @@
 {
-  "run": "50465005109",
+  "run": "50472250568",
   "counts": {
-    "verified": 101,
-    "unresolved": 4
+    "verified": 102,
+    "unresolved": 3
   },
   "sources": {
-    "model": 58,
-    "rules": 43
+    "model": 63,
+    "rules": 39
   },
   "cases": {
     "scrapy/37": {
@@ -279,6 +279,14 @@
           ]
         },
         {
+          "model": "qwen2.5-coder:7b",
+          "field": "revision",
+          "status": "fail",
+          "ids": [
+            "test/test_utils.py::TestUtil::test_js_to_json_realworld"
+          ]
+        },
+        {
           "model": "static",
           "field": "search",
           "status": "pass",
@@ -289,9 +297,9 @@
       ]
     },
     "sanic/4": {
-      "status": "unresolved",
-      "winner": null,
-      "edit": null,
+      "status": "verified",
+      "winner": "model",
+      "edit": "        if self.app.config.get('SERVER_NAME', '') and \"//\" in self.app.config['SERVER_NAME']:\n            return self.app.url_for(view_name, _external=True, **kwargs)",
       "selectors": [
         "tests/test_requests.py::test_url_for_without_server_name"
       ],
@@ -314,6 +322,14 @@
           "field": "raw",
           "status": "blocked",
           "ids": []
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "field": "revision",
+          "status": "pass",
+          "ids": [
+            "tests/test_requests.py::test_url_for_without_server_name"
+          ]
         }
       ]
     },
@@ -537,6 +553,14 @@
           ]
         },
         {
+          "model": "qwen2.5-coder:7b",
+          "field": "revision",
+          "status": "fail",
+          "ids": [
+            "tests/rules/test_ls_lah.py::test_match"
+          ]
+        },
+        {
           "model": "qwen2.5-coder:14b",
           "field": "prediction",
           "status": "pass",
@@ -569,6 +593,14 @@
         },
         {
           "model": "qwen2.5-coder:14b",
+          "field": "revision",
+          "status": "fail",
+          "ids": [
+            "test/parameter_test.py::TestSerializeTupleParameter::testSerialize"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:7b",
           "field": "revision",
           "status": "fail",
           "ids": [
@@ -619,6 +651,14 @@
           "field": "revision",
           "status": "timeout",
           "ids": []
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "field": "revision",
+          "status": "fail",
+          "ids": [
+            "tests/test_downloadermiddleware_robotstxt.py::RobotsTxtMiddlewareTest::test_robotstxt_immediate_error"
+          ]
         },
         {
           "model": "static",
@@ -797,6 +837,17 @@
           ]
         },
         {
+          "model": "qwen2.5-coder:7b",
+          "field": "revision",
+          "status": "fail",
+          "ids": [
+            "tests/test_types.py::test_update_settings",
+            "tests/test_utils.py::test_wrap_settings[override0-old0-new0]",
+            "tests/test_utils.py::test_wrap_settings[override1-old1-new1]",
+            "tests/test_utils.py::test_wrap_settings[override2-old2-new2]"
+          ]
+        },
+        {
           "model": "static",
           "field": "mutation",
           "status": "pass",
@@ -855,6 +906,14 @@
           ]
         },
         {
+          "model": "qwen2.5-coder:7b",
+          "field": "revision",
+          "status": "fail",
+          "ids": [
+            "tqdm/tests/tests_main.py::test_main"
+          ]
+        },
+        {
           "model": "static",
           "field": "search",
           "status": "fail",
@@ -898,8 +957,8 @@
     },
     "thefuck/21": {
       "status": "verified",
-      "winner": "rules",
-      "edit": "    return (len(command.script.split()) > 1 and ((command.script.split()[1] == 'stash'\n        and 'usage:' in command.stderr)))",
+      "winner": "model",
+      "edit": "    return (len(command.script.split()) > 1\n    and command.script.split()[1] == 'stash'\n    and 'usage:' in command.stderr)",
       "selectors": [
         "tests/rules/test_git_fix_stash.py::test_not_match"
       ],
@@ -926,8 +985,8 @@
           ]
         },
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "prediction",
+          "model": "qwen2.5-coder:7b",
+          "field": "revision",
           "status": "pass",
           "ids": [
             "tests/rules/test_git_fix_stash.py::test_not_match"
@@ -984,8 +1043,8 @@
     },
     "youtube-dl/11": {
       "status": "verified",
-      "winner": "rules",
-      "edit": "    if int_str is None or isinstance(int_str, int):\n        return int_str",
+      "winner": "model",
+      "edit": "    if isinstance(int_str, int):\n        return int_str",
       "selectors": [
         "test/test_utils.py::TestUtil::test_str_to_int"
       ],
@@ -1020,8 +1079,8 @@
           ]
         },
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "prediction",
+          "model": "qwen2.5-coder:7b",
+          "field": "revision",
           "status": "pass",
           "ids": [
             "test/test_utils.py::TestUtil::test_str_to_int"
@@ -1309,6 +1368,14 @@
           ]
         },
         {
+          "model": "qwen2.5-coder:7b",
+          "field": "revision",
+          "status": "fail",
+          "ids": [
+            "test/test_utils.py::TestUtil::test_js_to_json_realworld"
+          ]
+        },
+        {
           "model": "static",
           "field": "search",
           "status": "pass",
@@ -1359,6 +1426,14 @@
         {
           "model": "qwen2.5-coder:3b",
           "field": "raw",
+          "status": "fail",
+          "ids": [
+            "tests/test_exporters.py::PythonItemExporterTest::test_other_python_types_item"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "field": "revision",
           "status": "fail",
           "ids": [
             "tests/test_exporters.py::PythonItemExporterTest::test_other_python_types_item"
@@ -1578,6 +1653,14 @@
           ]
         },
         {
+          "model": "qwen2.5-coder:7b",
+          "field": "revision",
+          "status": "fail",
+          "ids": [
+            "tests/rules/test_git_push.py::test_get_new_command"
+          ]
+        },
+        {
           "model": "static",
           "field": "mutation",
           "status": "pass",
@@ -1642,6 +1725,14 @@
         {
           "model": "qwen2.5-coder:3b",
           "field": "raw",
+          "status": "fail",
+          "ids": [
+            "test/scheduler_test.py::SchedulerTest::test_worker_prune_after_init"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "field": "revision",
           "status": "fail",
           "ids": [
             "test/scheduler_test.py::SchedulerTest::test_worker_prune_after_init"
@@ -1759,7 +1850,7 @@
     },
     "luigi/24": {
       "status": "verified",
-      "winner": "rules",
+      "winner": "model",
       "edit": "                command += [name, '{0}={1}'.format(prop, value)]",
       "selectors": [
         "test/contrib/spark_test.py::SparkSubmitTaskTest::test_run",
@@ -1791,8 +1882,8 @@
           ]
         },
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "prediction",
+          "model": "qwen2.5-coder:7b",
+          "field": "revision",
           "status": "pass",
           "ids": [
             "test/contrib/spark_test.py::SparkSubmitTaskTest::test_defaults",
@@ -2231,6 +2322,14 @@
           ]
         },
         {
+          "model": "qwen2.5-coder:7b",
+          "field": "revision",
+          "status": "fail",
+          "ids": [
+            "test/test_YoutubeDL.py::TestYoutubeDL::test_do_not_override_ie_key_in_url_transparent"
+          ]
+        },
+        {
           "model": "static",
           "field": "search",
           "status": "fail",
@@ -2366,6 +2465,14 @@
           ]
         },
         {
+          "model": "qwen2.5-coder:7b",
+          "field": "revision",
+          "status": "fail",
+          "ids": [
+            "tests/shells/test_fish.py::TestFish::test_get_aliases"
+          ]
+        },
+        {
           "model": "static",
           "field": "mutation",
           "status": "fail",
@@ -2441,6 +2548,15 @@
           ]
         },
         {
+          "model": "qwen2.5-coder:7b",
+          "field": "revision",
+          "status": "fail",
+          "ids": [
+            "pandas/tests/series/test_missing.py::TestSeriesInterpolateData::test_interpolate_unsorted_index[False-expected_values1]",
+            "pandas/tests/series/test_missing.py::TestSeriesInterpolateData::test_interpolate_unsorted_index[True-expected_values0]"
+          ]
+        },
+        {
           "model": "static",
           "field": "mutation",
           "status": "pass",
@@ -2453,8 +2569,8 @@
     },
     "pandas/88": {
       "status": "verified",
-      "winner": "rules",
-      "edit": "    if table.index.nlevels > 1 and index:",
+      "winner": "model",
+      "edit": "    if isinstance(table.columns, MultiIndex) and table.columns.nlevels > 1:",
       "selectors": [
         "pandas/tests/reshape/test_pivot.py::TestPivotTable::test_pivot_table_multiindex_only"
       ],
@@ -2501,30 +2617,8 @@
           ]
         },
         {
-          "model": "static",
-          "field": "mutation",
-          "status": "fail",
-          "ids": [
-            "pandas/tests/reshape/test_pivot.py::TestPivotTable::test_pivot_table_multiindex_only[cols0]",
-            "pandas/tests/reshape/test_pivot.py::TestPivotTable::test_pivot_table_multiindex_only[cols1]",
-            "pandas/tests/reshape/test_pivot.py::TestPivotTable::test_pivot_table_multiindex_only[cols2]",
-            "pandas/tests/reshape/test_pivot.py::TestPivotTable::test_pivot_table_multiindex_only[cols3]"
-          ]
-        },
-        {
-          "model": "static",
-          "field": "mutation",
-          "status": "fail",
-          "ids": [
-            "pandas/tests/reshape/test_pivot.py::TestPivotTable::test_pivot_table_multiindex_only[cols0]",
-            "pandas/tests/reshape/test_pivot.py::TestPivotTable::test_pivot_table_multiindex_only[cols1]",
-            "pandas/tests/reshape/test_pivot.py::TestPivotTable::test_pivot_table_multiindex_only[cols2]",
-            "pandas/tests/reshape/test_pivot.py::TestPivotTable::test_pivot_table_multiindex_only[cols3]"
-          ]
-        },
-        {
-          "model": "static",
-          "field": "mutation",
+          "model": "qwen2.5-coder:7b",
+          "field": "revision",
           "status": "pass",
           "ids": [
             "pandas/tests/reshape/test_pivot.py::TestPivotTable::test_pivot_table_multiindex_only[cols0]",
@@ -2559,6 +2653,14 @@
         {
           "model": "qwen2.5-coder:7b",
           "field": "raw",
+          "status": "fail",
+          "ids": [
+            "lib/matplotlib/tests/test_axes.py::test_log_scales_invalid"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "field": "revision",
           "status": "fail",
           "ids": [
             "lib/matplotlib/tests/test_axes.py::test_log_scales_invalid"
@@ -2783,6 +2885,15 @@
           ]
         },
         {
+          "model": "qwen2.5-coder:7b",
+          "field": "revision",
+          "status": "fail",
+          "ids": [
+            "pandas/tests/arrays/categorical/test_constructors.py::TestCategoricalConstructors::test_from_codes_with_nullable_int",
+            "pandas/tests/arrays/categorical/test_constructors.py::TestCategoricalConstructors::test_from_codes_with_nullable_int_na_raises"
+          ]
+        },
+        {
           "model": "static",
           "field": "search",
           "status": "pass",
@@ -2974,6 +3085,16 @@
           ]
         },
         {
+          "model": "qwen2.5-coder:7b",
+          "field": "revision",
+          "status": "fail",
+          "ids": [
+            "pandas/tests/series/methods/test_update.py::TestUpdate::test_update_extension_array_series[result0-target0-expected0]",
+            "pandas/tests/series/methods/test_update.py::TestUpdate::test_update_extension_array_series[result1-target1-expected1]",
+            "pandas/tests/series/methods/test_update.py::TestUpdate::test_update_extension_array_series[result2-target2-expected2]"
+          ]
+        },
+        {
           "model": "static",
           "field": "search",
           "status": "pass",
@@ -3013,6 +3134,16 @@
         {
           "model": "qwen2.5-coder:7b",
           "field": "raw",
+          "status": "fail",
+          "ids": [
+            "lib/matplotlib/tests/test_colors.py::test_makeMappingArray[1-result2]",
+            "lib/matplotlib/tests/test_colors.py::test_makeMappingArray[2-result1]",
+            "lib/matplotlib/tests/test_colors.py::test_makeMappingArray[5-result0]"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "field": "revision",
           "status": "fail",
           "ids": [
             "lib/matplotlib/tests/test_colors.py::test_makeMappingArray[1-result2]",
@@ -3401,6 +3532,14 @@
         {
           "model": "qwen2.5-coder:3b",
           "field": "raw",
+          "status": "fail",
+          "ids": [
+            "tests/test_loss_masking.py::test_masking_is_all_zeros"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "field": "revision",
           "status": "fail",
           "ids": [
             "tests/test_loss_masking.py::test_masking_is_all_zeros"

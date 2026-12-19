@@ -10,7 +10,7 @@ Give RepoPilot a public GitHub issue URL, or a repository URL and a reproducible
 
 ## What improved on 105 BugsInPy cases
 
-**Model edits passed the named tests in 58/105 cases (55.2%).** In the [Docker run](https://github.com/charanneelam123-dot/RepoPilot/actions/runs/50465005109), 48 passed with saved model proposals and another 10 with model revisions. Rules added 43 passes, giving **101/105 (96.2%) with rules**. Four remained unresolved. The runner knew the faulty lines and used the same tests for selection and evaluation. This is a tuned, localized test result. Autonomous issue-to-fix accuracy remains unmeasured.
+**Model edits passed the named tests in 63/105 cases (60.0%).** In the [Docker run](https://github.com/charanneelam123-dot/RepoPilot/actions/runs/50472250568), 48 passed with saved model proposals and another 15 with model revisions. Rules added 39 passes, giving **102/105 (97.1%) with rules**. Three remained unresolved. The runner knew the faulty lines and used the same tests for selection and evaluation. This is a tuned, localized test result. Autonomous issue-to-fix accuracy remains unmeasured.
 
 [Inspect every passing edit](https://charanneelam123-dot.github.io/RepoPilot/#trialPanel) · [Method and limitations](BENCHMARK.md#running-the-named-upstream-tests)
 

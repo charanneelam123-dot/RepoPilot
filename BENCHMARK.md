@@ -165,18 +165,20 @@ python -m bench.run reports/data --out reports/new.jsonl
 See [architecture](ARCHITECTURE.md) for the separate repository-level workflow.
 ## Running the named upstream tests
 
-[Run 50465005109](https://github.com/charanneelam123-dot/RepoPilot/actions/runs/50465005109) used commit `5face57`. The [case report](docs/assets/trials.json) includes the first passing replacement.
+[Run 50472250568](https://github.com/charanneelam123-dot/RepoPilot/actions/runs/50472250568) used commit `19ed60a`. The [case report](docs/assets/trials.json) includes the first passing replacement.
 
 | First passing proposal | Cases |
 | --- | ---: |
 | Saved model proposal | 48 |
-| Model revision | 10 |
-| Rule-assisted selection | 4 |
-| Static mutation or search | 39 |
-| Unresolved | 4 |
+| Model revision | 15 |
+| Rule-assisted selection | 1 |
+| Static mutation or search | 38 |
+| Unresolved | 3 |
 | Blocked | 0 |
 
-The model subtotal was 58/105. With rules the total reached 101/105. The unresolved cases were `sanic/4`, `tqdm/6`, `tqdm/7` and `pandas/135`. One reason to review even green cases is `pandas/50`. It assigns `np.nan` to a comparison mask, which can become true in a Boolean array. The named tests do not establish correctness across comparison operators.
+In the [previous trial](https://github.com/charanneelam123-dot/RepoPilot/actions/runs/50465005109) model proposals passed 58 cases. We retried the other 47 with Qwen 7B using failed model attempts and logs. Of 26 nonempty proposals, five added model passes. Four replaced rule-assisted passes and one resolved Sanic.
+
+The model subtotal was 63/105. With rules the total reached 102/105. The unresolved cases were `tqdm/6`, `tqdm/7` and `pandas/135`. One reason to review even green cases is `pandas/50`. It assigns `np.nan` to a comparison mask, which can become true in a Boolean array. The named tests do not establish correctness across comparison operators.
 
 The [Docker trial](.github/workflows/history.yml) replays saved proposals for the same 105 localized BugsInPy cases. The runner checks that the original code fails and the maintainer version passes with the same test IDs. The maintainer patch is a control only. An edit earns a pass only when those same tests pass. Setup failures count against the denominator.
 
