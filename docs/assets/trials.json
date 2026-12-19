@@ -1,18 +1,16 @@
 {
-  "run": "50472250568",
+  "run": "50489489508",
   "counts": {
-    "verified": 102,
-    "unresolved": 3
+    "verified": 105
   },
   "sources": {
-    "model": 63,
-    "rules": 39
+    "model": 105
   },
   "cases": {
     "scrapy/37": {
       "status": "verified",
       "winner": "model",
-      "edit": "        if not url.startswith(('http://', 'https://', 'ftp://')):",
+      "edit": "[{\"before\": \"import six\\nfrom w3lib.url import safe_url_string\", \"after\": \"import six\\nfrom six.moves.urllib.parse import urlsplit\\nfrom w3lib.url import safe_url_string\"}, {\"before\": \"        if ':' not in self._url:\", \"after\": \"        if not urlsplit(self._url).scheme:\"}]",
       "selectors": [
         "tests/test_http_request.py::RequestTest::test_url_no_scheme"
       ],
@@ -23,40 +21,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "tests/test_http_request.py::RequestTest::test_url_no_scheme"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "tests/test_http_request.py::RequestTest::test_url_no_scheme"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:3b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "tests/test_http_request.py::RequestTest::test_url_no_scheme"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:14b",
-          "field": "revision",
-          "status": "fail",
-          "ids": [
-            "tests/test_http_request.py::RequestTest::test_url_no_scheme"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "revision",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "tests/test_http_request.py::RequestTest::test_url_no_scheme"
@@ -67,7 +33,7 @@
     "luigi/13": {
       "status": "verified",
       "winner": "model",
-      "edit": "            os.makedirs(d)",
+      "edit": "[{\"before\": \"            self.fs.mkdir(d)\", \"after\": \"            self.mkdir(d)\"}]",
       "selectors": [
         "test/file_test.py::FileSystemTest::test_move_to_new_dir"
       ],
@@ -78,8 +44,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "test/file_test.py::FileSystemTest::test_move_to_new_dir"
@@ -90,7 +56,7 @@
     "youtube-dl/12": {
       "status": "verified",
       "winner": "model",
-      "edit": "                    op = lambda attr, value: not str_op(attr, value)",
+      "edit": "[{\"before\": \"                    op = lambda attr, value: not str_op\", \"after\": \"                    op = lambda attr, value: not str_op(attr, value)\"}]",
       "selectors": [
         "test/test_YoutubeDL.py::TestFormatSelection::test_format_selection_string_ops"
       ],
@@ -101,32 +67,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "test/test_YoutubeDL.py::TestFormatSelection::test_format_selection_string_ops"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "test/test_YoutubeDL.py::TestFormatSelection::test_format_selection_string_ops"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:3b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "test/test_YoutubeDL.py::TestFormatSelection::test_format_selection_string_ops"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:14b",
-          "field": "revision",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "test/test_YoutubeDL.py::TestFormatSelection::test_format_selection_string_ops"
@@ -137,7 +79,7 @@
     "scrapy/20": {
       "status": "verified",
       "winner": "model",
-      "edit": "            for url in sitemap_urls_from_robots(response.text):",
+      "edit": "[{\"before\": \"            for url in sitemap_urls_from_robots(response.body):\", \"after\": \"            for url in sitemap_urls_from_robots(response.text):\"}]",
       "selectors": [
         "tests/test_spider.py::SitemapSpiderTest::test_get_sitemap_urls_from_robotstxt"
       ],
@@ -148,8 +90,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "tests/test_spider.py::SitemapSpiderTest::test_get_sitemap_urls_from_robotstxt"
@@ -159,8 +101,8 @@
     },
     "fastapi/12": {
       "status": "verified",
-      "winner": "rules",
-      "edit": "            if self.auto_error:\n                raise HTTPException(\n                    status_code=HTTP_403_FORBIDDEN,\n                    detail=\"Invalid authentication credentials\",\n                )\n            else:\n                return None",
+      "winner": "model",
+      "edit": "[{\"before\": \"        if scheme.lower() != \\\"bearer\\\":\\n            raise HTTPException(\\n                status_code=HTTP_403_FORBIDDEN,\\n                detail=\\\"Invalid authentication credentials\\\",\\n            )\", \"after\": \"        if scheme.lower() != \\\"bearer\\\":\\n            if self.auto_error:\\n                raise HTTPException(\\n                    status_code=HTTP_403_FORBIDDEN,\\n                    detail=\\\"Invalid authentication credentials\\\",\\n                )\\n            else:\\n                return None\"}]",
       "selectors": [
         "tests/test_security_http_bearer_optional.py::test_security_http_bearer_incorrect_scheme_credentials"
       ],
@@ -171,32 +113,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "tests/test_security_http_bearer_optional.py::test_security_http_bearer_incorrect_scheme_credentials"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "tests/test_security_http_bearer_optional.py::test_security_http_bearer_incorrect_scheme_credentials"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:3b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "tests/test_security_http_bearer_optional.py::test_security_http_bearer_incorrect_scheme_credentials"
-          ]
-        },
-        {
-          "model": "static",
-          "field": "mutation",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "tests/test_security_http_bearer_optional.py::test_security_http_bearer_incorrect_scheme_credentials"
@@ -207,7 +125,7 @@
     "tornado/2": {
       "status": "verified",
       "winner": "model",
-      "edit": "                and \"Transfer-Encoding\" in headers",
+      "edit": "[{\"before\": \"        if self._chunking_output:\\n            headers[\\\"Transfer-Encoding\\\"] = \\\"chunked\\\"\", \"after\": \"        if self._chunking_output:\\n            if self.is_client:\\n                headers = httputil.HTTPHeaders(headers)\\n            headers[\\\"Transfer-Encoding\\\"] = \\\"chunked\\\"\"}]",
       "selectors": [
         "tornado/test/httpclient_test.py::HTTPClientCommonTestCase::test_redirect_put_without_body"
       ],
@@ -218,14 +136,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
-          "status": "blocked",
-          "ids": []
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "raw",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "tornado/test/httpclient_test.py::HTTPClientCommonTestCase::test_redirect_put_without_body"
@@ -235,8 +147,8 @@
     },
     "youtube-dl/10": {
       "status": "verified",
-      "winner": "rules",
-      "edit": "        \"(?:[^\"\\\\]|\\\\.)*\"|\n        '(?:[^'\\\\]|\\\\.)*'|",
+      "winner": "model",
+      "edit": "[{\"before\": \"        \\\"(?:[^\\\"\\\\\\\\]*(?:\\\\\\\\\\\\\\\\|\\\\\\\\\\\")?)*\\\"|\\n        '(?:[^'\\\\\\\\]*(?:\\\\\\\\\\\\\\\\|\\\\\\\\')?)*'|\", \"after\": \"        \\\"(?:[^\\\"\\\\\\\\]|\\\\\\\\.)*\\\"|\\n        '(?:[^'\\\\\\\\]|\\\\\\\\.)*'|\"}]",
       "selectors": [
         "test/test_utils.py::TestUtil::test_js_to_json_realworld"
       ],
@@ -247,48 +159,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "test/test_utils.py::TestUtil::test_js_to_json_realworld"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:3b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "test/test_utils.py::TestUtil::test_js_to_json_realworld"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:14b",
-          "field": "revision",
-          "status": "fail",
-          "ids": [
-            "test/test_utils.py::TestUtil::test_js_to_json_realworld"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "revision",
-          "status": "fail",
-          "ids": [
-            "test/test_utils.py::TestUtil::test_js_to_json_realworld"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "revision",
-          "status": "fail",
-          "ids": [
-            "test/test_utils.py::TestUtil::test_js_to_json_realworld"
-          ]
-        },
-        {
-          "model": "static",
-          "field": "search",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "test/test_utils.py::TestUtil::test_js_to_json_realworld"
@@ -299,7 +171,7 @@
     "sanic/4": {
       "status": "verified",
       "winner": "model",
-      "edit": "        if self.app.config.get('SERVER_NAME', '') and \"//\" in self.app.config['SERVER_NAME']:\n            return self.app.url_for(view_name, _external=True, **kwargs)",
+      "edit": "[{\"before\": \"        if \\\"//\\\" in self.app.config.SERVER_NAME:\", \"after\": \"        if \\\"//\\\" in (self.app.config.get(\\\"SERVER_NAME\\\") or \\\"\\\"):\"}]",
       "selectors": [
         "tests/test_requests.py::test_url_for_without_server_name"
       ],
@@ -310,22 +182,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "tests/test_requests.py::test_url_for_without_server_name"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "raw",
-          "status": "blocked",
-          "ids": []
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "revision",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "tests/test_requests.py::test_url_for_without_server_name"
@@ -336,7 +194,7 @@
     "youtube-dl/28": {
       "status": "verified",
       "winner": "model",
-      "edit": "        return chr(int(numstr, base)) if int(numstr, base) < 0x110000 else '&%s;' % entity",
+      "edit": "[{\"before\": \"        return compat_chr(int(numstr, base))\", \"after\": \"        try:\\n            return compat_chr(int(numstr, base))\\n        except (ValueError, OverflowError):\\n            pass\"}]",
       "selectors": [
         "test/test_utils.py::TestUtil::test_unescape_html"
       ],
@@ -347,24 +205,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "test/test_utils.py::TestUtil::test_unescape_html"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "test/test_utils.py::TestUtil::test_unescape_html"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:14b",
-          "field": "revision",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "test/test_utils.py::TestUtil::test_unescape_html"
@@ -375,7 +217,7 @@
     "thefuck/19": {
       "status": "verified",
       "winner": "model",
-      "edit": "    return replace_argument(command.script, 'push', 'push --force-with-lease')",
+      "edit": "[{\"before\": \"    return replace_argument(command.script, 'push', 'push --force')\", \"after\": \"    return replace_argument(command.script, 'push', 'push --force-with-lease')\"}]",
       "selectors": [
         "tests/rules/test_git_push_force.py::test_get_new_command"
       ],
@@ -388,8 +230,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "tests/rules/test_git_push_force.py::test_get_new_command[command0-git push --force-with-lease]",
@@ -401,8 +243,8 @@
     },
     "luigi/7": {
       "status": "verified",
-      "winner": "rules",
-      "edit": "        if not (task.status in (RUNNING, BATCH_RUNNING) and status in (PENDING, UNKNOWN)) or new_deps:\n            # don't allow re-scheduling of task while it is running, it must either fail or succeed first",
+      "winner": "model",
+      "edit": "[{\"before\": \"        if new_status == DISABLED and task.status in (RUNNING, BATCH_RUNNING):\\n            return\", \"after\": \"        if new_status in (DISABLED, UNKNOWN) and task.status in (RUNNING, BATCH_RUNNING):\\n            return\"}]",
       "selectors": [
         "test/scheduler_api_test.py::SchedulerApiTest::test_status_wont_override"
       ],
@@ -413,46 +255,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "test/scheduler_api_test.py::SchedulerApiTest::test_status_wont_override"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "raw",
-          "status": "blocked",
-          "ids": []
-        },
-        {
-          "model": "qwen2.5-coder:3b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "test/scheduler_api_test.py::SchedulerApiTest::test_status_wont_override"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:14b",
-          "field": "revision",
-          "status": "fail",
-          "ids": [
-            "test/scheduler_api_test.py::SchedulerApiTest::test_status_wont_override"
-          ]
-        },
-        {
-          "model": "static",
-          "field": "mutation",
-          "status": "fail",
-          "ids": [
-            "test/scheduler_api_test.py::SchedulerApiTest::test_status_wont_override"
-          ]
-        },
-        {
-          "model": "static",
-          "field": "search",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "test/scheduler_api_test.py::SchedulerApiTest::test_status_wont_override"
@@ -462,8 +266,8 @@
     },
     "scrapy/35": {
       "status": "verified",
-      "winner": "rules",
-      "edit": "    cls_path = settings.get('SPIDER_MANAGER_CLASS', settings.get('SPIDER_LOADER_CLASS'))",
+      "winner": "model",
+      "edit": "[{\"before\": \"    cls_path = settings.get('SPIDER_LOADER_CLASS',\\n                            settings.get('SPIDER_MANAGER_CLASS'))\", \"after\": \"    cls_path = settings.get('SPIDER_MANAGER_CLASS') or settings.get('SPIDER_LOADER_CLASS')\"}]",
       "selectors": [
         "tests/test_crawler.py::CrawlerRunnerTestCase::test_spidermanager_deprecation"
       ],
@@ -474,40 +278,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "tests/test_crawler.py::CrawlerRunnerTestCase::test_spidermanager_deprecation"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "tests/test_crawler.py::CrawlerRunnerTestCase::test_spidermanager_deprecation"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:3b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "tests/test_crawler.py::CrawlerRunnerTestCase::test_spidermanager_deprecation"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:14b",
-          "field": "revision",
-          "status": "fail",
-          "ids": [
-            "tests/test_crawler.py::CrawlerRunnerTestCase::test_spidermanager_deprecation"
-          ]
-        },
-        {
-          "model": "static",
-          "field": "mutation",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "tests/test_crawler.py::CrawlerRunnerTestCase::test_spidermanager_deprecation"
@@ -517,8 +289,8 @@
     },
     "thefuck/32": {
       "status": "verified",
-      "winner": "rules",
-      "edit": "    return (command.script.split()[:1] == ['ls']) and not ('ls -' in command.script)",
+      "winner": "model",
+      "edit": "[{\"before\": \"    return 'ls' in command.script and not ('ls -' in command.script)\", \"after\": \"    return command.script.split(' ')[0] == 'ls' and not command.script.startswith('ls -')\"}]",
       "selectors": [
         "tests/rules/test_ls_lah.py::test_match"
       ],
@@ -529,40 +301,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "tests/rules/test_ls_lah.py::test_match"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "tests/rules/test_ls_lah.py::test_match"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:3b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "tests/rules/test_ls_lah.py::test_match"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "revision",
-          "status": "fail",
-          "ids": [
-            "tests/rules/test_ls_lah.py::test_match"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:14b",
-          "field": "prediction",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "tests/rules/test_ls_lah.py::test_match"
@@ -572,8 +312,8 @@
     },
     "luigi/3": {
       "status": "verified",
-      "winner": "rules",
-      "edit": "        except TypeError:\n            return tuple(json.loads(x, object_pairs_hook=_FrozenOrderedDict))\n        except ValueError:\n            return literal_eval(x)  # if this causes an error, let that error be raised.",
+      "winner": "model",
+      "edit": "[{\"before\": \"            return tuple(tuple(x) for x in json.loads(x, object_pairs_hook=_FrozenOrderedDict))\", \"after\": \"            return tuple(tuple(item) if isinstance(item, list) else item\\n                         for item in json.loads(x, object_pairs_hook=_FrozenOrderedDict))\"}]",
       "selectors": [
         "test/parameter_test.py::TestSerializeTupleParameter::testSerialize"
       ],
@@ -584,32 +324,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "test/parameter_test.py::TestSerializeTupleParameter::testSerialize"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:14b",
-          "field": "revision",
-          "status": "fail",
-          "ids": [
-            "test/parameter_test.py::TestSerializeTupleParameter::testSerialize"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "revision",
-          "status": "fail",
-          "ids": [
-            "test/parameter_test.py::TestSerializeTupleParameter::testSerialize"
-          ]
-        },
-        {
-          "model": "static",
-          "field": "mutation",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "test/parameter_test.py::TestSerializeTupleParameter::testSerialize"
@@ -619,8 +335,8 @@
     },
     "scrapy/21": {
       "status": "verified",
-      "winner": "rules",
-      "edit": "        pending = self._parsers[netloc]\n        self._parsers[netloc] = None\n        pending.callback(None)",
+      "winner": "model",
+      "edit": "[{\"before\": \"        if isinstance(self._parsers[netloc], Deferred):\\n            d = Deferred()\\n            def cb(result):\\n                d.callback(result)\\n                return result\\n            self._parsers[netloc].addCallback(cb)\\n            return d\\n        else:\\n            return self._parsers[netloc]\", \"after\": \"        parser = self._parsers.get(netloc)\\n        if isinstance(parser, Deferred):\\n            d = Deferred()\\n            def cb(result):\\n                d.callback(result)\\n                return result\\n            parser.addCallback(cb)\\n            return d\\n        else:\\n            return parser\"}]",
       "selectors": [
         "tests/test_downloadermiddleware_robotstxt.py::RobotsTxtMiddlewareTest::test_robotstxt_immediate_error"
       ],
@@ -631,38 +347,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "tests/test_downloadermiddleware_robotstxt.py::RobotsTxtMiddlewareTest::test_robotstxt_immediate_error"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:14b",
-          "field": "revision",
-          "status": "fail",
-          "ids": [
-            "tests/test_downloadermiddleware_robotstxt.py::RobotsTxtMiddlewareTest::test_robotstxt_immediate_error"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "revision",
-          "status": "timeout",
-          "ids": []
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "revision",
-          "status": "fail",
-          "ids": [
-            "tests/test_downloadermiddleware_robotstxt.py::RobotsTxtMiddlewareTest::test_robotstxt_immediate_error"
-          ]
-        },
-        {
-          "model": "static",
-          "field": "mutation",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "tests/test_downloadermiddleware_robotstxt.py::RobotsTxtMiddlewareTest::test_robotstxt_immediate_error"
@@ -672,8 +358,8 @@
     },
     "luigi/19": {
       "status": "verified",
-      "winner": "rules",
-      "edit": "        if new_status == FAILED and task.can_disable() and task.status != DISABLED:",
+      "winner": "model",
+      "edit": "[{\"before\": \"        if config:\\n            self.set_status(task, FAILED, config)\\n            task.failures.clear()\\n\\n    def set_status(self, task, new_status, config=None):\", \"after\": \"        if config:\\n            self.set_status(task, FAILED, config, count_failure=False)\\n\\n    def set_status(self, task, new_status, config=None, count_failure=True):\"}, {\"before\": \"        if new_status == FAILED and task.can_disable():\", \"after\": \"        if new_status == FAILED and count_failure and task.can_disable():\"}]",
       "selectors": [
         "test/central_planner_test.py::CentralPlannerTest::test_automatic_re_enable_with_one_failure_allowed"
       ],
@@ -684,56 +370,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "test/central_planner_test.py::CentralPlannerTest::test_automatic_re_enable_with_one_failure_allowed"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "test/central_planner_test.py::CentralPlannerTest::test_automatic_re_enable_with_one_failure_allowed"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:3b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "test/central_planner_test.py::CentralPlannerTest::test_automatic_re_enable_with_one_failure_allowed"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:14b",
-          "field": "revision",
-          "status": "fail",
-          "ids": [
-            "test/central_planner_test.py::CentralPlannerTest::test_automatic_re_enable_with_one_failure_allowed"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "revision",
-          "status": "fail",
-          "ids": [
-            "test/central_planner_test.py::CentralPlannerTest::test_automatic_re_enable_with_one_failure_allowed"
-          ]
-        },
-        {
-          "model": "static",
-          "field": "mutation",
-          "status": "fail",
-          "ids": [
-            "test/central_planner_test.py::CentralPlannerTest::test_automatic_re_enable_with_one_failure_allowed"
-          ]
-        },
-        {
-          "model": "static",
-          "field": "search",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "test/central_planner_test.py::CentralPlannerTest::test_automatic_re_enable_with_one_failure_allowed"
@@ -744,7 +382,7 @@
     "luigi/18": {
       "status": "verified",
       "winner": "model",
-      "edit": "            elif task.scheduler_disable_time is not None and new_status != DISABLED:",
+      "edit": "[{\"before\": \"            elif task.scheduler_disable_time is not None:\\n                return\", \"after\": \"            elif task.scheduler_disable_time is not None and new_status != DISABLED:\\n                return\"}]",
       "selectors": [
         "test/central_planner_test.py::CentralPlannerTest::test_no_automatic_re_enable_after_auto_then_manual_disable"
       ],
@@ -755,8 +393,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "test/central_planner_test.py::CentralPlannerTest::test_no_automatic_re_enable_after_auto_then_manual_disable"
@@ -766,8 +404,8 @@
     },
     "thefuck/29": {
       "status": "verified",
-      "winner": "rules",
-      "edit": "        \"\"\"Returns new settings with new values from `kwargs`.\"\"\"\n        conf = dict(kwargs)\n        conf.update(self)",
+      "winner": "model",
+      "edit": "[{\"before\": \"        conf = dict(self)\\n        conf.update(kwargs)\\n        return Settings(conf)\", \"after\": \"        kwargs.update(self)\\n        return Settings(kwargs)\"}]",
       "selectors": [
         "tests/test_types.py::test_update_settings",
         "tests/test_utils.py::test_wrap_settings"
@@ -782,74 +420,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "tests/test_types.py::test_update_settings",
-            "tests/test_utils.py::test_wrap_settings[override0-old0-new0]",
-            "tests/test_utils.py::test_wrap_settings[override1-old1-new1]",
-            "tests/test_utils.py::test_wrap_settings[override2-old2-new2]"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "tests/test_types.py::test_update_settings",
-            "tests/test_utils.py::test_wrap_settings[override0-old0-new0]",
-            "tests/test_utils.py::test_wrap_settings[override1-old1-new1]",
-            "tests/test_utils.py::test_wrap_settings[override2-old2-new2]"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:3b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "tests/test_types.py::test_update_settings",
-            "tests/test_utils.py::test_wrap_settings[override0-old0-new0]",
-            "tests/test_utils.py::test_wrap_settings[override1-old1-new1]",
-            "tests/test_utils.py::test_wrap_settings[override2-old2-new2]"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:14b",
-          "field": "revision",
-          "status": "fail",
-          "ids": [
-            "tests/test_types.py::test_update_settings",
-            "tests/test_utils.py::test_wrap_settings[override0-old0-new0]",
-            "tests/test_utils.py::test_wrap_settings[override1-old1-new1]",
-            "tests/test_utils.py::test_wrap_settings[override2-old2-new2]"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "revision",
-          "status": "fail",
-          "ids": [
-            "tests/test_types.py::test_update_settings",
-            "tests/test_utils.py::test_wrap_settings[override0-old0-new0]",
-            "tests/test_utils.py::test_wrap_settings[override1-old1-new1]",
-            "tests/test_utils.py::test_wrap_settings[override2-old2-new2]"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "revision",
-          "status": "fail",
-          "ids": [
-            "tests/test_types.py::test_update_settings",
-            "tests/test_utils.py::test_wrap_settings[override0-old0-new0]",
-            "tests/test_utils.py::test_wrap_settings[override1-old1-new1]",
-            "tests/test_utils.py::test_wrap_settings[override2-old2-new2]"
-          ]
-        },
-        {
-          "model": "static",
-          "field": "mutation",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "tests/test_types.py::test_update_settings",
@@ -861,9 +433,9 @@
       ]
     },
     "tqdm/7": {
-      "status": "unresolved",
-      "winner": null,
-      "edit": null,
+      "status": "verified",
+      "winner": "model",
+      "edit": "[{\"before\": \"RE_SHLEX = re.compile(r'\\\\s*--?([^\\\\s=]+)(?:\\\\s*|=|$)')\", \"after\": \"RE_SHLEX = re.compile(r'(?:\\\\s+|(?<=\\\\s))--?([^\\\\s=]+)(?:=|\\\\s*)')\"}]",
       "selectors": [
         "tqdm/tests/tests_main.py::test_main"
       ],
@@ -874,81 +446,17 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "fail",
           "ids": [
             "tqdm/tests/tests_main.py::test_main"
           ]
         },
         {
-          "model": "qwen2.5-coder:3b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "tqdm/tests/tests_main.py::test_main"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:14b",
-          "field": "revision",
-          "status": "fail",
-          "ids": [
-            "tqdm/tests/tests_main.py::test_main"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "revision",
-          "status": "fail",
-          "ids": [
-            "tqdm/tests/tests_main.py::test_main"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "revision",
-          "status": "fail",
-          "ids": [
-            "tqdm/tests/tests_main.py::test_main"
-          ]
-        },
-        {
-          "model": "static",
-          "field": "search",
-          "status": "fail",
-          "ids": [
-            "tqdm/tests/tests_main.py::test_main"
-          ]
-        },
-        {
-          "model": "static",
-          "field": "search",
-          "status": "fail",
-          "ids": [
-            "tqdm/tests/tests_main.py::test_main"
-          ]
-        },
-        {
-          "model": "static",
-          "field": "search",
-          "status": "fail",
-          "ids": [
-            "tqdm/tests/tests_main.py::test_main"
-          ]
-        },
-        {
-          "model": "static",
-          "field": "search",
-          "status": "fail",
-          "ids": [
-            "tqdm/tests/tests_main.py::test_main"
-          ]
-        },
-        {
-          "model": "static",
-          "field": "search",
-          "status": "fail",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
+          "status": "pass",
           "ids": [
             "tqdm/tests/tests_main.py::test_main"
           ]
@@ -958,7 +466,7 @@
     "thefuck/21": {
       "status": "verified",
       "winner": "model",
-      "edit": "    return (len(command.script.split()) > 1\n    and command.script.split()[1] == 'stash'\n    and 'usage:' in command.stderr)",
+      "edit": "[{\"before\": \"    return (command.script.split()[1] == 'stash'\\n            and 'usage:' in command.stderr)\", \"after\": \"    return (command.script.split()[1:2] == ['stash']\\n            and 'usage:' in command.stderr)\"}]",
       "selectors": [
         "tests/rules/test_git_fix_stash.py::test_not_match"
       ],
@@ -969,24 +477,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "tests/rules/test_git_fix_stash.py::test_not_match"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:3b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "tests/rules/test_git_fix_stash.py::test_not_match"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "revision",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "tests/rules/test_git_fix_stash.py::test_not_match"
@@ -996,8 +488,8 @@
     },
     "black/4": {
       "status": "verified",
-      "winner": "rules",
-      "edit": "        if self.previous_line is None:\n            before = 0\n        else:\n            before -= self.previous_after",
+      "winner": "model",
+      "edit": "[{\"before\": \"            before = min(before, max_allowed)\\n            first_leaf.prefix = \\\"\\\"\", \"after\": \"            before = min(before, max_allowed) if self.previous_line is not None else 0\\n            first_leaf.prefix = \\\"\\\"\"}]",
       "selectors": [
         "tests/test_black.py::BlackTestCase::test_beginning_backslash"
       ],
@@ -1008,32 +500,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "tests/test_black.py::BlackTestCase::test_beginning_backslash"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:3b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "tests/test_black.py::BlackTestCase::test_beginning_backslash"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:14b",
-          "field": "revision",
-          "status": "fail",
-          "ids": [
-            "tests/test_black.py::BlackTestCase::test_beginning_backslash"
-          ]
-        },
-        {
-          "model": "static",
-          "field": "search",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "tests/test_black.py::BlackTestCase::test_beginning_backslash"
@@ -1044,7 +512,7 @@
     "youtube-dl/11": {
       "status": "verified",
       "winner": "model",
-      "edit": "    if isinstance(int_str, int):\n        return int_str",
+      "edit": "[{\"before\": \"    int_str = re.sub(r'[,\\\\.\\\\+]', '', int_str)\", \"after\": \"    if isinstance(int_str, compat_basestring):\\n        int_str = re.sub(r'[,\\\\.\\\\+]', '', int_str)\"}]",
       "selectors": [
         "test/test_utils.py::TestUtil::test_str_to_int"
       ],
@@ -1055,32 +523,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "test/test_utils.py::TestUtil::test_str_to_int"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "test/test_utils.py::TestUtil::test_str_to_int"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:3b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "test/test_utils.py::TestUtil::test_str_to_int"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "revision",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "test/test_utils.py::TestUtil::test_str_to_int"
@@ -1090,8 +534,8 @@
     },
     "youtube-dl/15": {
       "status": "verified",
-      "winner": "rules",
-      "edit": "        \\b[a-zA-Z_][.a-zA-Z_0-9]*|",
+      "winner": "model",
+      "edit": "[{\"before\": \"        [a-zA-Z_][.a-zA-Z_0-9]*|\", \"after\": \"        \\\\b[a-zA-Z_][.a-zA-Z_0-9]*|\"}]",
       "selectors": [
         "test/test_utils.py::TestUtil::test_js_to_json_realworld"
       ],
@@ -1102,16 +546,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "test/test_utils.py::TestUtil::test_js_to_json_realworld"
-          ]
-        },
-        {
-          "model": "static",
-          "field": "search",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "test/test_utils.py::TestUtil::test_js_to_json_realworld"
@@ -1122,7 +558,7 @@
     "httpie/4": {
       "status": "verified",
       "winner": "model",
-      "edit": "if 'host' not in headers:",
+      "edit": "[{\"before\": \"        if 'Host' not in headers:\\n            headers['Host'] = url.netloc.split('@')[-1]\", \"after\": \"        if not any(name.lower() == 'host' for name in headers):\\n            headers['Host'] = url.netloc.split('@')[-1]\"}]",
       "selectors": [
         "tests/test_regressions.py::test_Host_header_overwrite"
       ],
@@ -1133,8 +569,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "tests/test_regressions.py::test_Host_header_overwrite"
@@ -1145,7 +581,7 @@
     "scrapy/32": {
       "status": "verified",
       "winner": "model",
-      "edit": "        configure_logging(self.settings)\n        log_scrapy_info(self.settings)",
+      "edit": "[{\"before\": \"        configure_logging(settings)\\n        log_scrapy_info(settings)\", \"after\": \"        configure_logging(self.settings)\\n        log_scrapy_info(self.settings)\"}]",
       "selectors": [
         "tests/test_crawler.py::CrawlerProcessTest::test_crawler_process_accepts_dict"
       ],
@@ -1156,8 +592,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "tests/test_crawler.py::CrawlerProcessTest::test_crawler_process_accepts_dict"
@@ -1168,7 +604,7 @@
     "cookiecutter/3": {
       "status": "verified",
       "winner": "model",
-      "edit": "        prompt, type=click.Choice(choices), default=default, show_choices=False",
+      "edit": "[{\"before\": \"    user_choice = click.prompt(\\n        prompt, type=click.Choice(choices), default=default\\n    )\", \"after\": \"    user_choice = click.prompt(\\n        prompt, type=click.Choice(choices), default=default, show_choices=False\\n    )\"}]",
       "selectors": [
         "tests/test_read_user_choice.py::test_click_invocation"
       ],
@@ -1182,41 +618,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "tests/test_read_user_choice.py::test_click_invocation[1-hello]",
-            "tests/test_read_user_choice.py::test_click_invocation[2-world]",
-            "tests/test_read_user_choice.py::test_click_invocation[3-foo]",
-            "tests/test_read_user_choice.py::test_click_invocation[4-bar]"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "tests/test_read_user_choice.py::test_click_invocation[1-hello]",
-            "tests/test_read_user_choice.py::test_click_invocation[2-world]",
-            "tests/test_read_user_choice.py::test_click_invocation[3-foo]",
-            "tests/test_read_user_choice.py::test_click_invocation[4-bar]"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:3b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "tests/test_read_user_choice.py::test_click_invocation[1-hello]",
-            "tests/test_read_user_choice.py::test_click_invocation[2-world]",
-            "tests/test_read_user_choice.py::test_click_invocation[3-foo]",
-            "tests/test_read_user_choice.py::test_click_invocation[4-bar]"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:14b",
-          "field": "revision",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "tests/test_read_user_choice.py::test_click_invocation[1-hello]",
@@ -1230,7 +633,7 @@
     "luigi/28": {
       "status": "verified",
       "winner": "model",
-      "edit": "            return stdout and table.lower() in stdout.lower()",
+      "edit": "[{\"before\": \"            return stdout and table in stdout\", \"after\": \"            return stdout and table.lower() in stdout.lower()\"}]",
       "selectors": [
         "test/contrib/hive_test.py::HiveCommandClientTest::test_table_exists",
         "test/contrib/hive_test.py::HiveCommandClientTest::test_apacheclient_table_exists"
@@ -1243,8 +646,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "test/contrib/hive_test.py::HiveCommandClientTest::test_apacheclient_table_exists",
@@ -1256,7 +659,7 @@
     "scrapy/2": {
       "status": "verified",
       "winner": "model",
-      "edit": "        if self.limit is not None:\n            while len(self) >= self.limit:\n                self.popitem(last=False)",
+      "edit": "[{\"before\": \"        while len(self) >= self.limit:\", \"after\": \"        while self.limit is not None and len(self) >= self.limit:\"}]",
       "selectors": [
         "tests/test_utils_datatypes.py::LocalCacheTest::test_cache_without_limit"
       ],
@@ -1267,8 +670,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "tests/test_utils_datatypes.py::LocalCacheTest::test_cache_without_limit"
@@ -1279,7 +682,7 @@
     "scrapy/18": {
       "status": "verified",
       "winner": "model",
-      "edit": "            filename = to_native_str(content_disposition, encoding='latin-1').split(';')[1].split('=')[1].strip('\"\\'')",
+      "edit": "[{\"before\": \"            filename = to_native_str(content_disposition).split(';')[1].split('=')[1]\", \"after\": \"            filename = to_native_str(content_disposition, errors='replace').split(';')[1].split('=')[1]\"}]",
       "selectors": [
         "tests/test_responsetypes.py::ResponseTypesTest::test_from_content_disposition"
       ],
@@ -1290,32 +693,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "tests/test_responsetypes.py::ResponseTypesTest::test_from_content_disposition"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "tests/test_responsetypes.py::ResponseTypesTest::test_from_content_disposition"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:14b",
-          "field": "revision",
-          "status": "fail",
-          "ids": [
-            "tests/test_responsetypes.py::ResponseTypesTest::test_from_content_disposition"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "revision",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "tests/test_responsetypes.py::ResponseTypesTest::test_from_content_disposition"
@@ -1326,7 +705,7 @@
     "scrapy/29": {
       "status": "verified",
       "winner": "model",
-      "edit": "    if parsed.hostname:\n        s += b\"Host: \" + to_bytes(parsed.hostname) + b\"\\r\\n\"",
+      "edit": "[{\"before\": \"    s += b\\\"Host: \\\" + to_bytes(parsed.hostname) + b\\\"\\\\r\\\\n\\\"\", \"after\": \"    if parsed.hostname is not None:\\n        s += b\\\"Host: \\\" + to_bytes(parsed.hostname) + b\\\"\\\\r\\\\n\\\"\"}]",
       "selectors": [
         "tests/test_utils_request.py::UtilsRequestTest::test_request_httprepr_for_non_http_request"
       ],
@@ -1337,8 +716,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "tests/test_utils_request.py::UtilsRequestTest::test_request_httprepr_for_non_http_request"
@@ -1348,8 +727,8 @@
     },
     "youtube-dl/26": {
       "status": "verified",
-      "winner": "rules",
-      "edit": "        \\b(?:0[xX][0-9a-fA-F]+|0+[0-7]+)(?:\\s*:)?|",
+      "winner": "model",
+      "edit": "[{\"before\": \"        (?:0[xX][0-9a-fA-F]+|0+[0-7]+)(?:\\\\s*:)?|\", \"after\": \"        (?<![\\\\w.])(?:0[xX][0-9a-fA-F]+|0+[0-7]+)\\\\b(?:\\\\s*:)?|\"}]",
       "selectors": [
         "test/test_utils.py::TestUtil::test_js_to_json_realworld"
       ],
@@ -1360,24 +739,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "test/test_utils.py::TestUtil::test_js_to_json_realworld"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "revision",
-          "status": "fail",
-          "ids": [
-            "test/test_utils.py::TestUtil::test_js_to_json_realworld"
-          ]
-        },
-        {
-          "model": "static",
-          "field": "search",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "test/test_utils.py::TestUtil::test_js_to_json_realworld"
@@ -1388,7 +751,7 @@
     "thefuck/2": {
       "status": "verified",
       "winner": "model",
-      "edit": "            for path in os.environ.get('PATH', '').split(os.pathsep)",
+      "edit": "[{\"before\": \"            for path in os.environ.get('PATH', '').split(':')\", \"after\": \"            for path in os.environ.get('PATH', '').split(os.pathsep)\"}]",
       "selectors": [
         "tests/test_utils.py::test_get_all_executables_pathsep"
       ],
@@ -1400,8 +763,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "tests/test_utils.py::test_get_all_executables_pathsep[/foo:/bar:/baz:/foo/bar-:]",
@@ -1412,8 +775,8 @@
     },
     "scrapy/40": {
       "status": "verified",
-      "winner": "rules",
-      "edit": "        if not isinstance(value, (str, bytes)):\n            return value\n        if self.binary:\n            return to_bytes(value, encoding=self.encoding)\n        else:\n            return to_unicode(value, encoding=self.encoding)",
+      "winner": "model",
+      "edit": "[{\"before\": \"        if is_listlike(value):\\n            return [self._serialize_value(v) for v in value]\\n        if self.binary:\", \"after\": \"        if is_listlike(value):\\n            return [self._serialize_value(v) for v in value]\\n        if not isinstance(value, (six.binary_type, six.text_type)):\\n            return value\\n        if self.binary:\"}]",
       "selectors": [
         "tests/test_exporters.py::PythonItemExporterTest::test_other_python_types_item"
       ],
@@ -1424,24 +787,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:3b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "tests/test_exporters.py::PythonItemExporterTest::test_other_python_types_item"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "revision",
-          "status": "fail",
-          "ids": [
-            "tests/test_exporters.py::PythonItemExporterTest::test_other_python_types_item"
-          ]
-        },
-        {
-          "model": "static",
-          "field": "search",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "tests/test_exporters.py::PythonItemExporterTest::test_other_python_types_item"
@@ -1452,7 +799,7 @@
     "youtube-dl/29": {
       "status": "verified",
       "winner": "model",
-      "edit": "    return compat_str(upload_date) if upload_date else None",
+      "edit": "[{\"before\": \"    return compat_str(upload_date)\", \"after\": \"    return str_or_none(upload_date)\"}]",
       "selectors": [
         "test/test_utils.py::TestUtil::test_unified_dates"
       ],
@@ -1463,8 +810,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "test/test_utils.py::TestUtil::test_unified_dates"
@@ -1475,7 +822,7 @@
     "thefuck/27": {
       "status": "verified",
       "winner": "model",
-      "edit": "    return command.script[:command.script.find(' ')] + ' http://' + command.script[command.script.find(' ')+1:]",
+      "edit": "[{\"before\": \"    return 'open http://' + command.script[5:]\", \"after\": \"    opener, url = command.script.split(None, 1)\\n    return opener + ' http://' + url\"}]",
       "selectors": [
         "tests/rules/test_open.py::test_get_new_command"
       ],
@@ -1494,56 +841,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "tests/rules/test_open.py::test_get_new_command[command0-open http://foo.com]",
-            "tests/rules/test_open.py::test_get_new_command[command1-open http://foo.ly]",
-            "tests/rules/test_open.py::test_get_new_command[command2-open http://foo.org]",
-            "tests/rules/test_open.py::test_get_new_command[command3-open http://foo.net]",
-            "tests/rules/test_open.py::test_get_new_command[command4-open http://foo.se]",
-            "tests/rules/test_open.py::test_get_new_command[command5-open http://foo.io]",
-            "tests/rules/test_open.py::test_get_new_command[command6-xdg-open http://foo.io]",
-            "tests/rules/test_open.py::test_get_new_command[command7-gnome-open http://foo.io]",
-            "tests/rules/test_open.py::test_get_new_command[command8-kde-open http://foo.io]"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "tests/rules/test_open.py::test_get_new_command[command0-open http://foo.com]",
-            "tests/rules/test_open.py::test_get_new_command[command1-open http://foo.ly]",
-            "tests/rules/test_open.py::test_get_new_command[command2-open http://foo.org]",
-            "tests/rules/test_open.py::test_get_new_command[command3-open http://foo.net]",
-            "tests/rules/test_open.py::test_get_new_command[command4-open http://foo.se]",
-            "tests/rules/test_open.py::test_get_new_command[command5-open http://foo.io]",
-            "tests/rules/test_open.py::test_get_new_command[command6-xdg-open http://foo.io]",
-            "tests/rules/test_open.py::test_get_new_command[command7-gnome-open http://foo.io]",
-            "tests/rules/test_open.py::test_get_new_command[command8-kde-open http://foo.io]"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:3b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "tests/rules/test_open.py::test_get_new_command[command0-open http://foo.com]",
-            "tests/rules/test_open.py::test_get_new_command[command1-open http://foo.ly]",
-            "tests/rules/test_open.py::test_get_new_command[command2-open http://foo.org]",
-            "tests/rules/test_open.py::test_get_new_command[command3-open http://foo.net]",
-            "tests/rules/test_open.py::test_get_new_command[command4-open http://foo.se]",
-            "tests/rules/test_open.py::test_get_new_command[command5-open http://foo.io]",
-            "tests/rules/test_open.py::test_get_new_command[command6-xdg-open http://foo.io]",
-            "tests/rules/test_open.py::test_get_new_command[command7-gnome-open http://foo.io]",
-            "tests/rules/test_open.py::test_get_new_command[command8-kde-open http://foo.io]"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:14b",
-          "field": "revision",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "tests/rules/test_open.py::test_get_new_command[command0-open http://foo.com]",
@@ -1561,8 +860,8 @@
     },
     "luigi/30": {
       "status": "verified",
-      "winner": "rules",
-      "edit": "            new_deps = self._run_get_new_deps()\n            if new_deps is None:\n                status = RUNNING\n            else:\n                status = SUSPENDED\n                logger.info('[pid %s] Worker %s new requirements      %s', os.getpid(), self.worker_id, self.task.task_id)\n                return\n            if status != SUSPENDED:\n                self.task.trigger_event(Event.PROCESSING_TIME, self.task, time.time() - t0)\n                error_message = json.dumps(self.task.on_success())\n                logger.info('[pid %s] Worker %s done      %s', os.getpid(), self.worker_id, self.task.task_id)\n                self.task.trigger_event(Event.SUCCESS, self.task)\n                status = DONE",
+      "winner": "model",
+      "edit": "[{\"before\": \"            finally:\\n                if status != SUSPENDED:\\n                    self.task.trigger_event(\", \"after\": \"            finally:\\n                if status == RUNNING:\\n                    self.task.trigger_event(\"}]",
       "selectors": [
         "test/test_event_callbacks.py::TestEventCallbacks::test_failure",
         "test/test_event_callbacks.py::TestEventCallbacks::test_processing_time_handler_failure"
@@ -1575,38 +874,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
-          "status": "blocked",
-          "ids": []
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "raw",
-          "status": "blocked",
-          "ids": []
-        },
-        {
-          "model": "qwen2.5-coder:3b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "test/test_event_callbacks.py::TestEventCallbacks::test_failure",
-            "test/test_event_callbacks.py::TestEventCallbacks::test_processing_time_handler_failure"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:14b",
-          "field": "revision",
-          "status": "fail",
-          "ids": [
-            "test/test_event_callbacks.py::TestEventCallbacks::test_failure",
-            "test/test_event_callbacks.py::TestEventCallbacks::test_processing_time_handler_failure"
-          ]
-        },
-        {
-          "model": "static",
-          "field": "search",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "test/test_event_callbacks.py::TestEventCallbacks::test_failure",
@@ -1617,8 +886,8 @@
     },
     "thefuck/9": {
       "status": "verified",
-      "winner": "rules",
-      "edit": "        if upstream_option_index < len(command.script_parts):\n            command.script_parts.pop(upstream_option_index)",
+      "winner": "model",
+      "edit": "[{\"before\": \"    if upstream_option_index is not -1:\\n        command.script_parts.pop(upstream_option_index)\\n        command.script_parts.pop(upstream_option_index)\", \"after\": \"    if upstream_option_index != -1:\\n        del command.script_parts[upstream_option_index:upstream_option_index + 2]\"}]",
       "selectors": [
         "tests/rules/test_git_push.py::test_get_new_command"
       ],
@@ -1629,40 +898,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "tests/rules/test_git_push.py::test_get_new_command"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "tests/rules/test_git_push.py::test_get_new_command"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "revision",
-          "status": "fail",
-          "ids": [
-            "tests/rules/test_git_push.py::test_get_new_command"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "revision",
-          "status": "fail",
-          "ids": [
-            "tests/rules/test_git_push.py::test_get_new_command"
-          ]
-        },
-        {
-          "model": "static",
-          "field": "mutation",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "tests/rules/test_git_push.py::test_get_new_command"
@@ -1672,8 +909,8 @@
     },
     "luigi/31": {
       "status": "verified",
-      "winner": "rules",
-      "edit": "            in_workers = (assistant and bool(task.workers)) or worker in task.workers",
+      "winner": "model",
+      "edit": "[{\"before\": \"        for task in tasks:\\n            in_workers = assistant or worker in task.workers\", \"after\": \"        for task in tasks:\\n            if task.status == PENDING and not task.workers:\\n                continue\\n            in_workers = assistant or worker in task.workers\"}]",
       "selectors": [
         "test/central_planner_test.py::CentralPlannerTest::test_assistant_get_work_external_task"
       ],
@@ -1684,16 +921,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "test/central_planner_test.py::CentralPlannerTest::test_assistant_get_work_external_task"
-          ]
-        },
-        {
-          "model": "static",
-          "field": "search",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "test/central_planner_test.py::CentralPlannerTest::test_assistant_get_work_external_task"
@@ -1703,8 +932,8 @@
     },
     "luigi/22": {
       "status": "verified",
-      "winner": "rules",
-      "edit": "    def __init__(self, worker_id, last_active=None):\n        if last_active is None:\n            last_active = time.time()",
+      "winner": "model",
+      "edit": "[{\"before\": \"        self.last_active = last_active  # seconds since epoch\\n        self.started = time.time()  # seconds since epoch\", \"after\": \"        self.started = time.time()  # seconds since epoch\\n        self.last_active = _get_default(last_active, self.started)  # seconds since epoch\"}]",
       "selectors": [
         "test/scheduler_test.py::SchedulerTest::test_worker_prune_after_init"
       ],
@@ -1715,40 +944,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "test/scheduler_test.py::SchedulerTest::test_worker_prune_after_init"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:3b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "test/scheduler_test.py::SchedulerTest::test_worker_prune_after_init"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "revision",
-          "status": "fail",
-          "ids": [
-            "test/scheduler_test.py::SchedulerTest::test_worker_prune_after_init"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "revision",
-          "status": "fail",
-          "ids": [
-            "test/scheduler_test.py::SchedulerTest::test_worker_prune_after_init"
-          ]
-        },
-        {
-          "model": "static",
-          "field": "search",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "test/scheduler_test.py::SchedulerTest::test_worker_prune_after_init"
@@ -1759,7 +956,7 @@
     "tqdm/4": {
       "status": "verified",
       "winner": "model",
-      "edit": "            if total:\n                total *= unit_scale",
+      "edit": "[{\"before\": \"            total *= unit_scale\\n            n *= unit_scale\", \"after\": \"            if total is not None:\\n                total *= unit_scale\\n            n *= unit_scale\"}]",
       "selectors": [
         "tqdm/tests/tests_tqdm.py::test_nototal"
       ],
@@ -1770,8 +967,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "tqdm/tests/tests_tqdm.py::test_nototal"
@@ -1780,9 +977,9 @@
       ]
     },
     "tqdm/6": {
-      "status": "unresolved",
-      "winner": null,
-      "edit": null,
+      "status": "verified",
+      "winner": "model",
+      "edit": "[{\"before\": \"            self._instances.remove(self)\\n            self.n = initial\\n            return\", \"after\": \"            self._instances.remove(self)\\n            self.n = initial\\n            self.total = total\\n            return\"}]",
       "selectors": [
         "tqdm/tests/tests_synchronisation.py::test_imap"
       ],
@@ -1793,9 +990,9 @@
       ],
       "attempts": [
         {
-          "model": "static",
-          "field": "search",
-          "status": "fail",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
+          "status": "pass",
           "ids": [
             "tqdm/tests/tests_synchronisation.py::test_imap"
           ]
@@ -1805,7 +1002,7 @@
     "ansible/15": {
       "status": "verified",
       "winner": "model",
-      "edit": "    if needs_update('state') and needs_update('vrf'):",
+      "edit": "[{\"before\": \"    if needs_update('state') and not needs_update('vrf'):\", \"after\": \"    if needs_update('state'):\"}]",
       "selectors": [
         "test/units/modules/network/eos/test_eos_eapi.py::TestEosEapiModule::test_eos_eapi_vrf"
       ],
@@ -1816,8 +1013,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "test/units/modules/network/eos/test_eos_eapi.py::TestEosEapiModule::test_eos_eapi_vrf"
@@ -1828,7 +1025,7 @@
     "tornado/11": {
       "status": "verified",
       "winner": "model",
-      "edit": "        if headers.get(\"Transfer-Encoding\", \"\").lower() == \"chunked\":",
+      "edit": "[{\"before\": \"        if headers.get(\\\"Transfer-Encoding\\\") == \\\"chunked\\\":\", \"after\": \"        if headers.get(\\\"Transfer-Encoding\\\", \\\"\\\").lower() == \\\"chunked\\\":\"}]",
       "selectors": [
         "tornado/test/httpserver_test.py::HTTPServerRawTest::test_chunked_request_uppercase"
       ],
@@ -1839,8 +1036,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "tornado/test/httpserver_test.py::HTTPServerRawTest::test_chunked_request_uppercase"
@@ -1851,7 +1048,7 @@
     "luigi/24": {
       "status": "verified",
       "winner": "model",
-      "edit": "                command += [name, '{0}={1}'.format(prop, value)]",
+      "edit": "[{\"before\": \"                command += [name, '\\\"{0}={1}\\\"'.format(prop, value)]\", \"after\": \"                command += [name, '{0}={1}'.format(prop, value)]\"}]",
       "selectors": [
         "test/contrib/spark_test.py::SparkSubmitTaskTest::test_run",
         "test/contrib/spark_test.py::SparkSubmitTaskTest::test_defaults"
@@ -1864,26 +1061,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "test/contrib/spark_test.py::SparkSubmitTaskTest::test_defaults",
-            "test/contrib/spark_test.py::SparkSubmitTaskTest::test_run"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:3b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "test/contrib/spark_test.py::SparkSubmitTaskTest::test_defaults",
-            "test/contrib/spark_test.py::SparkSubmitTaskTest::test_run"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "revision",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "test/contrib/spark_test.py::SparkSubmitTaskTest::test_defaults",
@@ -1895,7 +1074,7 @@
     "luigi/15": {
       "status": "verified",
       "winner": "model",
-      "edit": "            if task.status not in (DONE, DISABLED, UNKNOWN) or \\\n            getattr(task, 'scheduler_disable_time', None) is not None:",
+      "edit": "[{\"before\": \"            if task.status not in (DONE, DISABLED) or \\\\\", \"after\": \"            if task.status not in (DONE, DISABLED, UNKNOWN) or \\\\\"}]",
       "selectors": [
         "test/central_planner_test.py::CentralPlannerTest::test_assistants_dont_nurture_finished_statuses"
       ],
@@ -1906,8 +1085,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "test/central_planner_test.py::CentralPlannerTest::test_assistants_dont_nurture_finished_statuses"
@@ -1917,8 +1096,8 @@
     },
     "fastapi/6": {
       "status": "verified",
-      "winner": "rules",
-      "edit": "                if field.type_ in (list, tuple, set) or field.shape in sequence_shapes and isinstance(\n                    received_body, FormData\n                ):",
+      "winner": "model",
+      "edit": "[{\"before\": \"            value: Any = None\\n            if received_body is not None:\\n                if field.shape in sequence_shapes and isinstance(\\n                    received_body, FormData\\n                ):\\n                    value = received_body.getlist(field.alias)\\n                else:\\n                    value = received_body.get(field.alias)\\n            if (\\n                value is None\\n                or (isinstance(field_info, params.Form) and value == \\\"\\\")\\n                or (\\n                    isinstance(field_info, params.Form)\\n                    and field.shape in sequence_shapes\\n                    and len(value) == 0\\n                )\", \"after\": \"            value: Any = None\\n            is_sequence = field.shape in sequence_shapes or lenient_issubclass(\\n                field.type_, sequence_types\\n            )\\n            if received_body is not None:\\n                if is_sequence and isinstance(received_body, FormData):\\n                    value = received_body.getlist(field.alias)\\n                else:\\n                    value = received_body.get(field.alias)\\n            if (\\n                value is None\\n                or (isinstance(field_info, params.Form) and value == \\\"\\\")\\n                or (\\n                    isinstance(field_info, params.Form)\\n                    and is_sequence\\n                    and len(value) == 0\\n                )\"}]",
       "selectors": [
         "tests/test_forms_from_non_typing_sequences.py::test_python_list_param_as_form",
         "tests/test_forms_from_non_typing_sequences.py::test_python_set_param_as_form",
@@ -1933,44 +1112,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "tests/test_forms_from_non_typing_sequences.py::test_python_list_param_as_form",
-            "tests/test_forms_from_non_typing_sequences.py::test_python_set_param_as_form",
-            "tests/test_forms_from_non_typing_sequences.py::test_python_tuple_param_as_form"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "tests/test_forms_from_non_typing_sequences.py::test_python_list_param_as_form",
-            "tests/test_forms_from_non_typing_sequences.py::test_python_set_param_as_form",
-            "tests/test_forms_from_non_typing_sequences.py::test_python_tuple_param_as_form"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:3b",
-          "field": "raw",
-          "status": "blocked",
-          "ids": []
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "revision",
-          "status": "fail",
-          "ids": [
-            "tests/test_forms_from_non_typing_sequences.py::test_python_list_param_as_form",
-            "tests/test_forms_from_non_typing_sequences.py::test_python_set_param_as_form",
-            "tests/test_forms_from_non_typing_sequences.py::test_python_tuple_param_as_form"
-          ]
-        },
-        {
-          "model": "static",
-          "field": "mutation",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "tests/test_forms_from_non_typing_sequences.py::test_python_list_param_as_form",
@@ -1983,7 +1126,7 @@
     "luigi/17": {
       "status": "verified",
       "winner": "model",
-      "edit": "        return scheduler.CentralPlannerScheduler(prune_on_get_work=True, record_task_history=False)",
+      "edit": "[{\"before\": \"        return scheduler.CentralPlannerScheduler(prune_on_get_work=True)\", \"after\": \"        return scheduler.CentralPlannerScheduler(prune_on_get_work=True, record_task_history=False)\"}]",
       "selectors": [
         "test/scheduler_test.py::SchedulerTest::test_local_scheduler_task_history_status"
       ],
@@ -1994,32 +1137,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "test/scheduler_test.py::SchedulerTest::test_local_scheduler_task_history_status"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "test/scheduler_test.py::SchedulerTest::test_local_scheduler_task_history_status"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:3b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "test/scheduler_test.py::SchedulerTest::test_local_scheduler_task_history_status"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:14b",
-          "field": "revision",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "test/scheduler_test.py::SchedulerTest::test_local_scheduler_task_history_status"
@@ -2030,7 +1149,7 @@
     "PySnooper/3": {
       "status": "verified",
       "winner": "model",
-      "edit": "            with open(output, 'a') as output_file:",
+      "edit": "[{\"before\": \"            with open(output_path, 'a') as output_file:\", \"after\": \"            with open(output, 'a') as output_file:\"}]",
       "selectors": [
         "tests/test_pysnooper.py::test_file_output"
       ],
@@ -2041,8 +1160,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "tests/test_pysnooper.py::test_file_output"
@@ -2053,7 +1172,7 @@
     "youtube-dl/8": {
       "status": "verified",
       "winner": "model",
-      "edit": "                        current_selector = FormatSelector(PICKFIRST, (first_choice, second_choice), [])",
+      "edit": "[{\"before\": \"                        current_selector = None\\n                        selectors.append(FormatSelector(PICKFIRST, (first_choice, second_choice), []))\", \"after\": \"                        current_selector = FormatSelector(PICKFIRST, (first_choice, second_choice), [])\"}]",
       "selectors": [
         "test/test_YoutubeDL.py::TestFormatSelection::test_youtube_format_selection"
       ],
@@ -2064,8 +1183,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "test/test_YoutubeDL.py::TestFormatSelection::test_youtube_format_selection"
@@ -2076,7 +1195,7 @@
     "tornado/14": {
       "status": "verified",
       "winner": "model",
-      "edit": "            if IOLoop.current(instance=False) is not None:",
+      "edit": "[{\"before\": \"        elif make_current:\\n            if IOLoop.current(instance=False) is None:\", \"after\": \"        elif make_current:\\n            if IOLoop.current(instance=False) is not None:\"}]",
       "selectors": [
         "tornado/test/ioloop_test.py::TestIOLoopCurrent::test_force_current"
       ],
@@ -2087,8 +1206,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "tornado/test/ioloop_test.py::TestIOLoopCurrent::test_force_current"
@@ -2098,8 +1217,8 @@
     },
     "scrapy/38": {
       "status": "verified",
-      "winner": "rules",
-      "edit": "            'descendant::*[(self::input or self::button)'\n            ' and re:test(@type, \"^(submit|image)$\", \"i\")]'\n            '|descendant::button[not(@type)]',",
+      "winner": "model",
+      "edit": "[{\"before\": \"            ' and re:test(@type, \\\"^submit$\\\", \\\"i\\\")]'\\n            '|descendant::button[not(@type)]',\", \"after\": \"            ' and re:test(@type, \\\"^submit$\\\", \\\"i\\\")]'\\n            '|descendant::input[re:test(@type, \\\"^image$\\\", \\\"i\\\")]'\\n            '|descendant::button[not(@type)]',\"}]",
       "selectors": [
         "tests/test_http_request.py::FormRequestTest::test_from_response_clickdata_does_not_ignore_image"
       ],
@@ -2110,20 +1229,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
-          "status": "blocked",
-          "ids": []
-        },
-        {
-          "model": "qwen2.5-coder:3b",
-          "field": "raw",
-          "status": "blocked",
-          "ids": []
-        },
-        {
-          "model": "static",
-          "field": "mutation",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "tests/test_http_request.py::FormRequestTest::test_from_response_clickdata_does_not_ignore_image"
@@ -2134,7 +1241,7 @@
     "luigi/25": {
       "status": "verified",
       "winner": "model",
-      "edit": "        path = self.s3_load_path",
+      "edit": "[{\"before\": \"        path = self.s3_load_path()\", \"after\": \"        path = self.s3_load_path\\n        if callable(path):\\n            path = path()\"}]",
       "selectors": [
         "test/contrib/redshift_test.py::TestS3CopyToTable::test_s3_copy_to_table"
       ],
@@ -2145,8 +1252,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "test/contrib/redshift_test.py::TestS3CopyToTable::test_s3_copy_to_table"
@@ -2157,7 +1264,7 @@
     "thefuck/22": {
       "status": "verified",
       "winner": "model",
-      "edit": "        if self._cached:\n            commands = self._remove_duplicates(self._commands)\n            self._cached = [self._cached[0]] + sorted(\n                commands, key=lambda corrected_command: corrected_command.priority)\n        else:\n            self._cached = []",
+      "edit": "[{\"before\": \"        self._cached = [self._cached[0]] + sorted(\\n\", \"after\": \"        self._cached = self._cached[:1] + sorted(\\n\"}]",
       "selectors": [
         "tests/test_types.py::TestSortedCorrectedCommandsSequence::test_with_blank"
       ],
@@ -2168,16 +1275,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "tests/test_types.py::TestSortedCorrectedCommandsSequence::test_with_blank"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:14b",
-          "field": "revision",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "tests/test_types.py::TestSortedCorrectedCommandsSequence::test_with_blank"
@@ -2187,8 +1286,8 @@
     },
     "black/20": {
       "status": "verified",
-      "winner": "rules",
-      "edit": "        src_name = f\"{src}  (original)\"\n        dst_name = f\"{src}  (formatted)\"",
+      "winner": "model",
+      "edit": "[{\"before\": \"        src_name = f\\\"{src.name}  (original)\\\"\\n        dst_name = f\\\"{src.name}  (formatted)\\\"\", \"after\": \"        src_name = f\\\"{src}  (original)\\\"\\n        dst_name = f\\\"{src}  (formatted)\\\"\"}]",
       "selectors": [
         "tests/test_black.py::BlackTestCase::test_expression_diff"
       ],
@@ -2199,24 +1298,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "tests/test_black.py::BlackTestCase::test_expression_diff"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:3b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "tests/test_black.py::BlackTestCase::test_expression_diff"
-          ]
-        },
-        {
-          "model": "static",
-          "field": "search",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "tests/test_black.py::BlackTestCase::test_expression_diff"
@@ -2227,7 +1310,7 @@
     "luigi/20": {
       "status": "verified",
       "winner": "model",
-      "edit": "            if param_name in params:\n                params_str[param_name] = params[param_name].serialize(param_value)",
+      "edit": "[{\"before\": \"            if params[param_name].significant:\\n                params_str[param_name] = params[param_name].serialize(param_value)\", \"after\": \"            params_str[param_name] = params[param_name].serialize(param_value)\"}]",
       "selectors": [
         "test/task_test.py::TaskTest::test_task_to_str_to_task"
       ],
@@ -2238,16 +1321,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "test/task_test.py::TaskTest::test_task_to_str_to_task"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "raw",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "test/task_test.py::TaskTest::test_task_to_str_to_task"
@@ -2258,7 +1333,7 @@
     "cookiecutter/1": {
       "status": "verified",
       "winner": "model",
-      "edit": "        with open(context_file, encoding='utf-8') as file_handle:",
+      "edit": "[{\"before\": \"        with open(context_file) as file_handle:\", \"after\": \"        with open(context_file, encoding='utf-8') as file_handle:\"}]",
       "selectors": [
         "tests/test_generate_context.py::test_generate_context_decodes_non_ascii_chars"
       ],
@@ -2269,8 +1344,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "tests/test_generate_context.py::test_generate_context_decodes_non_ascii_chars"
@@ -2280,8 +1355,8 @@
     },
     "youtube-dl/18": {
       "status": "verified",
-      "winner": "rules",
-      "edit": "            for f in ('_type', 'url', 'ie_key', 'id', 'extractor', 'extractor_key'):",
+      "winner": "model",
+      "edit": "[{\"before\": \"            for f in ('_type', 'url', 'ie_key'):\", \"after\": \"            for f in ('_type', 'url', 'ie_key', 'id', 'extractor', 'extractor_key'):\"}]",
       "selectors": [
         "test/test_YoutubeDL.py::TestYoutubeDL::test_do_not_override_ie_key_in_url_transparent"
       ],
@@ -2292,62 +1367,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "test/test_YoutubeDL.py::TestYoutubeDL::test_do_not_override_ie_key_in_url_transparent"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "raw",
-          "status": "blocked",
-          "ids": []
-        },
-        {
-          "model": "qwen2.5-coder:3b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "test/test_YoutubeDL.py::TestYoutubeDL::test_do_not_override_ie_key_in_url_transparent"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:14b",
-          "field": "revision",
-          "status": "fail",
-          "ids": [
-            "test/test_YoutubeDL.py::TestYoutubeDL::test_do_not_override_ie_key_in_url_transparent"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "revision",
-          "status": "fail",
-          "ids": [
-            "test/test_YoutubeDL.py::TestYoutubeDL::test_do_not_override_ie_key_in_url_transparent"
-          ]
-        },
-        {
-          "model": "static",
-          "field": "search",
-          "status": "fail",
-          "ids": [
-            "test/test_YoutubeDL.py::TestYoutubeDL::test_do_not_override_ie_key_in_url_transparent"
-          ]
-        },
-        {
-          "model": "static",
-          "field": "search",
-          "status": "fail",
-          "ids": [
-            "test/test_YoutubeDL.py::TestYoutubeDL::test_do_not_override_ie_key_in_url_transparent"
-          ]
-        },
-        {
-          "model": "static",
-          "field": "search",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "test/test_YoutubeDL.py::TestYoutubeDL::test_do_not_override_ie_key_in_url_transparent"
@@ -2357,8 +1378,8 @@
     },
     "luigi/11": {
       "status": "verified",
-      "winner": "rules",
-      "edit": "                    task.params.get(name) == value for name, value in unbatched_params.items()) and self._schedulable(task)):",
+      "winner": "model",
+      "edit": "[{\"before\": \"                    len(batched_tasks) < max_batch_size and task.is_batchable() and all(\", \"after\": \"                    len(batched_tasks) < max_batch_size and task.is_batchable() and self._schedulable(task) and all(\"}]",
       "selectors": [
         "test/scheduler_api_test.py::SchedulerApiTest::test_batch_ignore_items_not_ready"
       ],
@@ -2369,26 +1390,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
-          "status": "blocked",
-          "ids": []
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "raw",
-          "status": "blocked",
-          "ids": []
-        },
-        {
-          "model": "qwen2.5-coder:3b",
-          "field": "raw",
-          "status": "blocked",
-          "ids": []
-        },
-        {
-          "model": "static",
-          "field": "search",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "test/scheduler_api_test.py::SchedulerApiTest::test_batch_ignore_items_not_ready"
@@ -2399,7 +1402,7 @@
     "black/3": {
       "status": "verified",
       "winner": "model",
-      "edit": "        exists=True, file_okay=True, dir_okay=False, readable=True, allow_dash=False",
+      "edit": "[{\"before\": \"        exists=False, file_okay=True, dir_okay=False, readable=True, allow_dash=False\", \"after\": \"        exists=True, file_okay=True, dir_okay=False, readable=True, allow_dash=False\"}]",
       "selectors": [
         "tests/test_black.py::BlackTestCase::test_invalid_config_return_code"
       ],
@@ -2410,8 +1413,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "tests/test_black.py::BlackTestCase::test_invalid_config_return_code"
@@ -2421,8 +1424,8 @@
     },
     "thefuck/4": {
       "status": "verified",
-      "winner": "rules",
-      "edit": "    alias_out = proc.stdout.read().decode('utf-8').strip().split('\\n')\n    for alias in alias_out:\n        parts = alias.replace('alias ', '', 1).replace('=', ' ', 1).split(' ', 1)\n        if len(parts) != 2:\n            continue\n        name, value = parts",
+      "winner": "model",
+      "edit": "[{\"before\": \"        name, value = alias.replace('alias ', '', 1).split(' ', 1)\\n        if name not in overridden:\", \"after\": \"        alias = alias.replace('alias ', '', 1)\\n        name, separator, value = alias.partition(' ')\\n        if '=' in name:\\n            name, separator, value = alias.partition('=')\\n        if separator and name and name not in overridden:\"}]",
       "selectors": [
         "tests/shells/test_fish.py::TestFish::test_get_aliases"
       ],
@@ -2433,72 +1436,16 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "fail",
           "ids": [
             "tests/shells/test_fish.py::TestFish::test_get_aliases"
           ]
         },
         {
-          "model": "qwen2.5-coder:7b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "tests/shells/test_fish.py::TestFish::test_get_aliases"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:3b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "tests/shells/test_fish.py::TestFish::test_get_aliases"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "revision",
-          "status": "fail",
-          "ids": [
-            "tests/shells/test_fish.py::TestFish::test_get_aliases"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "revision",
-          "status": "fail",
-          "ids": [
-            "tests/shells/test_fish.py::TestFish::test_get_aliases"
-          ]
-        },
-        {
-          "model": "static",
-          "field": "mutation",
-          "status": "fail",
-          "ids": [
-            "tests/shells/test_fish.py::TestFish::test_get_aliases"
-          ]
-        },
-        {
-          "model": "static",
-          "field": "mutation",
-          "status": "fail",
-          "ids": [
-            "tests/shells/test_fish.py::TestFish::test_get_aliases"
-          ]
-        },
-        {
-          "model": "static",
-          "field": "search",
-          "status": "fail",
-          "ids": [
-            "tests/shells/test_fish.py::TestFish::test_get_aliases"
-          ]
-        },
-        {
-          "model": "static",
-          "field": "search",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "tests/shells/test_fish.py::TestFish::test_get_aliases"
@@ -2508,8 +1455,8 @@
     },
     "pandas/115": {
       "status": "verified",
-      "winner": "rules",
-      "edit": "        order = np.argsort(inds[valid])\n        result[invalid] = np.interp(inds[invalid], inds[valid][order], yvalues[valid][order])",
+      "winner": "model",
+      "edit": "[{\"before\": \"        result[invalid] = np.interp(inds[invalid], inds[valid], yvalues[valid])\", \"after\": \"        valid_inds = inds[valid]\\n        indexer = np.argsort(valid_inds, kind=\\\"mergesort\\\")\\n        result[invalid] = np.interp(\\n            inds[invalid], valid_inds[indexer], yvalues[valid][indexer]\\n        )\"}]",
       "selectors": [
         "pandas/tests/series/test_missing.py::TestSeriesInterpolateData::test_interpolate_unsorted_index"
       ],
@@ -2521,44 +1468,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "pandas/tests/series/test_missing.py::TestSeriesInterpolateData::test_interpolate_unsorted_index[False-expected_values1]",
-            "pandas/tests/series/test_missing.py::TestSeriesInterpolateData::test_interpolate_unsorted_index[True-expected_values0]"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "pandas/tests/series/test_missing.py::TestSeriesInterpolateData::test_interpolate_unsorted_index[False-expected_values1]",
-            "pandas/tests/series/test_missing.py::TestSeriesInterpolateData::test_interpolate_unsorted_index[True-expected_values0]"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "revision",
-          "status": "fail",
-          "ids": [
-            "pandas/tests/series/test_missing.py::TestSeriesInterpolateData::test_interpolate_unsorted_index[False-expected_values1]",
-            "pandas/tests/series/test_missing.py::TestSeriesInterpolateData::test_interpolate_unsorted_index[True-expected_values0]"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "revision",
-          "status": "fail",
-          "ids": [
-            "pandas/tests/series/test_missing.py::TestSeriesInterpolateData::test_interpolate_unsorted_index[False-expected_values1]",
-            "pandas/tests/series/test_missing.py::TestSeriesInterpolateData::test_interpolate_unsorted_index[True-expected_values0]"
-          ]
-        },
-        {
-          "model": "static",
-          "field": "mutation",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "pandas/tests/series/test_missing.py::TestSeriesInterpolateData::test_interpolate_unsorted_index[False-expected_values1]",
@@ -2570,7 +1481,7 @@
     "pandas/88": {
       "status": "verified",
       "winner": "model",
-      "edit": "    if isinstance(table.columns, MultiIndex) and table.columns.nlevels > 1:",
+      "edit": "[{\"before\": \"    table = agged\\n    if table.index.nlevels > 1:\\n        # Related GH #17123\", \"after\": \"    table = agged\\n    if table.index.nlevels > 1 and index:\\n        # Related GH #17123\"}]",
       "selectors": [
         "pandas/tests/reshape/test_pivot.py::TestPivotTable::test_pivot_table_multiindex_only"
       ],
@@ -2584,41 +1495,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "pandas/tests/reshape/test_pivot.py::TestPivotTable::test_pivot_table_multiindex_only[cols0]",
-            "pandas/tests/reshape/test_pivot.py::TestPivotTable::test_pivot_table_multiindex_only[cols1]",
-            "pandas/tests/reshape/test_pivot.py::TestPivotTable::test_pivot_table_multiindex_only[cols2]",
-            "pandas/tests/reshape/test_pivot.py::TestPivotTable::test_pivot_table_multiindex_only[cols3]"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "pandas/tests/reshape/test_pivot.py::TestPivotTable::test_pivot_table_multiindex_only[cols0]",
-            "pandas/tests/reshape/test_pivot.py::TestPivotTable::test_pivot_table_multiindex_only[cols1]",
-            "pandas/tests/reshape/test_pivot.py::TestPivotTable::test_pivot_table_multiindex_only[cols2]",
-            "pandas/tests/reshape/test_pivot.py::TestPivotTable::test_pivot_table_multiindex_only[cols3]"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "revision",
-          "status": "fail",
-          "ids": [
-            "pandas/tests/reshape/test_pivot.py::TestPivotTable::test_pivot_table_multiindex_only[cols0]",
-            "pandas/tests/reshape/test_pivot.py::TestPivotTable::test_pivot_table_multiindex_only[cols1]",
-            "pandas/tests/reshape/test_pivot.py::TestPivotTable::test_pivot_table_multiindex_only[cols2]",
-            "pandas/tests/reshape/test_pivot.py::TestPivotTable::test_pivot_table_multiindex_only[cols3]"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "revision",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "pandas/tests/reshape/test_pivot.py::TestPivotTable::test_pivot_table_multiindex_only[cols0]",
@@ -2631,8 +1509,8 @@
     },
     "matplotlib/28": {
       "status": "verified",
-      "winner": "rules",
-      "edit": "        old_left, old_right = self.get_xlim()\n        if self.get_xscale() == 'log':",
+      "winner": "model",
+      "edit": "[{\"before\": \"        if left is None or right is None:\\n            # Axes init calls set_xlim(0, 1) before get_xlim() can be called,\", \"after\": \"        if (left is None or right is None or\\n                (self.get_xscale() == 'log' and (left <= 0 or right <= 0))):\\n            # Axes init calls set_xlim(0, 1) before get_xlim() can be called,\"}, {\"before\": \"        if bottom is None or top is None:\\n            # Axes init calls set_ylim(0, 1) before get_ylim() can be called,\", \"after\": \"        if (bottom is None or top is None or\\n                (self.get_yscale() == 'log' and (bottom <= 0 or top <= 0))):\\n            # Axes init calls set_ylim(0, 1) before get_ylim() can be called,\"}]",
       "selectors": [
         "lib/matplotlib/tests/test_axes.py::test_log_scales_invalid"
       ],
@@ -2643,40 +1521,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "lib/matplotlib/tests/test_axes.py::test_log_scales_invalid"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "lib/matplotlib/tests/test_axes.py::test_log_scales_invalid"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "revision",
-          "status": "fail",
-          "ids": [
-            "lib/matplotlib/tests/test_axes.py::test_log_scales_invalid"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "revision",
-          "status": "fail",
-          "ids": [
-            "lib/matplotlib/tests/test_axes.py::test_log_scales_invalid"
-          ]
-        },
-        {
-          "model": "static",
-          "field": "mutation",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "lib/matplotlib/tests/test_axes.py::test_log_scales_invalid"
@@ -2687,7 +1533,7 @@
     "pandas/151": {
       "status": "verified",
       "winner": "model",
-      "edit": "        self._ndarray[key] = value",
+      "edit": "[{\"before\": \"        values = self._ndarray\\n        t = np.result_type(value, values)\\n        if t != self._ndarray.dtype:\\n            values = values.astype(t, casting=\\\"safe\\\")\\n            values[key] = value\\n            self._dtype = PandasDtype(t)\\n            self._ndarray = values\\n        else:\\n            self._ndarray[key] = value\", \"after\": \"        self._ndarray[key] = value\"}]",
       "selectors": [
         "pandas/tests/arrays/test_numpy.py::test_setitem_object_typecode",
         "pandas/tests/arrays/test_numpy.py::test_setitem_no_coercion"
@@ -2701,28 +1547,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "pandas/tests/arrays/test_numpy.py::test_setitem_no_coercion",
-            "pandas/tests/arrays/test_numpy.py::test_setitem_object_typecode[None]",
-            "pandas/tests/arrays/test_numpy.py::test_setitem_object_typecode[object]"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "pandas/tests/arrays/test_numpy.py::test_setitem_no_coercion",
-            "pandas/tests/arrays/test_numpy.py::test_setitem_object_typecode[None]",
-            "pandas/tests/arrays/test_numpy.py::test_setitem_object_typecode[object]"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "revision",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "pandas/tests/arrays/test_numpy.py::test_setitem_no_coercion",
@@ -2735,7 +1561,7 @@
     "matplotlib/23": {
       "status": "verified",
       "winner": "model",
-      "edit": "        x0, x1 = map(x_trf.transform, dL.intervalx)\n        y0, y1 = map(y_trf.transform, dL.intervaly)",
+      "edit": "[{\"before\": \"        x0, x1 = map(x_trf.inverted().transform, dL.intervalx)\\n        y0, y1 = map(y_trf.inverted().transform, dL.intervaly)\", \"after\": \"        x0, x1 = map(x_trf.transform, dL.intervalx)\\n        y0, y1 = map(y_trf.transform, dL.intervaly)\"}]",
       "selectors": [
         "lib/matplotlib/tests/test_axes.py::test_aspect_nonlinear_adjustable_datalim"
       ],
@@ -2746,8 +1572,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "lib/matplotlib/tests/test_axes.py::test_aspect_nonlinear_adjustable_datalim"
@@ -2758,7 +1584,7 @@
     "pandas/116": {
       "status": "verified",
       "winner": "model",
-      "edit": "                left_keys = [self.left.index._values]",
+      "edit": "[{\"before\": \"                left_keys = [self.left.index.values]\", \"after\": \"                left_keys = [self.left.index._values]\"}]",
       "selectors": [
         "pandas/tests/reshape/merge/test_merge_asof.py::TestAsOfMerge::test_merge_index_column_tz"
       ],
@@ -2769,8 +1595,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "pandas/tests/reshape/merge/test_merge_asof.py::TestAsOfMerge::test_merge_index_column_tz"
@@ -2781,7 +1607,7 @@
     "pandas/64": {
       "status": "verified",
       "winner": "model",
-      "edit": "            self.df = df.loc[:, cols]",
+      "edit": "[{\"before\": \"            self.df = df\\n\\n        self.columns = self.df.columns\", \"after\": \"            self.df = df.reindex(columns=cols)\\n\\n        self.columns = self.df.columns\"}]",
       "selectors": [
         "pandas/tests/io/excel/test_writers.py::TestExcelWriter::test_write_subset_columns"
       ],
@@ -2799,8 +1625,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "pandas/tests/io/excel/test_writers.py::TestExcelWriter::test_write_subset_columns[False-None-openpyxl-.xlsm]",
@@ -2818,7 +1644,7 @@
     "pandas/50": {
       "status": "verified",
       "winner": "model",
-      "edit": "                ret[mask] = np.nan",
+      "edit": "[{\"before\": \"            if mask.any():\\n                # In other series, the leads to False, so do that here too\\n                ret[mask] = False\", \"after\": \"            if mask.any():\\n                ret[mask] = opname == \\\"__ne__\\\"\"}]",
       "selectors": [
         "pandas/tests/extension/test_categorical.py::TestComparisonOps::test_not_equal_with_na"
       ],
@@ -2831,8 +1657,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:3b",
-          "field": "raw",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "pandas/tests/extension/test_categorical.py::TestComparisonOps::test_not_equal_with_na[categories0]",
@@ -2844,8 +1670,8 @@
     },
     "pandas/58": {
       "status": "verified",
-      "winner": "rules",
-      "edit": "        if hasattr(codes, 'isna') and codes.isna().any():\n            raise ValueError('codes cannot contain NA values')\n        if hasattr(codes, 'to_numpy') and is_integer_dtype(codes.dtype):\n            codes = codes.to_numpy(dtype='int64')\n        else:\n            codes = np.asarray(codes)  # #21767",
+      "winner": "model",
+      "edit": "[{\"before\": \"        codes = np.asarray(codes)  # #21767\", \"after\": \"        if is_extension_array_dtype(codes) and is_integer_dtype(codes):\\n            if isna(codes).any():\\n                raise ValueError(\\\"codes cannot contain NA values\\\")\\n            codes = codes.to_numpy(dtype=codes.dtype.type)\\n        else:\\n            codes = np.asarray(codes)  # #21767\"}]",
       "selectors": [
         "pandas/tests/arrays/categorical/test_constructors.py::TestCategoricalConstructors::test_from_codes_with_nullable_int",
         "pandas/tests/arrays/categorical/test_constructors.py::TestCategoricalConstructors::test_from_codes_with_nullable_int_na_raises"
@@ -2858,44 +1684,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "pandas/tests/arrays/categorical/test_constructors.py::TestCategoricalConstructors::test_from_codes_with_nullable_int",
-            "pandas/tests/arrays/categorical/test_constructors.py::TestCategoricalConstructors::test_from_codes_with_nullable_int_na_raises"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "pandas/tests/arrays/categorical/test_constructors.py::TestCategoricalConstructors::test_from_codes_with_nullable_int",
-            "pandas/tests/arrays/categorical/test_constructors.py::TestCategoricalConstructors::test_from_codes_with_nullable_int_na_raises"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "revision",
-          "status": "fail",
-          "ids": [
-            "pandas/tests/arrays/categorical/test_constructors.py::TestCategoricalConstructors::test_from_codes_with_nullable_int",
-            "pandas/tests/arrays/categorical/test_constructors.py::TestCategoricalConstructors::test_from_codes_with_nullable_int_na_raises"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "revision",
-          "status": "fail",
-          "ids": [
-            "pandas/tests/arrays/categorical/test_constructors.py::TestCategoricalConstructors::test_from_codes_with_nullable_int",
-            "pandas/tests/arrays/categorical/test_constructors.py::TestCategoricalConstructors::test_from_codes_with_nullable_int_na_raises"
-          ]
-        },
-        {
-          "model": "static",
-          "field": "search",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "pandas/tests/arrays/categorical/test_constructors.py::TestCategoricalConstructors::test_from_codes_with_nullable_int",
@@ -2906,8 +1696,8 @@
     },
     "pandas/96": {
       "status": "verified",
-      "winner": "rules",
-      "edit": "                skip_bd = self.next_bday * bd",
+      "winner": "model",
+      "edit": "[{\"before\": \"                skip_bd = BusinessDay(n=bd)\", \"after\": \"                skip_bd = abs(bd) * self.next_bday\"}]",
       "selectors": [
         "pandas/tests/indexes/datetimes/test_date_range.py::test_date_range_with_custom_holidays"
       ],
@@ -2918,32 +1708,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "pandas/tests/indexes/datetimes/test_date_range.py::test_date_range_with_custom_holidays"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "pandas/tests/indexes/datetimes/test_date_range.py::test_date_range_with_custom_holidays"
-          ]
-        },
-        {
-          "model": "static",
-          "field": "search",
-          "status": "fail",
-          "ids": [
-            "pandas/tests/indexes/datetimes/test_date_range.py::test_date_range_with_custom_holidays"
-          ]
-        },
-        {
-          "model": "static",
-          "field": "search",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "pandas/tests/indexes/datetimes/test_date_range.py::test_date_range_with_custom_holidays"
@@ -2954,7 +1720,7 @@
     "pandas/117": {
       "status": "verified",
       "winner": "model",
-      "edit": "    elif isinstance(obj, (ABCSeries, np.ndarray, ABCIndexClass, ABCGeneric, list, type)):",
+      "edit": "[{\"before\": \"    elif isinstance(obj, (ABCSeries, np.ndarray, ABCIndexClass)):\\n        return _isna_ndarraylike_old(obj)\", \"after\": \"    elif isinstance(obj, (ABCSeries, np.ndarray, ABCIndexClass)):\\n        return _isna_ndarraylike_old(obj)\\n    elif isinstance(obj, (ABCDatetimeArray, ABCTimedeltaArray)):\\n        return obj.isna()\"}]",
       "selectors": [
         "pandas/tests/series/test_analytics.py::TestSeriesAnalytics::test_count"
       ],
@@ -2965,24 +1731,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "pandas/tests/series/test_analytics.py::TestSeriesAnalytics::test_count"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "pandas/tests/series/test_analytics.py::TestSeriesAnalytics::test_count"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:3b",
-          "field": "raw",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "pandas/tests/series/test_analytics.py::TestSeriesAnalytics::test_count"
@@ -2992,8 +1742,8 @@
     },
     "pandas/59": {
       "status": "verified",
-      "winner": "rules",
-      "edit": "        if self.is_freq_type:\n            window = self.win_freq\n        else:\n            window = self._get_window(other)",
+      "winner": "model",
+      "edit": "[{\"before\": \"        other = self._shallow_copy(other)\\n        window = self._get_window(other)\\n\\n        def _get_corr(a, b):\", \"after\": \"        other = self._shallow_copy(other)\\n        if self.is_freq_type:\\n            window = self.win_freq\\n        else:\\n            window = self._get_window(other)\\n\\n        def _get_corr(a, b):\"}]",
       "selectors": [
         "pandas/tests/window/test_pairwise.py::TestPairwise::test_corr_freq_memory_error"
       ],
@@ -3004,48 +1754,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "pandas/tests/window/test_pairwise.py::TestPairwise::test_corr_freq_memory_error"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "pandas/tests/window/test_pairwise.py::TestPairwise::test_corr_freq_memory_error"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:3b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "pandas/tests/window/test_pairwise.py::TestPairwise::test_corr_freq_memory_error"
-          ]
-        },
-        {
-          "model": "static",
-          "field": "search",
-          "status": "fail",
-          "ids": [
-            "pandas/tests/window/test_pairwise.py::TestPairwise::test_corr_freq_memory_error"
-          ]
-        },
-        {
-          "model": "static",
-          "field": "search",
-          "status": "fail",
-          "ids": [
-            "pandas/tests/window/test_pairwise.py::TestPairwise::test_corr_freq_memory_error"
-          ]
-        },
-        {
-          "model": "static",
-          "field": "search",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "pandas/tests/window/test_pairwise.py::TestPairwise::test_corr_freq_memory_error"
@@ -3055,8 +1765,8 @@
     },
     "pandas/10": {
       "status": "verified",
-      "winner": "rules",
-      "edit": "        if isinstance(new, (np.ndarray, ExtensionArray)) and len(new) == len(mask):",
+      "winner": "model",
+      "edit": "[{\"before\": \"        if isinstance(new, np.ndarray) and len(new) == len(mask):\\n            new = new[mask]\", \"after\": \"        if isinstance(new, (np.ndarray, ExtensionArray)) and len(new) == len(mask):\\n            new = new[mask]\"}]",
       "selectors": [
         "pandas/tests/series/methods/test_update.py::TestUpdate::test_update_extension_array_series"
       ],
@@ -3069,34 +1779,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:7b",
-          "field": "raw",
-          "status": "blocked",
-          "ids": []
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "revision",
-          "status": "fail",
-          "ids": [
-            "pandas/tests/series/methods/test_update.py::TestUpdate::test_update_extension_array_series[result0-target0-expected0]",
-            "pandas/tests/series/methods/test_update.py::TestUpdate::test_update_extension_array_series[result1-target1-expected1]",
-            "pandas/tests/series/methods/test_update.py::TestUpdate::test_update_extension_array_series[result2-target2-expected2]"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "revision",
-          "status": "fail",
-          "ids": [
-            "pandas/tests/series/methods/test_update.py::TestUpdate::test_update_extension_array_series[result0-target0-expected0]",
-            "pandas/tests/series/methods/test_update.py::TestUpdate::test_update_extension_array_series[result1-target1-expected1]",
-            "pandas/tests/series/methods/test_update.py::TestUpdate::test_update_extension_array_series[result2-target2-expected2]"
-          ]
-        },
-        {
-          "model": "static",
-          "field": "search",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "pandas/tests/series/methods/test_update.py::TestUpdate::test_update_extension_array_series[result0-target0-expected0]",
@@ -3108,8 +1792,8 @@
     },
     "matplotlib/30": {
       "status": "verified",
-      "winner": "rules",
-      "edit": "    if N == 1:\n        lut = np.array([y0[-1]])\n    else:\n        x = x * (N - 1)\n        xind = (N - 1) * np.linspace(0, 1, N) ** gamma\n        ind = np.searchsorted(x, xind)[1:-1]\n\n        distance = (xind[1:-1] - x[ind - 1]) / (x[ind] - x[ind - 1])\n        lut = np.concatenate([\n            [y1[0]],\n            distance * (y0[ind] - y1[ind - 1]) + y1[ind - 1],\n            [y0[-1]],\n        ])",
+      "winner": "model",
+      "edit": "[{\"before\": \"    # begin generation of lookup table\\n    x = x * (N - 1)\", \"after\": \"    # begin generation of lookup table\\n    if N == 1:\\n        return np.clip(y0[-1:], 0.0, 1.0)\\n    x = x * (N - 1)\"}]",
       "selectors": [
         "lib/matplotlib/tests/test_colors.py::test_makeMappingArray"
       ],
@@ -3122,48 +1806,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "lib/matplotlib/tests/test_colors.py::test_makeMappingArray[1-result2]",
-            "lib/matplotlib/tests/test_colors.py::test_makeMappingArray[2-result1]",
-            "lib/matplotlib/tests/test_colors.py::test_makeMappingArray[5-result0]"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "lib/matplotlib/tests/test_colors.py::test_makeMappingArray[1-result2]",
-            "lib/matplotlib/tests/test_colors.py::test_makeMappingArray[2-result1]",
-            "lib/matplotlib/tests/test_colors.py::test_makeMappingArray[5-result0]"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "revision",
-          "status": "fail",
-          "ids": [
-            "lib/matplotlib/tests/test_colors.py::test_makeMappingArray[1-result2]",
-            "lib/matplotlib/tests/test_colors.py::test_makeMappingArray[2-result1]",
-            "lib/matplotlib/tests/test_colors.py::test_makeMappingArray[5-result0]"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "revision",
-          "status": "fail",
-          "ids": [
-            "lib/matplotlib/tests/test_colors.py::test_makeMappingArray[1-result2]",
-            "lib/matplotlib/tests/test_colors.py::test_makeMappingArray[2-result1]",
-            "lib/matplotlib/tests/test_colors.py::test_makeMappingArray[5-result0]"
-          ]
-        },
-        {
-          "model": "static",
-          "field": "search",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "lib/matplotlib/tests/test_colors.py::test_makeMappingArray[1-result2]",
@@ -3175,8 +1819,8 @@
     },
     "pandas/63": {
       "status": "verified",
-      "winner": "rules",
-      "edit": "        return tuple(ax._convert_scalar_indexer(i, kind='loc') for ax, i in zip(self.obj.axes, key))",
+      "winner": "model",
+      "edit": "[{\"before\": \"                    raise ValueError(\\n                        \\\"At based indexing on an non-integer \\\"\\n                        \\\"index can only have non-integer \\\"\\n                        \\\"indexers\\\"\\n                    )\", \"after\": \"                    ax._convert_scalar_indexer(i, kind=\\\"loc\\\")\"}]",
       "selectors": [
         "pandas/tests/indexing/test_scalar.py::TestScalar2::test_series_at_raises_type_error"
       ],
@@ -3187,32 +1831,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "pandas/tests/indexing/test_scalar.py::TestScalar2::test_series_at_raises_type_error"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:3b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "pandas/tests/indexing/test_scalar.py::TestScalar2::test_series_at_raises_type_error"
-          ]
-        },
-        {
-          "model": "static",
-          "field": "search",
-          "status": "fail",
-          "ids": [
-            "pandas/tests/indexing/test_scalar.py::TestScalar2::test_series_at_raises_type_error"
-          ]
-        },
-        {
-          "model": "static",
-          "field": "search",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "pandas/tests/indexing/test_scalar.py::TestScalar2::test_series_at_raises_type_error"
@@ -3223,7 +1843,7 @@
     "pandas/76": {
       "status": "verified",
       "winner": "model",
-      "edit": "            except (TypeError, ValueError, OverflowError):",
+      "edit": "[{\"before\": \"                new_data = data.astype(\\\"int64\\\")\\n                if (new_data == data).all():\\n                    data = new_data\\n                    result = True\\n            except (TypeError, ValueError):\", \"after\": \"                new_data = data.astype(\\\"int64\\\")\\n                if (new_data == data).all():\\n                    data = new_data\\n                    result = True\\n            except (TypeError, ValueError, OverflowError):\"}]",
       "selectors": [
         "pandas/tests/io/json/test_pandas.py::TestPandasContainer::test_frame_int_overflow"
       ],
@@ -3234,8 +1854,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "pandas/tests/io/json/test_pandas.py::TestPandasContainer::test_frame_int_overflow"
@@ -3246,7 +1866,7 @@
     "pandas/163": {
       "status": "verified",
       "winner": "model",
-      "edit": "        values = values.copy()\n        values[np.isinf(values)] = np.nan",
+      "edit": "[{\"before\": \"        # Always convert inf to nan\\n        values[np.isinf(values)] = np.NaN\", \"after\": \"        # Always convert inf to nan\\n        values = np.where(np.isinf(values), np.NaN, values)\"}]",
       "selectors": [
         "pandas/tests/window/test_rolling.py::TestRolling::test_readonly_array"
       ],
@@ -3257,16 +1877,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "pandas/tests/window/test_rolling.py::TestRolling::test_readonly_array"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "revision",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "pandas/tests/window/test_rolling.py::TestRolling::test_readonly_array"
@@ -3277,7 +1889,7 @@
     "pandas/28": {
       "status": "verified",
       "winner": "model",
-      "edit": "            return [Series(others, index=idx)]",
+      "edit": "[{\"before\": \"        elif isinstance(others, ABCIndexClass):\\n            return [Series(others._values, index=others)]\", \"after\": \"        elif isinstance(others, ABCIndexClass):\\n            return [Series(others._values, index=idx)]\"}]",
       "selectors": [
         "pandas/tests/test_strings.py::test_cat_different_classes"
       ],
@@ -3292,20 +1904,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "pandas/tests/test_strings.py::test_cat_different_classes[Index]",
-            "pandas/tests/test_strings.py::test_cat_different_classes[Series]",
-            "pandas/tests/test_strings.py::test_cat_different_classes[array]",
-            "pandas/tests/test_strings.py::test_cat_different_classes[list]",
-            "pandas/tests/test_strings.py::test_cat_different_classes[tuple]"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "raw",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "pandas/tests/test_strings.py::test_cat_different_classes[Index]",
@@ -3320,7 +1920,7 @@
     "pandas/82": {
       "status": "verified",
       "winner": "model",
-      "edit": "        return np.dtype(\"M8[ns]\"), tslibs.NaT",
+      "edit": "[{\"before\": \"    elif \\\"datetime\\\" in upcast_classes:\\n        return np.dtype(\\\"M8[ns]\\\"), tslibs.iNaT\", \"after\": \"    elif \\\"datetime\\\" in upcast_classes:\\n        return np.dtype(\\\"M8[ns]\\\"), np.datetime64(\\\"NaT\\\", \\\"ns\\\")\"}]",
       "selectors": [
         "pandas/tests/reshape/merge/test_merge.py::test_merge_datetime_upcast_dtype"
       ],
@@ -3331,8 +1931,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "pandas/tests/reshape/merge/test_merge.py::test_merge_datetime_upcast_dtype"
@@ -3343,7 +1943,7 @@
     "matplotlib/26": {
       "status": "verified",
       "winner": "model",
-      "edit": "                setter(self, max(vmin, vmax, oldmin), min(vmin, vmax, oldmax),",
+      "edit": "[{\"before\": \"                setter(self, max(vmin, vmax, oldmax), min(vmin, vmax, oldmin),\\n                       ignore=True)\", \"after\": \"                setter(self, max(vmin, vmax, oldmin), min(vmin, vmax, oldmax),\\n                       ignore=True)\"}]",
       "selectors": [
         "lib/matplotlib/tests/test_axes.py::test_set_ticks_inverted"
       ],
@@ -3354,8 +1954,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "lib/matplotlib/tests/test_axes.py::test_set_ticks_inverted"
@@ -3365,8 +1965,8 @@
     },
     "matplotlib/3": {
       "status": "verified",
-      "winner": "rules",
-      "edit": "        self._filled = self._fillstyle != 'none'",
+      "winner": "model",
+      "edit": "[{\"before\": \"        self._filled = True\\n        self._marker_function()\", \"after\": \"        self._filled = self._fillstyle != 'none'\\n        self._marker_function()\"}]",
       "selectors": [
         "lib/matplotlib/tests/test_marker.py::test_marker_fillstyle"
       ],
@@ -3377,8 +1977,8 @@
       ],
       "attempts": [
         {
-          "model": "static",
-          "field": "search",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "lib/matplotlib/tests/test_marker.py::test_marker_fillstyle"
@@ -3389,7 +1989,7 @@
     "pandas/33": {
       "status": "verified",
       "winner": "model",
-      "edit": "        data[self._mask] = np.iinfo(data.dtype).min",
+      "edit": "[{\"before\": \"        data = self._data.copy()\\n        data[self._mask] = data.min() - 1\\n        return data\", \"after\": \"        data = self._data.copy()\\n        if self._mask.any():\\n            data[self._mask] = data.min() - 1\\n        return data\"}]",
       "selectors": [
         "pandas/tests/arrays/integer/test_function.py::test_value_counts_empty"
       ],
@@ -3400,8 +2000,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "pandas/tests/arrays/integer/test_function.py::test_value_counts_empty"
@@ -3411,8 +2011,8 @@
     },
     "pandas/4": {
       "status": "verified",
-      "winner": "rules",
-      "edit": "            if return_indexers:\n                return multi_join_idx, lidx, ridx\n            return multi_join_idx",
+      "winner": "model",
+      "edit": "[{\"before\": \"            return multi_join_idx, lidx, ridx\", \"after\": \"            if return_indexers:\\n                return multi_join_idx, lidx, ridx\\n            else:\\n                return multi_join_idx\"}]",
       "selectors": [
         "pandas/tests/indexes/multi/test_join.py::test_join_multi_return_indexers"
       ],
@@ -3423,8 +2023,8 @@
       ],
       "attempts": [
         {
-          "model": "static",
-          "field": "search",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "pandas/tests/indexes/multi/test_join.py::test_join_multi_return_indexers"
@@ -3434,8 +2034,8 @@
     },
     "keras/39": {
       "status": "verified",
-      "winner": "rules",
-      "edit": "                    self.target is not None and current < self.target):",
+      "winner": "model",
+      "edit": "[{\"before\": \"            if (not force and (now - self.last_update) < self.interval and\\n                    current < self.target):\", \"after\": \"            if (not force and (now - self.last_update) < self.interval and\\n                    (self.target is None or current < self.target)):\"}]",
       "selectors": [
         "tests/keras/utils/generic_utils_test.py::test_progbar"
       ],
@@ -3446,30 +2046,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "tests/keras/utils/generic_utils_test.py::test_progbar"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:3b",
-          "field": "raw",
-          "status": "blocked",
-          "ids": []
-        },
-        {
-          "model": "static",
-          "field": "mutation",
-          "status": "fail",
-          "ids": [
-            "tests/keras/utils/generic_utils_test.py::test_progbar"
-          ]
-        },
-        {
-          "model": "static",
-          "field": "mutation",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "tests/keras/utils/generic_utils_test.py::test_progbar"
@@ -3480,7 +2058,7 @@
     "keras/7": {
       "status": "verified",
       "winner": "model",
-      "edit": "        return self.model.predict(x, **kwargs).flatten()",
+      "edit": "[{\"before\": \"        return np.squeeze(self.model.predict(x, **kwargs))\", \"after\": \"        preds = self.model.predict(x, **kwargs)\\n        if preds.ndim > 1 and preds.shape[-1] == 1:\\n            preds = np.squeeze(preds, axis=-1)\\n        return preds\"}]",
       "selectors": [
         "tests/keras/wrappers/scikit_learn_test.py::test_regression_predict_shape_correct_num_test_1"
       ],
@@ -3491,8 +2069,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "tests/keras/wrappers/scikit_learn_test.py::test_regression_predict_shape_correct_num_test_1"
@@ -3502,8 +2080,8 @@
     },
     "keras/6": {
       "status": "verified",
-      "winner": "rules",
-      "edit": "            score_array /= K.mean(mask) + K.epsilon()",
+      "winner": "model",
+      "edit": "[{\"before\": \"            score_array /= K.mean(mask)\", \"after\": \"            score_array /= K.maximum(K.mean(mask), K.epsilon())\"}]",
       "selectors": [
         "tests/test_loss_masking.py::test_masking_is_all_zeros"
       ],
@@ -3514,48 +2092,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "tests/test_loss_masking.py::test_masking_is_all_zeros"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "tests/test_loss_masking.py::test_masking_is_all_zeros"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:3b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "tests/test_loss_masking.py::test_masking_is_all_zeros"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "revision",
-          "status": "fail",
-          "ids": [
-            "tests/test_loss_masking.py::test_masking_is_all_zeros"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "revision",
-          "status": "fail",
-          "ids": [
-            "tests/test_loss_masking.py::test_masking_is_all_zeros"
-          ]
-        },
-        {
-          "model": "static",
-          "field": "mutation",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "tests/test_loss_masking.py::test_masking_is_all_zeros"
@@ -3566,7 +2104,7 @@
     "keras/38": {
       "status": "verified",
       "winner": "model",
-      "edit": "            input_shape = (input_shape[0], output_dim)",
+      "edit": "[{\"before\": \"            input_shape = (input_shape[0], input_shape[1], output_dim)\\n        self.built = True\", \"after\": \"            input_shape = (input_shape[0], output_dim)\\n        self.built = True\"}]",
       "selectors": [
         "tests/keras/layers/recurrent_test.py::test_minimal_rnn_cell_layer"
       ],
@@ -3577,8 +2115,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "tests/keras/layers/recurrent_test.py::test_minimal_rnn_cell_layer"
@@ -3589,7 +2127,7 @@
     "keras/45": {
       "status": "verified",
       "winner": "model",
-      "edit": "            x_i = K.dot(inputs_i, self.kernel_i) + (self.bias_i if self.use_bias else 0)\n            x_f = K.dot(inputs_f, self.kernel_f) + (self.bias_f if self.use_bias else 0)\n            x_c = K.dot(inputs_c, self.kernel_c) + (self.bias_c if self.use_bias else 0)\n            x_o = K.dot(inputs_o, self.kernel_o) + (self.bias_o if self.use_bias else 0)",
+      "edit": "[{\"before\": \"            x_i = K.dot(inputs_i, self.kernel_i) + self.bias_i\\n            x_f = K.dot(inputs_f, self.kernel_f) + self.bias_f\\n            x_c = K.dot(inputs_c, self.kernel_c) + self.bias_c\\n            x_o = K.dot(inputs_o, self.kernel_o) + self.bias_o\", \"after\": \"            x_i = K.dot(inputs_i, self.kernel_i)\\n            x_f = K.dot(inputs_f, self.kernel_f)\\n            x_c = K.dot(inputs_c, self.kernel_c)\\n            x_o = K.dot(inputs_o, self.kernel_o)\\n            if self.use_bias:\\n                x_i = K.bias_add(x_i, self.bias_i)\\n                x_f = K.bias_add(x_f, self.bias_f)\\n                x_c = K.bias_add(x_c, self.bias_c)\\n                x_o = K.bias_add(x_o, self.bias_o)\"}]",
       "selectors": [
         "tests/keras/layers/recurrent_test.py::test_implementation_mode[LSTM]"
       ],
@@ -3600,16 +2138,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "tests/keras/layers/recurrent_test.py::test_implementation_mode[LSTM]"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "raw",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "tests/keras/layers/recurrent_test.py::test_implementation_mode[LSTM]"
@@ -3619,8 +2149,8 @@
     },
     "keras/4": {
       "status": "verified",
-      "winner": "rules",
-      "edit": "        grads = self.optimizer.compute_gradients(loss, var_list=params)",
+      "winner": "model",
+      "edit": "[{\"before\": \"        grads = self.optimizer.compute_gradients(loss, params)\", \"after\": \"        grads = self.optimizer.compute_gradients(loss, var_list=params)\"}]",
       "selectors": [
         "tests/keras/optimizers_test.py::test_tfoptimizer_pass_correct_named_params_to_native_tensorflow_optimizer"
       ],
@@ -3631,24 +2161,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "tests/keras/optimizers_test.py::test_tfoptimizer_pass_correct_named_params_to_native_tensorflow_optimizer"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:3b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "tests/keras/optimizers_test.py::test_tfoptimizer_pass_correct_named_params_to_native_tensorflow_optimizer"
-          ]
-        },
-        {
-          "model": "static",
-          "field": "search",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "tests/keras/optimizers_test.py::test_tfoptimizer_pass_correct_named_params_to_native_tensorflow_optimizer"
@@ -3659,7 +2173,7 @@
     "keras/24": {
       "status": "verified",
       "winner": "model",
-      "edit": "                    tf.summary.histogram('{}_out'.format(layer.name),\n                    layer.output[0])",
+      "edit": "[{\"before\": \"                if hasattr(layer, 'output'):\\n                    tf.summary.histogram('{}_out'.format(layer.name),\\n                                         layer.output)\", \"after\": \"                if hasattr(layer, 'output'):\\n                    if isinstance(layer.output, (list, tuple)):\\n                        for i, output in enumerate(layer.output):\\n                            tf.summary.histogram('{}_out_{}'.format(layer.name, i),\\n                                                 output)\\n                    else:\\n                        tf.summary.histogram('{}_out'.format(layer.name),\\n                                             layer.output)\"}]",
       "selectors": [
         "tests/keras/test_callbacks.py::test_TensorBoard_multi_input_output"
       ],
@@ -3670,16 +2184,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "tests/keras/test_callbacks.py::test_TensorBoard_multi_input_output"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "raw",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "tests/keras/test_callbacks.py::test_TensorBoard_multi_input_output"
@@ -3689,8 +2195,8 @@
     },
     "keras/14": {
       "status": "verified",
-      "winner": "rules",
-      "edit": "    return K.mean(K.in_top_k(y_pred, K.cast(K.flatten(y_true), 'int32'), k),",
+      "winner": "model",
+      "edit": "[{\"before\": \"    return K.mean(K.in_top_k(y_pred, K.cast(K.max(y_true, axis=-1), 'int32'), k),\\n                  axis=-1)\", \"after\": \"    return K.mean(K.in_top_k(y_pred, K.cast(K.flatten(y_true), 'int32'), k),\\n                  axis=-1)\"}]",
       "selectors": [
         "tests/keras/metrics_test.py::test_sparse_top_k_categorical_accuracy[y_pred1-y_true1]"
       ],
@@ -3701,22 +2207,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
-          "status": "blocked",
-          "ids": []
-        },
-        {
-          "model": "qwen2.5-coder:3b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "tests/keras/metrics_test.py::test_sparse_top_k_categorical_accuracy[y_pred1-y_true1]"
-          ]
-        },
-        {
-          "model": "static",
-          "field": "mutation",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "tests/keras/metrics_test.py::test_sparse_top_k_categorical_accuracy[y_pred1-y_true1]"
@@ -3727,7 +2219,7 @@
     "spacy/4": {
       "status": "verified",
       "winner": "model",
-      "edit": "                    head = (int(head) - 1) if head != \"_\" else id_",
+      "edit": "[{\"before\": \"                    head = (int(head) - 1) if head != \\\"0\\\" else id_\", \"after\": \"                    head = (int(head) - 1) if head not in (\\\"0\\\", \\\"_\\\") else id_\"}]",
       "selectors": [
         "spacy/tests/regression/test_issue4665.py::test_issue4665"
       ],
@@ -3738,8 +2230,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "spacy/tests/regression/test_issue4665.py::test_issue4665"
@@ -3750,7 +2242,7 @@
     "pandas/106": {
       "status": "verified",
       "winner": "model",
-      "edit": "        elif self.is_unique and self.is_all_dates:",
+      "edit": "[{\"before\": \"        elif self.is_all_dates:\\n            tgt_values = target.asi8\", \"after\": \"        elif self.is_all_dates and target.asi8 is not None:\\n            tgt_values = target.asi8\"}]",
       "selectors": [
         "pandas/tests/indexes/multi/test_drop.py::test_drop_with_non_unique_datetime_index_and_invalid_keys"
       ],
@@ -3761,8 +2253,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "pandas/tests/indexes/multi/test_drop.py::test_drop_with_non_unique_datetime_index_and_invalid_keys"
@@ -3773,7 +2265,7 @@
     "pandas/150": {
       "status": "verified",
       "winner": "model",
-      "edit": "                if not np.array_equal(left_value, right_value):",
+      "edit": "[{\"before\": \"                if left_value != right_value:\\n                    return False\", \"after\": \"                if np.any(left_value != right_value):\\n                    return False\"}]",
       "selectors": [
         "pandas/tests/dtypes/test_missing.py::test_array_equivalent_nested"
       ],
@@ -3784,16 +2276,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "pandas/tests/dtypes/test_missing.py::test_array_equivalent_nested"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "raw",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "pandas/tests/dtypes/test_missing.py::test_array_equivalent_nested"
@@ -3804,7 +2288,7 @@
     "pandas/140": {
       "status": "verified",
       "winner": "model",
-      "edit": "        idx for idx, dtype in enumerate(result.dtypes) if is_object_dtype(dtype)",
+      "edit": "[{\"before\": \"        idx for idx in range(len(result.columns)) if is_object_dtype(result.dtypes[idx])\", \"after\": \"        idx for idx, dtype in enumerate(result.dtypes) if is_object_dtype(dtype)\"}]",
       "selectors": [
         "pandas/tests/groupby/test_apply.py::test_apply_datetime_issue"
       ],
@@ -3817,8 +2301,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "pandas/tests/groupby/test_apply.py::test_apply_datetime_issue[group_column_dtlike0]",
@@ -3831,7 +2315,7 @@
     "pandas/61": {
       "status": "verified",
       "winner": "model",
-      "edit": "                return self.iloc[key]",
+      "edit": "[{\"before\": \"        except ValueError:\\n            # mpl compat if we look up e.g. ser[:, np.newaxis];\\n            #  see tests.series.timeseries.test_mpl_compat_hack\\n            return self._values[indexer]\", \"after\": \"        except ValueError:\\n            # mpl compat if we look up e.g. ser[:, np.newaxis];\\n            #  see tests.series.timeseries.test_mpl_compat_hack\\n            if isinstance(indexer, tuple) and com.any_none(*indexer):\\n                return self._values[indexer]\\n            raise\"}]",
       "selectors": [
         "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d"
       ],
@@ -3907,8 +2391,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-getitem-DataFrame-CategoricalIndex]",
@@ -3984,7 +2468,7 @@
     "pandas/143": {
       "status": "verified",
       "winner": "model",
-      "edit": "        if not (method is None and tolerance is None and is_list_like(target)):\n            return super().get_indexer(target, method=method, limit=limit, tolerance=tolerance)",
+      "edit": "[{\"before\": \"        if not (method is None and tolerance is None and is_list_like(target)):\\n            return super().get_indexer(target, method=method, tolerance=tolerance)\", \"after\": \"        if not (com.all_none(method, limit, tolerance) and is_list_like(target)):\\n            return super().get_indexer(\\n                target, method=method, limit=limit, tolerance=tolerance\\n            )\"}]",
       "selectors": [
         "pandas/tests/frame/test_indexing.py::TestDataFrameIndexing::test_reindex_limit",
         "pandas/tests/indexes/test_range.py::TestRangeIndex::test_get_indexer_limit"
@@ -3997,8 +2481,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "pandas/tests/frame/test_indexing.py::TestDataFrameIndexing::test_reindex_limit",
@@ -4010,7 +2494,7 @@
     "pandas/48": {
       "status": "verified",
       "winner": "model",
-      "edit": "                    except (ValueError, TypeError):",
+      "edit": "[{\"before\": \"                    except ValueError:\\n                        # reshape to be valid for non-Extension Block\\n                        result = result.reshape(1, -1)\", \"after\": \"                    except (TypeError, ValueError):\\n                        # reshape to be valid for non-Extension Block\\n                        result = result.reshape(1, -1)\"}]",
       "selectors": [
         "pandas/tests/groupby/test_function.py::test_apply_to_nullable_integer_returns_float"
       ],
@@ -4026,34 +2510,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "pandas/tests/groupby/test_function.py::test_apply_to_nullable_integer_returns_float[mean-values0]",
-            "pandas/tests/groupby/test_function.py::test_apply_to_nullable_integer_returns_float[mean-values1]",
-            "pandas/tests/groupby/test_function.py::test_apply_to_nullable_integer_returns_float[median-values0]",
-            "pandas/tests/groupby/test_function.py::test_apply_to_nullable_integer_returns_float[median-values1]",
-            "pandas/tests/groupby/test_function.py::test_apply_to_nullable_integer_returns_float[var-values0]",
-            "pandas/tests/groupby/test_function.py::test_apply_to_nullable_integer_returns_float[var-values1]"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "pandas/tests/groupby/test_function.py::test_apply_to_nullable_integer_returns_float[mean-values0]",
-            "pandas/tests/groupby/test_function.py::test_apply_to_nullable_integer_returns_float[mean-values1]",
-            "pandas/tests/groupby/test_function.py::test_apply_to_nullable_integer_returns_float[median-values0]",
-            "pandas/tests/groupby/test_function.py::test_apply_to_nullable_integer_returns_float[median-values1]",
-            "pandas/tests/groupby/test_function.py::test_apply_to_nullable_integer_returns_float[var-values0]",
-            "pandas/tests/groupby/test_function.py::test_apply_to_nullable_integer_returns_float[var-values1]"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:3b",
-          "field": "raw",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "pandas/tests/groupby/test_function.py::test_apply_to_nullable_integer_returns_float[mean-values0]",
@@ -4069,7 +2527,7 @@
     "pandas/126": {
       "status": "verified",
       "winner": "model",
-      "edit": "        elif isinstance(other, list) and len(other) > 0 and not isinstance(other[0], DataFrame):\n            other = DataFrame(other)\n            if (self.columns.get_indexer(other.columns) >= 0).all():\n                other = other.reindex(columns=self.columns)",
+      "edit": "[{\"before\": \"        elif isinstance(other, list) and not isinstance(other[0], DataFrame):\", \"after\": \"        elif isinstance(other, list) and other and not isinstance(other[0], DataFrame):\"}]",
       "selectors": [
         "pandas/tests/frame/test_combine_concat.py::TestDataFrameConcatCommon::test_append_empty_list"
       ],
@@ -4080,8 +2538,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "pandas/tests/frame/test_combine_concat.py::TestDataFrameConcatCommon::test_append_empty_list"
@@ -4090,9 +2548,9 @@
       ]
     },
     "pandas/135": {
-      "status": "unresolved",
-      "winner": null,
-      "edit": null,
+      "status": "verified",
+      "winner": "model",
+      "edit": "[{\"before\": \"    def agg_series(self, obj, func):\\n        try:\\n            return self._aggregate_series_fast(obj, func)\", \"after\": \"    def agg_series(self, obj, func):\\n        if not isinstance(obj._values, np.ndarray):\\n            return self._aggregate_series_pure_python(obj, func)\\n\\n        try:\\n            return self._aggregate_series_fast(obj, func)\"}]",
       "selectors": [
         "pandas/tests/extension/decimal/test_decimal.py::test_groupby_agg",
         "pandas/tests/extension/decimal/test_decimal.py::test_groupby_agg_ea_method"
@@ -4105,36 +2563,9 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "pandas/tests/extension/decimal/test_decimal.py::test_groupby_agg",
-            "pandas/tests/extension/decimal/test_decimal.py::test_groupby_agg_ea_method"
-          ]
-        },
-        {
-          "model": "static",
-          "field": "mutation",
-          "status": "fail",
-          "ids": [
-            "pandas/tests/extension/decimal/test_decimal.py::test_groupby_agg",
-            "pandas/tests/extension/decimal/test_decimal.py::test_groupby_agg_ea_method"
-          ]
-        },
-        {
-          "model": "static",
-          "field": "mutation",
-          "status": "fail",
-          "ids": [
-            "pandas/tests/extension/decimal/test_decimal.py::test_groupby_agg",
-            "pandas/tests/extension/decimal/test_decimal.py::test_groupby_agg_ea_method"
-          ]
-        },
-        {
-          "model": "static",
-          "field": "search",
-          "status": "fail",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
+          "status": "pass",
           "ids": [
             "pandas/tests/extension/decimal/test_decimal.py::test_groupby_agg",
             "pandas/tests/extension/decimal/test_decimal.py::test_groupby_agg_ea_method"
@@ -4145,7 +2576,7 @@
     "pandas/152": {
       "status": "verified",
       "winner": "model",
-      "edit": "            to_concat = [self] + list(to_append)",
+      "edit": "[{\"before\": \"            to_concat = [self] + to_append\", \"after\": \"            to_concat = [self] + list(to_append)\"}]",
       "selectors": [
         "pandas/tests/series/test_combine_concat.py::TestSeriesCombine::test_append_tuples"
       ],
@@ -4156,8 +2587,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "pandas/tests/series/test_combine_concat.py::TestSeriesCombine::test_append_tuples"
@@ -4167,8 +2598,8 @@
     },
     "pandas/144": {
       "status": "verified",
-      "winner": "rules",
-      "edit": "        if self.xticks is None:\n            ax.set_xticks(self.tick_pos)\n            ax.set_xticklabels(ticklabels)",
+      "winner": "model",
+      "edit": "[{\"before\": \"        ax.set_xticks(self.tick_pos)\\n        ax.set_xticklabels(ticklabels)\", \"after\": \"        if self.xticks is None:\\n            ax.set_xticks(self.tick_pos)\\n        else:\\n            labels = dict(zip(self.tick_pos, ticklabels))\\n            ticklabels = [labels.get(x, \\\"\\\") for x in ax.get_xticks()]\\n        ax.set_xticklabels(ticklabels)\"}]",
       "selectors": [
         "pandas/tests/plotting/test_series.py::TestSeriesPlots::test_xtick_barPlot"
       ],
@@ -4179,16 +2610,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:3b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "pandas/tests/plotting/test_series.py::TestSeriesPlots::test_xtick_barPlot"
-          ]
-        },
-        {
-          "model": "static",
-          "field": "search",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "pandas/tests/plotting/test_series.py::TestSeriesPlots::test_xtick_barPlot"
@@ -4198,8 +2621,8 @@
     },
     "pandas/11": {
       "status": "verified",
-      "winner": "rules",
-      "edit": "                try:\n                    i = list(level).index(key)\n                except ValueError as err:\n                    raise ValueError(f\"Key {key} not in level {level}\") from err",
+      "winner": "model",
+      "edit": "[{\"before\": \"            levels = [ensure_index(keys)]\", \"after\": \"            levels = [ensure_index(keys).unique()]\"}]",
       "selectors": [
         "pandas/tests/reshape/test_concat.py::test_duplicate_keys"
       ],
@@ -4211,44 +2634,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "pandas/tests/reshape/test_concat.py::test_duplicate_keys[keys0]",
-            "pandas/tests/reshape/test_concat.py::test_duplicate_keys[keys1]"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:3b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "pandas/tests/reshape/test_concat.py::test_duplicate_keys[keys0]",
-            "pandas/tests/reshape/test_concat.py::test_duplicate_keys[keys1]"
-          ]
-        },
-        {
-          "model": "static",
-          "field": "search",
-          "status": "fail",
-          "ids": [
-            "pandas/tests/reshape/test_concat.py::test_duplicate_keys[keys0]",
-            "pandas/tests/reshape/test_concat.py::test_duplicate_keys[keys1]"
-          ]
-        },
-        {
-          "model": "static",
-          "field": "search",
-          "status": "fail",
-          "ids": [
-            "pandas/tests/reshape/test_concat.py::test_duplicate_keys[keys0]",
-            "pandas/tests/reshape/test_concat.py::test_duplicate_keys[keys1]"
-          ]
-        },
-        {
-          "model": "static",
-          "field": "search",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "pandas/tests/reshape/test_concat.py::test_duplicate_keys[keys0]",
@@ -4260,7 +2647,7 @@
     "pandas/56": {
       "status": "verified",
       "winner": "model",
-      "edit": "            series = self._iget_item_cache(col)\n            return series._values[index]",
+      "edit": "[{\"before\": \"        if takeable:\\n            series = self._iget_item_cache(col)\\n            return com.maybe_box_datetimelike(series._values[index])\", \"after\": \"        if takeable:\\n            series = self._iget_item_cache(col)\\n            return series._values[index]\"}]",
       "selectors": [
         "pandas/tests/indexing/test_scalar.py::test_iat_dont_wrap_object_datetimelike"
       ],
@@ -4271,24 +2658,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "pandas/tests/indexing/test_scalar.py::test_iat_dont_wrap_object_datetimelike"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:7b",
-          "field": "raw",
-          "status": "fail",
-          "ids": [
-            "pandas/tests/indexing/test_scalar.py::test_iat_dont_wrap_object_datetimelike"
-          ]
-        },
-        {
-          "model": "qwen2.5-coder:3b",
-          "field": "raw",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "pandas/tests/indexing/test_scalar.py::test_iat_dont_wrap_object_datetimelike"
@@ -4299,7 +2670,7 @@
     "pandas/69": {
       "status": "verified",
       "winner": "model",
-      "edit": "                if is_integer(i) and ax.holds_integer():",
+      "edit": "[{\"before\": \"                if is_integer(i) and not ax.holds_integer():\", \"after\": \"                if is_integer(i) and not ax.is_floating() and not ax.holds_integer():\"}]",
       "selectors": [
         "pandas/tests/indexes/test_numeric.py::TestFloat64Index::test_lookups_datetimelike_values"
       ],
@@ -4311,8 +2682,8 @@
       ],
       "attempts": [
         {
-          "model": "qwen2.5-coder:14b",
-          "field": "raw",
+          "model": "gpt-6.3-astra",
+          "field": "file_model",
           "status": "pass",
           "ids": [
             "pandas/tests/indexes/test_numeric.py::TestFloat64Index::test_lookups_datetimelike_values[vals0]",
@@ -4321,5 +2692,7 @@
         }
       ]
     }
-  }
+  },
+  "first": 103,
+  "retries": 2
 }

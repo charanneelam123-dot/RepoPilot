@@ -1,6 +1,23 @@
 import pytest
 from bench.file_model import apply, digest
 from bench.history import file_trial
+from bench.report_trials import file_metrics
+from bench.file_model import MODEL
+
+
+def test_model_report_excludes_rule_attempts():
+    attempt = dict(field="file_model", model=MODEL)
+    data = dict(
+        counts={"verified": 2},
+        cases={
+            "one": dict(status="verified", attempts=[attempt]),
+            "two": dict(status="verified", attempts=[attempt, attempt]),
+        },
+    )
+    assert file_metrics(data) == {"first": 1, "retries": 1}
+    data["cases"]["two"]["attempts"][0] = dict(field="mutation", model="static")
+    with pytest.raises(ValueError):
+        file_metrics(data)
 
 
 def proposal(before="1", after="2"):

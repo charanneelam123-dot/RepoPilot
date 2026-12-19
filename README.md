@@ -10,9 +10,11 @@ Give RepoPilot a public GitHub issue URL, or a repository URL and a reproducible
 
 ## What improved on 105 BugsInPy cases
 
-**Model edits passed the named tests in 63/105 cases (60.0%).** In the [Docker run](https://github.com/charanneelam123-dot/RepoPilot/actions/runs/50472250568), 48 passed with saved model proposals and another 15 with model revisions. Rules added 39 passes, giving **102/105 (97.1%) with rules**. Three remained unresolved. The runner knew the faulty lines and used the same tests for selection and evaluation. This is a tuned, localized test result. Autonomous issue-to-fix accuracy remains unmeasured.
+**GPT-6.3 Astra passed the named regression tests on 105/105 cases without repair rules.** The [first run](https://github.com/charanneelam123-dot/RepoPilot/actions/runs/50488709561) passed 103. Two model revisions brought the [full rerun](https://github.com/charanneelam123-dot/RepoPilot/actions/runs/50489489508) to 105. The earlier Qwen evaluation passed 63 with model edits alone under a different setup.
 
-[Inspect every passing edit](https://charanneelam123-dot.github.io/RepoPilot/#trialPanel) · [Method and limitations](BENCHMARK.md#running-the-named-upstream-tests)
+The benchmark supplies the affected file, a regression excerpt and failure output. The model locates the lines to change. This measures file-level repair on known cases. Repository-wide discovery and full project suites remain untested. The interactive demo uses a separate configuration.
+
+[Review the edits](https://charanneelam123-dot.github.io/RepoPilot/#trialPanel) | [Method and limitations](BENCHMARK.md#file-level-model-only-trial)
 
 ### Separate syntax-tree comparison
 

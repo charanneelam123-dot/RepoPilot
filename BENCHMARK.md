@@ -1,5 +1,24 @@
 # How often does a small model recover a maintainer's fix?
 
+## File-level model-only trial
+
+| Docker replay | Passed | Failed | Blocked |
+| --- | ---: | ---: | ---: |
+| [Initial proposals](https://github.com/charanneelam123-dot/RepoPilot/actions/runs/50488709561) | 103 | 2 | 0 |
+| [All 105 after feedback](https://github.com/charanneelam123-dot/RepoPilot/actions/runs/50489489508) | 105 | 0 | 0 |
+
+[Inspect test IDs and edits](docs/assets/trials.json) or review the frozen [first proposals](bench/file-round1.jsonl) and [two revisions](bench/file-round2.jsonl). The final run used commit `ea86a10`. Each case required the same named tests to fail on the buggy module and pass on both the maintainer version and a generated edit. The maintainer version serves only as a positive control.
+
+[Generation](bench/file_model.py) used GPT-6.3 Astra through the authenticated Codex CLI. Each prompt included one unmarked buggy module, a regression excerpt and the original failure log tail. The model selected its own edit locations. The generator can request corrections for invalid syntax, JSON or ambiguous anchors before testing. First-attempt counts refer to the first patch tested in Docker.
+
+For `tqdm/7` and `thefuck/4`, another model call received the previous failed edit, its failure output and the full test module. Both revisions passed. No manual patch edits, mutation search or rule-based fixes contributed to these 105 results. GitHub Actions replays frozen proposals. Model generation and the handoff between runs were separate steps.
+
+These public cases were used during development and may appear in model training data. This trial does not measure performance on unseen bugs, repository-wide file selection or complete test suites. It uses the reconstructed environments described below. The earlier localized Qwen experiment used different prompts, models and search budgets.
+
+To reproduce verification, dispatch [File-level model trials](.github/workflows/file-model.yml). Extract the eight artifacts from one run as `reports/history-GROUP-RUNID.jsonl`. With shell glob expansion, run `python -m bench.report_trials --file-only reports/history-*-RUNID.jsonl` using the numeric run ID. The model-only report rejects other candidate sources.
+
+## Historical syntax-tree experiments
+
 On the same 105 historical bugs, Qwen 3B went from 2 to 6 reference matches with regression examples and a retry. Adding evidence-based rules brought the total to 9. The 3B configuration still missed 96 reference edits. Llama reproduced no fixes on its own in either round.
 
 ## Qwen2.5-Coder 14B
@@ -165,7 +184,7 @@ python -m bench.run reports/data --out reports/new.jsonl
 See [architecture](ARCHITECTURE.md) for the separate repository-level workflow.
 ## Running the named upstream tests
 
-[Run 50472250568](https://github.com/charanneelam123-dot/RepoPilot/actions/runs/50472250568) used commit `19ed60a`. The [case report](docs/assets/trials.json) includes the first passing replacement.
+[Run 50472250568](https://github.com/charanneelam123-dot/RepoPilot/actions/runs/50472250568) used commit `19ed60a`. The [case report](docs/assets/localized.json) includes the first passing replacement.
 
 | First passing proposal | Cases |
 | --- | ---: |

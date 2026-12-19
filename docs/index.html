@@ -43,11 +43,11 @@
 </section>
 <section id="results"><div class="sectionhead"><h2>How the repairs compare</h2><a href="https://github.com/charanneelam123-dot/RepoPilot/blob/main/BENCHMARK.md">Methodology ↗</a></div>
 <div id="trialPanel" hidden>
-<h3>Original regression tests</h3>
+<h3>Can the model find the faulty lines?</h3>
 <p id="trialScore"></p>
 <p id="trialSources"></p>
-<p>We used these same cases to refine the rules and select edits. A passing edit can still break other behavior. The trial measures neither full-suite correctness nor autonomous issue resolution.</p>
-<p>Each case starts with the faulty lines identified. RepoPilot tries saved model edits, retries and repair rules. A pass requires the same named tests to fail on the original code and pass on both the maintainer fix and a candidate. This measures targeted regressions only.</p>
+<p>GPT-6.3 Astra receives one unmarked source file, a regression excerpt and failure output. It locates the defect and generates the edits. No repair rules or previous Qwen patches enter this run.</p>
+<p>Docker checks that the same named tests fail on the buggy code and pass on the maintainer version and the proposed edit. These public cases were used during development. Finding the right file across a repository and passing the entire project suite remain untested.</p>
 <details><summary>Inspect all 105 cases</summary>
 <div class="filters"><select id="trialFilter" aria-label="Filter by test result"><option value="">All results</option><option value="verified">Passed</option><option value="unresolved">Unresolved</option><option value="blocked">Blocked</option></select><a id="trialRun">Docker logs ↗</a></div>
 <div id="trialList"></div></details>

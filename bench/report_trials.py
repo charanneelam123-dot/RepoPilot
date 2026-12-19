@@ -81,9 +81,26 @@ def summarize(streams):
     )
 
 
+def file_metrics(data):
+    from .file_model import MODEL
+
+    first = 0
+    for case in data["cases"].values():
+        for attempt in case["attempts"]:
+            if attempt["field"] != "file_model" or attempt["model"] != MODEL:
+                raise ValueError("Unexpected candidate in file-level report")
+        if case["status"] == "verified" and len(case["attempts"]) == 1:
+            first += 1
+    return dict(first=first, retries=data["counts"].get("verified", 0) - first)
+
+
 if __name__ == "__main__":
-    data = summarize([Path(p) for p in sys.argv[1:]])
+    file_only = "--file-only" in sys.argv
+    data = summarize([Path(p) for p in sys.argv[1:] if p != "--file-only"])
+    if file_only:
+        data.update(file_metrics(data))
+        print(data["first"], data["retries"])
     print(data["counts"])
-    Path("docs/assets/trials.json").write_text(
-        json.dumps(data, indent=2), encoding="utf8"
-    )
+    Path(
+        "docs/assets/trials.json" if file_only else "docs/assets/localized.json"
+    ).write_text(json.dumps(data, indent=2), encoding="utf8")

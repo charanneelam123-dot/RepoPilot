@@ -170,15 +170,16 @@ async function showTrials(){
  el('trialRun').href='https://github.com/charanneelam123-dot/RepoPilot/actions/runs/'+data.run
  function drawTrials(){
   const list=el('trialList'),filter=el('trialFilter').value
-  set('trialSources',(data.sources.model||0)+' passed with model edits or retries. Rules added '+(data.sources.rules||0)+' passes.')
+  set('trialSources',data.first+' passed on the first tested patch. Model retries added '+data.retries+' passes.')
   list.replaceChildren()
   for(const [id,r] of cases){
    const status=['verified','unresolved'].includes(r.status)?r.status:'blocked'
    if(filter&&filter!==status)continue
    const row=node('details','')
-   const steps=r.attempts.map(a=>a.model+' / '+a.field+' · '+a.status)
+   const steps=r.attempts.map((a,i)=>a.model+' · Attempt '+(i+1)+' · '+a.status)
+   const patch=r.edit?JSON.parse(r.edit).flatMap(e=>['','Before',e.before,'After',e.after]):[]
    row.append(node('summary',id+' · '+(status==='verified'?'passed · '+r.winner:status)),
-    node('pre',[...r.selectors,'Original · '+(r.baseline||r.status),'Maintainer · '+(r.maintainer||'not run'),...steps,...(r.edit?['','First passing replacement',r.edit]:[])].join('\n')))
+    node('pre',[...r.selectors,'Original · '+(r.baseline||r.status),'Maintainer · '+(r.maintainer||'not run'),...steps,...patch].join('\n')))
    list.append(row)
   }
  }
