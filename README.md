@@ -10,13 +10,15 @@ Give RepoPilot a public GitHub issue URL, or a repository URL and a reproducible
 
 ## What improved on 105 BugsInPy cases
 
+**Qwen2.5-Coder 14B matched 19 of 105 fixes unaided and 20 with repair rules.** The previous best was 10. Median generation time rose to 64.7 seconds on CPU. These are full-file syntax-tree comparisons given the faulty lines and a regression excerpt. The benchmark does not exercise the entire issue-to-PR workflow.
+
 With the faulty lines already identified, Qwen 3B matched 2 maintainer patches in the original run, 6 with failing tests and retries, and 9 with additional rules. Median latency rose from 2.75 to 6.11 seconds. The rule-assisted version passed five of seven isolated Docker probes, falling to four with extra edge cases. [Inspect the paired results and limitations](BENCHMARK.md).
 
 I ran Qwen2.5-Coder 7B on all 105 cases. It matched 7 fixes by itself and 9 with rules. Replaying 3B when both 7B attempts failed validation brought that to 10/105 with rules. The extra match cost more than double the median model time compared with 3B. These are syntax-tree matches on localized edits.
 
 ## Run locally
 
-To try the larger model, run `ollama pull qwen2.5-coder:7b` and select it in the local repair form. The server still defaults to 3B. The fallback is a benchmark experiment.
+To try the larger model, run `ollama pull qwen2.5-coder:14b` and select it in the local repair form. The server still defaults to 3B. The fallback is a benchmark experiment.
 
 Use Python 3.12, Docker with Linux containers and Ollama. From the repository root, activate a fresh virtual environment, then run
 

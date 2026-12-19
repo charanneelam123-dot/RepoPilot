@@ -23,7 +23,9 @@ work = threading.BoundedSemaphore(2)
 class Request(BaseModel):
     url: str = Field(max_length=250)
     issue: str = Field(default="", max_length=2000)
-    model: Literal["", "qwen2.5-coder:7b", "qwen2.5-coder:3b", "llama3.2"] = ""
+    model: Literal[
+        "", "qwen2.5-coder:14b", "qwen2.5-coder:7b", "qwen2.5-coder:3b", "llama3.2"
+    ] = ""
 
 
 class Approval(BaseModel):

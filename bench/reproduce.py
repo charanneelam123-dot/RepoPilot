@@ -31,6 +31,7 @@ def main():
         "comparison",
         "scale",
         "interactive",
+        "strong",
         "controls",
         "spotcheck",
     ):

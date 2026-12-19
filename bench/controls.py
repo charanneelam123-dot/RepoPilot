@@ -9,6 +9,7 @@ from .stress import stress
 from .score import get_pair
 from .run import cases, MODELS
 from .scale import LARGE
+from .strong import MODEL, CHAIN
 from .interactive import LABEL
 
 
@@ -17,7 +18,7 @@ def main(root):
     hashes = {r["case"]: r for r in json.loads(Path("bench/manifest.json").read_text())}
     rows = {
         (r["case"], r["model"]): r
-        for name in ("comparison", "scale")
+        for name in ("comparison", "scale", "strong")
         for r in json.loads(Path(f"docs/assets/{name}.json").read_text())["rows"]
     }
     fallback = json.loads(Path("docs/assets/scale.json").read_text())["fallback"]
@@ -38,7 +39,7 @@ def main(root):
         pos = sum(map(len, src.splitlines(keepends=True)[: item["line"] - 1]))
         old = item["old"]
         assert src[pos : pos + len(old)] == old
-        for model in (*MODELS, LARGE, "7B with 3B fallback", LABEL):
+        for model in (*MODELS, LARGE, "7B with 3B fallback", MODEL, CHAIN, LABEL):
             r = rows[key, model]
             for field in ("prediction",) if model == LABEL else ("raw", "prediction"):
                 pred = r[field]

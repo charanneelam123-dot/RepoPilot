@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 from textwrap import indent, dedent
 from .run import cases
+from .strong import MODEL
 from .score import get_pair
 from pilot.runner import run
 
@@ -163,6 +164,8 @@ def main(root):
     rows += json.loads(Path("docs/assets/scale.json").read_text())["rows"]
     rows += json.loads(Path("docs/assets/scale.json").read_text())["fallback"]["rows"]
     rows += json.loads(Path("docs/assets/interactive.json").read_text())
+    strong = json.loads(Path("docs/assets/strong.json").read_text())["rows"]
+    primary = {r["case"]: r for r in strong if r["model"] == MODEL}
     results = {}
     for key in KEYS:
         item = items[key]
@@ -186,6 +189,21 @@ def main(root):
             entry[row["model"]] = execute(
                 key, src[:start] + edit + src[start + len(old) :]
             )
+        for field in ("raw", "prediction"):
+            text = primary[key][field]
+            label = MODEL + " " + field
+            if not text.strip():
+                entry[label] = "empty"
+                continue
+            edit = indent(
+                dedent(text.rstrip("\n")), old[: len(old) - len(old.lstrip(" \t"))]
+            )
+            try:
+                entry[label] = execute(
+                    key, src[:start] + edit + src[start + len(old) :]
+                )
+            except (SyntaxError, StopIteration, ValueError):
+                entry[label] = "unverified"
         results[key] = entry
         print(key, entry, flush=True)
     Path("spotcheck.json").write_text(json.dumps(results, indent=2))

@@ -92,7 +92,10 @@ async function benchmark(){
  const base=await dataset('metrics')
  const round=await dataset('comparison').catch(()=>null)
  const scale=await dataset('scale').catch(()=>null)
- const small='qwen2.5-coder:3b',large='qwen2.5-coder:7b'
+ const small='qwen2.5-coder:3b'
+ const strong=await dataset('strong').catch(()=>null)
+ const extended=m=>!base.summary.some(x=>x.model===m)
+ if(strong&&round)for(const key of ['summary','model_only','rows'])round[key]=[...round[key],...strong[key]]
  if(scale&&round){
   for(const key of ['summary','model_only','rows'])round[key]=[...scale.fallback[key],...scale[key],...round[key]]
  }
@@ -100,7 +103,7 @@ async function benchmark(){
  const baseline=new Map(base.rows.map(r=>[r.model+' '+r.case,r]))
  const modes={
   base:'Original prompt with a single attempt and no regression example.',
-  raw:'The same test excerpt and one retry were available to all three models. No repair rules are included in this view.',
+  raw:'The same test excerpt and one retry were available to all four models. No repair rules are included in this view.',
   hybrid:'The agent can substitute an edit based on test evidence. The model-only tab separates the effect of those rules.'
  }
  let rows=[],activeMode=''
@@ -122,9 +125,9 @@ async function benchmark(){
    const hits=s.outcomes['reference AST']||0
    card.append(node('h3',s.model),node('b',hits+' / '+s.n),node('span','Reference AST matches · '+s.median+'s median · '+s.p95+'s p95'))
    if(mode!=='base'){
-    const original=(s.model===large||s.model==="7B with 3B fallback")?summary.find(b=>b.model===small):base.summary.find(b=>b.model===s.model)
+    const original=extended(s.model)?summary.find(b=>b.model===small):base.summary.find(b=>b.model===s.model)
     const delta=hits-(original.outcomes['reference AST']||0)
-    card.append(node('small',(delta>0?'+':'')+delta+((s.model===large||s.model==="7B with 3B fallback")?' vs Qwen 3B, same protocol':' vs original prompt')))
+    card.append(node('small',(delta>0?'+':'')+delta+(extended(s.model)?' vs Qwen 3B, same protocol':' vs original prompt')))
    }
    el('summary').append(card)
   }
@@ -143,7 +146,7 @@ async function benchmark(){
    id.append(link(r.dataset,r.case));id.title=r.file;src.append(link(r.source,'Commit ↗'))
    const peek=node('details',''),button=node('summary','View prediction')
    const baseRow=baseline.get(r.model+' '+r.case)
-   const comparison=(r.model===large||r.model==="7B with 3B fallback")?'Qwen 3B: '+(activeMode==='raw'?paired.get(r.case).raw_outcome:paired.get(r.case).outcome):'Original result: '+baseRow.outcome
+   const comparison=extended(r.model)?'Qwen 3B: '+(activeMode==='raw'?paired.get(r.case).raw_outcome:paired.get(r.case).outcome):'Original result: '+baseRow.outcome
    const header=r.calls?('Selected by '+r.method+' · '+r.calls+' model call'+(r.calls===1?'':'s')+'\n'+comparison+'\n'):''
    peek.append(button,node('pre',header+r.file+'\n'+(r.prediction||'No usable replacement')))
    if(r.method&&r.method!=='model')peek.append(node('pre','Model output before rules\n'+(r.raw||'Empty')))
