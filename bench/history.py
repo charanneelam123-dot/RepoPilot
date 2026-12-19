@@ -377,10 +377,34 @@ def execute(folder, tests):
 
 def candidates(key, rows):
     for model in (MODEL, LARGE, SMALL):
-        for field in ("prediction", "raw"):
-            yield model, field, rows[key, model][field]
+        yield model, "raw", rows[key, model]["raw"]
     for row in rows.get((key, "revisions"), []):
         yield row["model"], "revision", row["prediction"]
+    for model in (MODEL, LARGE, SMALL):
+        yield model, "prediction", rows[key, model]["prediction"]
+
+
+def suspicious(old, value):
+    """Conservative screen for prompt leakage and brittle shortcuts."""
+    patterns = (
+        r"</?bug>|~~~|[\x60]{3}",
+        r"\brange\(\s*\d+\s*,\s*\d+\s*,\s*\d+\s*\)",
+        r"\bpytest\.(skip|xfail)\(",
+        r"def\s+\w+\(.*=\s*time\.time\(\)",
+    )
+    if any(set(re.findall(p, value)) - set(re.findall(p, old)) for p in patterns):
+        return True
+    before, after = old.strip(), value.strip()
+    if re.fullmatch(r"return \w+", after) and (
+        before.startswith("return " + after.split()[1] + ",")
+        or ("to_bytes(" in before and "to_unicode(" in before)
+    ):
+        return True
+    if re.fullmatch(r".+ = (True|False)", before) and after == before.rsplit(" ", 1)[
+        0
+    ] + (" False" if before.endswith("True") else " True"):
+        return True
+    return before.startswith("else ") and after == "else 0)"
 
 
 def trial(x, manifest, rows):
@@ -433,7 +457,7 @@ def trial(x, manifest, rows):
                     yield "static", "search", candidate
 
         for model, field, value in chain(candidates(key, rows), mutations()):
-            if not value.strip() or value in seen:
+            if not value.strip() or value in seen or suspicious(old, value):
                 continue
             seen.add(value)
             edit = indent(

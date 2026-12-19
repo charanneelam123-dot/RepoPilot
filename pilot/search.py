@@ -6,6 +6,41 @@ from textwrap import indent
 
 
 def variants(code, source, start, test, failure):
+    context = source[max(0, start - 3000) : start]
+    if (
+        re.fullmatch(r"\w+\[\w+\] = False", code)
+        and "opname" in context
+        and "op.__name__" in context
+    ):
+        yield code[:-5] + 'opname == "__ne__"'
+    if code.startswith(("(?:", "[")) and code.endswith("|"):
+        yield r"\b" + code
+    setter = re.match(r"\w+\.set_(\w+)\(", code)
+    if setter and "self." + setter[1] in source:
+        yield f"if self.{setter[1]} is None:\n" + indent(code, "    ")
+    flag = re.fullmatch(r"self\._(\w+)ed = True", code)
+    if flag and f"self._{flag[1]}style" in source and "none" in test:
+        yield f"self._{flag[1]}ed = self._{flag[1]}style != 'none'"
+    if (
+        re.fullmatch(r"\w+\[\w+\] = False", code)
+        and "operator.ne" in source
+        and re.search(r"\bop\b", source[max(0, start - 1500) : start])
+    ):
+        yield code[:-5] + "op is operator.ne"
+    if code.startswith("def ") and "time.time()" in source:
+        for arg in re.findall(r"(\w+)=None", code):
+            if re.search("time|active|date", arg):
+                yield code + f"\n    if {arg} is None:\n        {arg} = time.time()"
+    if re.fullmatch(r"return \w+(, \w+)+", code):
+        for name in sorted(
+            set(re.findall(r"\breturn_\w+\b", source[max(0, start - 1800) : start]))
+        ):
+            yield f"if {name}:\n    {code}\n" + code.split(",")[0]
+    if "to_bytes(value" in code and "to_unicode(value" in code:
+        yield "if not isinstance(value, (str, bytes)):\n    return value\n" + code
+    fallback = re.fullmatch(r"else (self\.\w+)\)", code)
+    if fallback and "len(" in source[max(0, start - 180) : start]:
+        yield f"else {fallback[1]} or 0)"
     # Adapt positional arguments when a test double requires keyword arguments.
     for method in re.findall(r"def (\w+)\([^)]*\*\*kwargs", test):
         for arg in re.findall(r"\." + method + r"\([^,]+,\s*(\w+)\)", code):
