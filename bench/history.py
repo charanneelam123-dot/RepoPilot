@@ -1,0 +1,270 @@
+"""Replay pinned, named upstream tests against frozen automated candidates."""
+
+from pathlib import Path
+import sys
+import json
+import re
+import subprocess
+import tempfile
+import tarfile
+import shutil
+import uuid
+from textwrap import indent, dedent
+from collections import Counter
+import httpx
+from .archive import fetch
+from .run import cases
+from .score import get_pair
+from .strong import MODEL
+from .scale import LARGE, SMALL
+
+ROOT = Path("reports/data")
+BOOT = """import os,sys,shutil,subprocess
+shutil.copytree('/src','/tmp/work')
+os.chdir('/tmp/work')
+sys.exit(subprocess.call([sys.executable,'-B','-m','pytest','-v','--tb=short','-o','addopts=','--disable-warnings',*sys.argv[1:]]))
+"""
+
+
+def group(project):
+    if project in ("pandas", "matplotlib"):
+        return "data"
+    if project in ("keras", "spacy"):
+        return "ml"
+    return "core"
+
+
+def targets(script):
+    result = []
+    for line in script.splitlines():
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        name = line.split()[-1]
+        if (
+            not re.fullmatch(r"[\w./:\[\]-]+", name)
+            or name.startswith(("/", "-"))
+            or ".." in name
+        ):
+            raise ValueError("unsupported test selector")
+        if "unittest" in line:
+            parts = name.split(".")
+            name = "/".join(parts[:-2]) + ".py::" + "::".join(parts[-2:])
+        if ".py::" not in name:
+            raise ValueError("missing test name")
+        result.append(name)
+    if not result:
+        raise ValueError("no tests")
+    return list(dict.fromkeys(result))
+
+
+def download(url):
+    r = httpx.get(url, follow_redirects=True, timeout=45)
+    r.raise_for_status()
+    return r.content
+
+
+def checkout(x, folder, project):
+    repo = x["repo"].removeprefix("https://github.com/").rstrip("/")
+    if not re.fullmatch(r"[\w.-]+/[\w.-]+", repo) or not all(
+        re.fullmatch("[a-f0-9]{7,40}", x[k]) for k in ["base", "fix"]
+    ):
+        raise ValueError("bad source")
+    if project not in ("pandas", "matplotlib", "spacy"):
+        archive = folder.parent / "src.tar.gz"
+        archive.write_bytes(
+            download(f"https://codeload.github.com/{repo}/tar.gz/{x['base']}")
+        )
+        with tarfile.open(archive) as tar:
+            for member in tar:
+                if not member.isfile() or member.size > 8000000:
+                    continue
+                path = Path(*Path(member.name).parts[1:])
+                if (
+                    not path.parts
+                    or path.is_absolute()
+                    or ".." in path.parts
+                    or any(p.startswith(".") for p in path.parts)
+                ):
+                    continue
+                dest = folder / path
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                with tar.extractfile(member) as src, dest.open("wb") as out:
+                    shutil.copyfileobj(src, out)
+    else:
+        package = "matplotlib" if project == "matplotlib" else project
+        dest = folder / ("lib" if project == "matplotlib" else "") / package
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        with (dest.parent / "package.tar").open("wb") as stream:
+            subprocess.run(
+                [
+                    "docker",
+                    "run",
+                    "--rm",
+                    "--network=none",
+                    "history",
+                    "tar",
+                    "-c",
+                    "-C",
+                    "/usr/local/lib/python3.8/site-packages",
+                    package,
+                ],
+                stdout=stream,
+                check=True,
+            )
+        with tarfile.open(dest.parent / "package.tar") as tar:
+            tar.extractall(dest.parent, filter="data")
+        (dest.parent / "package.tar").unlink()
+    for path in x["test"].split(";"):
+        path = path.strip()
+        if (
+            not re.fullmatch(r"[\w./-]+", path)
+            or path.startswith("/")
+            or ".." in path
+            or "test" not in path
+            or path == x["file"]
+        ):
+            raise ValueError("test path")
+        dest = folder / path
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(
+            download(f"https://raw.githubusercontent.com/{repo}/{x['fix']}/{path}")
+        )
+
+
+def execute(folder, tests):
+    name = "trial-" + uuid.uuid4().hex
+    cmd = [
+        "docker",
+        "run",
+        "--rm",
+        "--pull=never",
+        "--name",
+        name,
+        "--network=none",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges",
+        "--read-only",
+        "--user=65534:65534",
+        "--cpus=1",
+        "--memory=2g",
+        "--pids-limit=160",
+        "--tmpfs=/tmp:rw,nosuid,size=900m,mode=1777",
+        "-v",
+        str(folder.resolve()) + ":/src:ro",
+        "-e",
+        "HOME=/tmp",
+        "-e",
+        "PYTHONPATH=/tmp/work/lib:/tmp/work:/tmp/work/test:/tmp/work/src",
+        "-e",
+        "MPLBACKEND=Agg",
+        "history",
+        "python",
+        "-I",
+        "-c",
+        BOOT,
+        *tests,
+    ]
+    try:
+        proc = subprocess.run(
+            cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=75
+        )
+    except subprocess.TimeoutExpired:
+        subprocess.run(["docker", "rm", "-f", name], capture_output=True)
+        return dict(status="timeout", ids=[])
+    log = proc.stdout.decode(errors="replace")
+    results = re.findall(
+        r"^(\S+\.py::.+?) (PASSED|FAILED|SKIPPED|ERROR|XFAIL|XPASS)\b", log, re.M
+    )
+    ids = sorted(k for k, v in results)
+    states = {v for k, v in results}
+    status = "blocked"
+    if ids and proc.returncode == 0 and states == {"PASSED"}:
+        status = "pass"
+    if (
+        ids
+        and proc.returncode == 1
+        and "FAILED" in states
+        and states <= {"PASSED", "FAILED"}
+    ):
+        status = "fail"
+    return dict(status=status, ids=ids, tail=log[-1600:])
+
+
+def trial(x, manifest, rows):
+    key = x["case"]
+    project, number = key.split("/")
+    names = targets(
+        (ROOT / "projects" / project / "bugs" / number / "run_test.sh").read_text()
+    )
+    fetch(x)
+    src, ref = get_pair(x, manifest)
+    start = sum(map(len, src.splitlines(keepends=True)[: x["line"] - 1]))
+    old = x["old"]
+    if src[start : start + len(old)] != old:
+        raise ValueError("position")
+    result = dict(tests=names, attempts=[])
+    with tempfile.TemporaryDirectory() as tmp:
+        folder = Path(tmp) / "work"
+        folder.mkdir()
+        checkout(x, folder, project)
+        module = folder / x["file"]
+        module.parent.mkdir(parents=True, exist_ok=True)
+
+        def run(text):
+            module.write_text(text)
+            return execute(folder, names)
+
+        base = result["base"] = run(src)
+        if base["status"] != "fail":
+            return result | dict(status="baseline_" + base["status"])
+        fixed = result["control"] = run(ref)
+        if fixed["status"] != "pass" or fixed["ids"] != base["ids"]:
+            return result | dict(status="control_blocked")
+        seen = set()
+        for model in (MODEL, LARGE, SMALL):
+            row = rows[key, model]
+            for field in ("prediction", "raw"):
+                value = row[field]
+                if not value.strip() or value in seen:
+                    continue
+                seen.add(value)
+                edit = indent(
+                    dedent(value.rstrip("\n")), old[: len(old) - len(old.lstrip(" \t"))]
+                )
+                if edit == old:
+                    continue
+                outcome = run(src[:start] + edit + src[start + len(old) :])
+                result["attempts"].append(dict(model=model, field=field, **outcome))
+                if outcome["status"] == "pass" and outcome["ids"] == base["ids"]:
+                    return result | dict(status="verified")
+        return result | dict(status="unresolved")
+
+
+def main(which):
+    Path("reports/archive").mkdir(exist_ok=True)
+    manifest = {
+        r["case"]: r for r in json.loads(Path("bench/manifest.json").read_text())
+    }
+    rows = {
+        (r["case"], r["model"]): r
+        for f in ("strong", "scale", "comparison")
+        for r in json.loads(Path("docs/assets/" + f + ".json").read_text())["rows"]
+    }
+    counts = Counter()
+    with Path("reports/history-" + which + ".jsonl").open("w") as log:
+        for x in list(cases(ROOT))[:105]:
+            key = x["case"]
+            if group(key.split("/")[0]) != which:
+                continue
+            try:
+                result = trial(x, manifest[key], rows)
+            except Exception as exc:
+                result = dict(status="setup_error", error=str(exc)[:350])
+            print(json.dumps(dict(case=key, **result)), file=log, flush=True)
+            counts[result["status"]] += 1
+            print(key, result["status"], flush=True)
+    print(counts)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1])

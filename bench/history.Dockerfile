@@ -1,0 +1,8 @@
+FROM python:3.8.20-slim
+RUN pip install --no-cache-dir pytest==7.4.4 pytest-mock==3.14.0 mock==4.0.3 requests==2.31.0 six==1.16.0 nose==1.3.7 packaging==24.2 "click==7.1.2" "setuptools==68.2.2" "attrs==22.2.0" "pytest-asyncio==0.21.2" "pyyaml==6.0.2"
+ARG GROUP
+RUN if [ "$GROUP" = data ]; then pip install --no-cache-dir numpy==1.19.5 pandas==1.0.5 matplotlib==3.3.4 scipy==1.5.4 openpyxl==3.0.10 xlrd==1.2.0 hypothesis==5.49.0 pytz==2020.5 "pillow<10" "pyparsing<3"; \
+elif [ "$GROUP" = ml ]; then pip install --no-cache-dir numpy==1.19.5 scipy==1.5.4 tensorflow-cpu==2.5.3 "protobuf<3.21" keras-applications==1.0.8 keras-preprocessing==1.1.2 scikit-learn==0.24.2 "h5py==3.1.0" && pip install --no-cache-dir spacy==2.3.9; \
+else pip install --no-cache-dir "tornado==6.1" "twisted==22.10.0" "scrapy==2.6.3" "lxml==4.9.4" "pyopenssl==23.2.0" "service-identity==21.1.0" "w3lib==1.22.0" "parsel==1.6.0" "cssselect==1.2.0" "queuelib==1.6.2" "pydantic==1.6.2" "starlette==0.13.6" python-multipart==0.0.6 "httpx==0.23.3" "jinja2==2.11.3" "markupsafe==2.0.1" "cookiecutter==1.7.3" "colorama" "psutil" "decorator<5" "pyte" "pathlib2" "pygments" "pathspec" "appdirs" "typed-ast" "toml" "regex" "lockfile" "boto" "boto3" "sqlalchemy<1.4" "python-daemon==2.3.2" "tenacity" "docutils" "termcolor" "pytest-cov==4.1.0" "freezegun" "responses" "httpretty" "requests-toolbelt" "pytest-timeout==2.3.1" "future" "pytest==7.4.4" "click==7.1.2"; fi
+WORKDIR /tmp
+USER 65534:65534
