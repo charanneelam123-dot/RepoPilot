@@ -27,7 +27,7 @@ def stage(a,b):
         shutil.copyfile(a,b)
 shutil.copytree('/src','/tmp/work',copy_function=stage)
 os.chdir('/tmp/work')
-sys.exit(subprocess.call([sys.executable,'-B','-m','pytest','-v','--tb=short','-o','addopts=','--disable-warnings','-p','no:cacheprovider',*sys.argv[1:]]))
+sys.exit(subprocess.call([sys.executable,'-B','-m','pytest','-v','--tb=short','-o','addopts=','--disable-warnings','-rs','-p','no:cacheprovider',*sys.argv[1:]]))
 """
 
 
@@ -110,7 +110,27 @@ def checkout(x, folder, project):
             "pandas/61",
         }:
             lib = "/opt/pd11"
-        if x["case"] in {"pandas/140", "pandas/152", "pandas/106", "pandas/126"}:
+        if x["case"] in {
+            "pandas/140",
+            "pandas/152",
+            "pandas/106",
+            "pandas/126",
+            "pandas/135",
+            "pandas/150",
+            "pandas/144",
+        }:
+            lib = "/opt/pd100"
+        if x["case"] in {
+            "pandas/56",
+            "pandas/61",
+            "pandas/10",
+            "pandas/11",
+            "pandas/143",
+            "pandas/48",
+            "pandas/69",
+        }:
+            lib = "/opt/pd110"
+        if x["case"] in {"pandas/163"}:
             lib = "/opt/pd025"
         dest = folder / ("lib" if project == "matplotlib" else "") / package
         dest.parent.mkdir(parents=True, exist_ok=True)
@@ -136,6 +156,8 @@ def checkout(x, folder, project):
         (dest.parent / "package.tar").unlink()
         if project == "matplotlib":
             (dest / "tests" / "baseline_images").mkdir(exist_ok=True)
+    if project == "black" and not (folder / "_black_version.py").exists():
+        (folder / "_black_version.py").write_text("version = '0+" + x["base"][:8] + "'")
     if project == "cookiecutter" and x["case"] == "cookiecutter/1":
         asset = "tests/test-generate-context/non_ascii.json"
         (folder / asset).parent.mkdir(parents=True, exist_ok=True)
@@ -165,6 +187,8 @@ def execute(folder, tests):
         extra = ":/opt/oldpytest"
     if (folder / "fastapi").exists():
         extra = ":/opt/legacy" if "bearer" in tests[0] else ":/opt/forms"
+    if (folder / "httpie").exists():
+        extra = ":/opt/httpie"
     if (folder / "sanic").exists():
         extra = ":/opt/sanic"
     name = "trial-" + uuid.uuid4().hex
@@ -190,10 +214,12 @@ def execute(folder, tests):
         "HOME=/tmp",
         "-e",
         "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1"
-        if extra == ":/opt/oldpytest"
+        if extra in (":/opt/oldpytest", ":/opt/httpie")
         else "PYTEST_ADDOPTS=",
         "-e",
         "PYTHONPATH=/tmp/work/lib:/tmp/work:/tmp/work/test:/tmp/work/src" + extra,
+        "-e",
+        "SETUPTOOLS_USE_DISTUTILS=stdlib",
         "-e",
         "MPLBACKEND=Agg",
         "history",
@@ -201,6 +227,7 @@ def execute(folder, tests):
         "-I",
         "-c",
         BOOT,
+        *(["-p", "pytest_mock"] if extra == ":/opt/oldpytest" else []),
         *tests,
     ]
     try:
@@ -227,6 +254,14 @@ def execute(folder, tests):
     ):
         status = "fail"
     return dict(status=status, ids=ids, tail=log[-1600:])
+
+
+def candidates(key, rows):
+    for model in (MODEL, LARGE, SMALL):
+        for field in ("prediction", "raw"):
+            yield model, field, rows[key, model][field]
+    for row in rows.get((key, "revisions"), []):
+        yield row["model"], "revision", row["prediction"]
 
 
 def trial(x, manifest, rows):
@@ -260,22 +295,23 @@ def trial(x, manifest, rows):
         if fixed["status"] != "pass" or fixed["ids"] != base["ids"]:
             return result | dict(status="control_blocked")
         seen = set()
-        for model in (MODEL, LARGE, SMALL):
-            row = rows[key, model]
-            for field in ("prediction", "raw"):
-                value = row[field]
-                if not value.strip() or value in seen:
-                    continue
-                seen.add(value)
-                edit = indent(
-                    dedent(value.rstrip("\n")), old[: len(old) - len(old.lstrip(" \t"))]
-                )
-                if edit == old:
-                    continue
-                outcome = run(src[:start] + edit + src[start + len(old) :])
-                result["attempts"].append(dict(model=model, field=field, **outcome))
-                if outcome["status"] == "pass" and outcome["ids"] == base["ids"]:
-                    return result | dict(status="verified")
+        first = next(line for line in old.splitlines() if line.strip())
+        for model, field, value in candidates(key, rows):
+            if not value.strip() or value in seen:
+                continue
+            seen.add(value)
+            edit = indent(
+                dedent(value.rstrip("\n")),
+                first[: len(first) - len(first.lstrip(" \t"))],
+            )
+            if edit == old:
+                continue
+            outcome = run(src[:start] + edit + src[start + len(old) :])
+            result["attempts"].append(
+                dict(model=model, field=field, prediction=value, **outcome)
+            )
+            if outcome["status"] == "pass" and outcome["ids"] == base["ids"]:
+                return result | dict(status="verified")
         return result | dict(status="unresolved")
 
 
@@ -289,6 +325,10 @@ def main(which):
         for f in ("strong", "scale", "comparison")
         for r in json.loads(Path("docs/assets/" + f + ".json").read_text())["rows"]
     }
+    for path in sorted(Path("bench").glob("retry-*.jsonl")):
+        for line in path.read_text(encoding="utf8").splitlines():
+            record = json.loads(line)
+            rows.setdefault((record["case"], "revisions"), []).append(record)
     counts = Counter()
     with Path("reports/history-" + which + ".jsonl").open("w") as log:
         for x in list(cases(ROOT))[:105]:
