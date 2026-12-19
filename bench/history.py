@@ -18,6 +18,8 @@ from .score import get_pair
 from .strong import MODEL
 from .context import extract, ROOT as TEST_CACHE
 from pilot.mutations import propose
+from pilot.search import variants
+from pilot.localized import check
 from itertools import chain
 from .scale import LARGE, SMALL
 
@@ -424,6 +426,11 @@ def trial(x, manifest, rows):
             test = extract(x, ROOT)["test"]
             for candidate in propose(src, start, old, test, base["tail"]):
                 yield "static", "mutation", candidate
+
+            for value in variants(dedent(old).strip(), src, start, test, base["tail"]):
+                candidate = indent(value, first[: len(first) - len(first.lstrip())])
+                if not check(src, start, old, candidate):
+                    yield "static", "search", candidate
 
         for model, field, value in chain(candidates(key, rows), mutations()):
             if not value.strip() or value in seen:
