@@ -58,7 +58,9 @@ def compile_extensions(folder):
         subprocess.run(["docker", "rm", "-f", name], capture_output=True)
         raise RuntimeError("Native build timeout")
     if result.returncode:
-        raise RuntimeError(result.stderr.decode(errors="replace")[-345:])
+        log = result.stderr.decode(errors="replace")
+        errors = [line for line in log.splitlines() if "error:" in line.lower()]
+        raise RuntimeError(" ".join(errors)[:345] or log[-345:])
     count = 0
     with tarfile.open(bundle) as tar:
         for entry in tar:

@@ -3,9 +3,11 @@
 import re
 from textwrap import dedent, indent
 from .localized import check
+from .operators import operators
 
 
 def alternatives(code, prefix, test, failure):
+    yield from operators(code,prefix,test,failure)
     if "TypeError" in failure and "not iterable" in failure:
         for m in re.finditer(r"except (\w+Error):", code):
             if m[1] != "TypeError":
