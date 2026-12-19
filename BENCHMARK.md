@@ -1,10 +1,12 @@
 # How often does a small model recover a maintainer's fix?
 
-On the same 105 historical bugs, Qwen went from 2 to 6 reference matches with regression examples and a retry. Adding evidence-based rules brought the total to 9. The 3B configuration still missed 96 reference edits. Llama reproduced no fixes on its own in either round.
+On the same 105 historical bugs, Qwen 3B went from 2 to 6 reference matches with regression examples and a retry. Adding evidence-based rules brought the total to 9. The 3B configuration still missed 96 reference edits. Llama reproduced no fixes on its own in either round.
 
 ## Qwen2.5-Coder 14B
 
 The larger model reached 19/105 on its own (18.10%) and 20/105 with the existing rules (19.05%). Among the rule-assisted proposals, 78 produced different syntax trees, five were rejected and two were unchanged. A different tree might still work. This comparison cannot establish the number of resolved issues.
+
+[Docker evidence](https://github.com/charanneelam123-dot/RepoPilot/actions/runs/50451174790) covers 14 isolated regression examples. The model passed 1/7 original probes and 6/7 additional examples. With rules it passed 5/7 and 6/7 respectively. Four of those five original passes survived extra edge cases. The additional examples were chosen after earlier experiments. These figures cannot be extrapolated to all 105 cases.
 
 I resumed after 95 cases with the same model digest. Generation used 134 calls over 105 distinct cases, with a median of 64.739 seconds and p95 of 293.231 seconds. The generation process took pre-exported inputs containing the buggy file, location, faulty lines and test excerpt. It verified prompt hashes on resume. The scoring step checked the initial prompts and test hashes against both earlier Qwen runs. The interactive proposals were excluded.
 
@@ -12,7 +14,7 @@ Replaying 7B then 3B after invalid or unchanged edits used 160 calls for the sam
 
 [Recorded attempts](bench/qwen14.jsonl) · [Full replay results](docs/assets/strong.json)
 
-After preparing the archive and context, run \`python -m bench.strong reports/data\` to rescore. For new predictions use \`python -m bench.enhance reports/data reports/new14.jsonl qwen2.5-coder:14b\` with the model installed.
+After preparing the archive and context, run `python -m bench.strong reports/data` to rescore. For new predictions use `python -m bench.enhance reports/data reports/new14.jsonl qwen2.5-coder:14b` with the model installed.
 
 ## Scorer validation
 
