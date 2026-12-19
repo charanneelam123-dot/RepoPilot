@@ -146,6 +146,17 @@ def main(run, out):
             a["field"] == "file_model" and a["status"] == "pass" for a in r["attempts"]
         ):
             continue
+        if prior:
+            path = Path("reports/regressions") / (k.replace("/", "-") + ".txt")
+            context = json.loads(Path("reports/context.json").read_text())[k]
+            if hashlib.sha256(path.read_bytes()).hexdigest() != context["digest"]:
+                raise ValueError("Regression file mismatch")
+            t = dict(
+                t,
+                test=t["test"]
+                + "\nTest module and fixtures:\n"
+                + path.read_text(encoding="utf8", errors="replace")[:48000],
+            )
         queue.append((k, t, r["base"]["tail"], prior))
     with ThreadPoolExecutor(3) as pool, out.open("a", encoding="utf8") as f:
         for row in pool.map(generate, queue):
