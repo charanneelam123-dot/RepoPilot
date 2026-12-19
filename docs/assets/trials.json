@@ -1,0 +1,4186 @@
+{
+  "run": "50465005109",
+  "counts": {
+    "verified": 101,
+    "unresolved": 4
+  },
+  "sources": {
+    "model": 58,
+    "rules": 43
+  },
+  "cases": {
+    "scrapy/37": {
+      "status": "verified",
+      "winner": "model",
+      "edit": "        if not url.startswith(('http://', 'https://', 'ftp://')):",
+      "selectors": [
+        "tests/test_http_request.py::RequestTest::test_url_no_scheme"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "tests/test_http_request.py::RequestTest::test_url_no_scheme"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "tests/test_http_request.py::RequestTest::test_url_no_scheme"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "tests/test_http_request.py::RequestTest::test_url_no_scheme"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:3b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "tests/test_http_request.py::RequestTest::test_url_no_scheme"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "revision",
+          "status": "fail",
+          "ids": [
+            "tests/test_http_request.py::RequestTest::test_url_no_scheme"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "field": "revision",
+          "status": "pass",
+          "ids": [
+            "tests/test_http_request.py::RequestTest::test_url_no_scheme"
+          ]
+        }
+      ]
+    },
+    "luigi/13": {
+      "status": "verified",
+      "winner": "model",
+      "edit": "            os.makedirs(d)",
+      "selectors": [
+        "test/file_test.py::FileSystemTest::test_move_to_new_dir"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "test/file_test.py::FileSystemTest::test_move_to_new_dir"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "pass",
+          "ids": [
+            "test/file_test.py::FileSystemTest::test_move_to_new_dir"
+          ]
+        }
+      ]
+    },
+    "youtube-dl/12": {
+      "status": "verified",
+      "winner": "model",
+      "edit": "                    op = lambda attr, value: not str_op(attr, value)",
+      "selectors": [
+        "test/test_YoutubeDL.py::TestFormatSelection::test_format_selection_string_ops"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "test/test_YoutubeDL.py::TestFormatSelection::test_format_selection_string_ops"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "test/test_YoutubeDL.py::TestFormatSelection::test_format_selection_string_ops"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "test/test_YoutubeDL.py::TestFormatSelection::test_format_selection_string_ops"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:3b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "test/test_YoutubeDL.py::TestFormatSelection::test_format_selection_string_ops"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "revision",
+          "status": "pass",
+          "ids": [
+            "test/test_YoutubeDL.py::TestFormatSelection::test_format_selection_string_ops"
+          ]
+        }
+      ]
+    },
+    "scrapy/20": {
+      "status": "verified",
+      "winner": "model",
+      "edit": "            for url in sitemap_urls_from_robots(response.text):",
+      "selectors": [
+        "tests/test_spider.py::SitemapSpiderTest::test_get_sitemap_urls_from_robotstxt"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "tests/test_spider.py::SitemapSpiderTest::test_get_sitemap_urls_from_robotstxt"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "pass",
+          "ids": [
+            "tests/test_spider.py::SitemapSpiderTest::test_get_sitemap_urls_from_robotstxt"
+          ]
+        }
+      ]
+    },
+    "fastapi/12": {
+      "status": "verified",
+      "winner": "rules",
+      "edit": "            if self.auto_error:\n                raise HTTPException(\n                    status_code=HTTP_403_FORBIDDEN,\n                    detail=\"Invalid authentication credentials\",\n                )\n            else:\n                return None",
+      "selectors": [
+        "tests/test_security_http_bearer_optional.py::test_security_http_bearer_incorrect_scheme_credentials"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "tests/test_security_http_bearer_optional.py::test_security_http_bearer_incorrect_scheme_credentials"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "tests/test_security_http_bearer_optional.py::test_security_http_bearer_incorrect_scheme_credentials"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "tests/test_security_http_bearer_optional.py::test_security_http_bearer_incorrect_scheme_credentials"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:3b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "tests/test_security_http_bearer_optional.py::test_security_http_bearer_incorrect_scheme_credentials"
+          ]
+        },
+        {
+          "model": "static",
+          "field": "mutation",
+          "status": "pass",
+          "ids": [
+            "tests/test_security_http_bearer_optional.py::test_security_http_bearer_incorrect_scheme_credentials"
+          ]
+        }
+      ]
+    },
+    "tornado/2": {
+      "status": "verified",
+      "winner": "model",
+      "edit": "                and \"Transfer-Encoding\" in headers",
+      "selectors": [
+        "tornado/test/httpclient_test.py::HTTPClientCommonTestCase::test_redirect_put_without_body"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "tornado/test/httpclient_test.py::HTTPClientCommonTestCase::test_redirect_put_without_body"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "blocked",
+          "ids": []
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "field": "raw",
+          "status": "pass",
+          "ids": [
+            "tornado/test/httpclient_test.py::HTTPClientCommonTestCase::test_redirect_put_without_body"
+          ]
+        }
+      ]
+    },
+    "youtube-dl/10": {
+      "status": "verified",
+      "winner": "rules",
+      "edit": "        \"(?:[^\"\\\\]|\\\\.)*\"|\n        '(?:[^'\\\\]|\\\\.)*'|",
+      "selectors": [
+        "test/test_utils.py::TestUtil::test_js_to_json_realworld"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "test/test_utils.py::TestUtil::test_js_to_json_realworld"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "test/test_utils.py::TestUtil::test_js_to_json_realworld"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:3b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "test/test_utils.py::TestUtil::test_js_to_json_realworld"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "revision",
+          "status": "fail",
+          "ids": [
+            "test/test_utils.py::TestUtil::test_js_to_json_realworld"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "field": "revision",
+          "status": "fail",
+          "ids": [
+            "test/test_utils.py::TestUtil::test_js_to_json_realworld"
+          ]
+        },
+        {
+          "model": "static",
+          "field": "search",
+          "status": "pass",
+          "ids": [
+            "test/test_utils.py::TestUtil::test_js_to_json_realworld"
+          ]
+        }
+      ]
+    },
+    "sanic/4": {
+      "status": "unresolved",
+      "winner": null,
+      "edit": null,
+      "selectors": [
+        "tests/test_requests.py::test_url_for_without_server_name"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "tests/test_requests.py::test_url_for_without_server_name"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "tests/test_requests.py::test_url_for_without_server_name"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "field": "raw",
+          "status": "blocked",
+          "ids": []
+        }
+      ]
+    },
+    "youtube-dl/28": {
+      "status": "verified",
+      "winner": "model",
+      "edit": "        return chr(int(numstr, base)) if int(numstr, base) < 0x110000 else '&%s;' % entity",
+      "selectors": [
+        "test/test_utils.py::TestUtil::test_unescape_html"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "test/test_utils.py::TestUtil::test_unescape_html"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "test/test_utils.py::TestUtil::test_unescape_html"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "test/test_utils.py::TestUtil::test_unescape_html"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "revision",
+          "status": "pass",
+          "ids": [
+            "test/test_utils.py::TestUtil::test_unescape_html"
+          ]
+        }
+      ]
+    },
+    "thefuck/19": {
+      "status": "verified",
+      "winner": "model",
+      "edit": "    return replace_argument(command.script, 'push', 'push --force-with-lease')",
+      "selectors": [
+        "tests/rules/test_git_push_force.py::test_get_new_command"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "tests/rules/test_git_push_force.py::test_get_new_command[command0-git push --force-with-lease]",
+        "tests/rules/test_git_push_force.py::test_get_new_command[command1-git push --force-with-lease nvbn]",
+        "tests/rules/test_git_push_force.py::test_get_new_command[command2-git push --force-with-lease nvbn master]"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "pass",
+          "ids": [
+            "tests/rules/test_git_push_force.py::test_get_new_command[command0-git push --force-with-lease]",
+            "tests/rules/test_git_push_force.py::test_get_new_command[command1-git push --force-with-lease nvbn]",
+            "tests/rules/test_git_push_force.py::test_get_new_command[command2-git push --force-with-lease nvbn master]"
+          ]
+        }
+      ]
+    },
+    "luigi/7": {
+      "status": "verified",
+      "winner": "rules",
+      "edit": "        if not (task.status in (RUNNING, BATCH_RUNNING) and status in (PENDING, UNKNOWN)) or new_deps:\n            # don't allow re-scheduling of task while it is running, it must either fail or succeed first",
+      "selectors": [
+        "test/scheduler_api_test.py::SchedulerApiTest::test_status_wont_override"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "test/scheduler_api_test.py::SchedulerApiTest::test_status_wont_override"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "test/scheduler_api_test.py::SchedulerApiTest::test_status_wont_override"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "field": "raw",
+          "status": "blocked",
+          "ids": []
+        },
+        {
+          "model": "qwen2.5-coder:3b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "test/scheduler_api_test.py::SchedulerApiTest::test_status_wont_override"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "revision",
+          "status": "fail",
+          "ids": [
+            "test/scheduler_api_test.py::SchedulerApiTest::test_status_wont_override"
+          ]
+        },
+        {
+          "model": "static",
+          "field": "mutation",
+          "status": "fail",
+          "ids": [
+            "test/scheduler_api_test.py::SchedulerApiTest::test_status_wont_override"
+          ]
+        },
+        {
+          "model": "static",
+          "field": "search",
+          "status": "pass",
+          "ids": [
+            "test/scheduler_api_test.py::SchedulerApiTest::test_status_wont_override"
+          ]
+        }
+      ]
+    },
+    "scrapy/35": {
+      "status": "verified",
+      "winner": "rules",
+      "edit": "    cls_path = settings.get('SPIDER_MANAGER_CLASS', settings.get('SPIDER_LOADER_CLASS'))",
+      "selectors": [
+        "tests/test_crawler.py::CrawlerRunnerTestCase::test_spidermanager_deprecation"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "tests/test_crawler.py::CrawlerRunnerTestCase::test_spidermanager_deprecation"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "tests/test_crawler.py::CrawlerRunnerTestCase::test_spidermanager_deprecation"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "tests/test_crawler.py::CrawlerRunnerTestCase::test_spidermanager_deprecation"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:3b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "tests/test_crawler.py::CrawlerRunnerTestCase::test_spidermanager_deprecation"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "revision",
+          "status": "fail",
+          "ids": [
+            "tests/test_crawler.py::CrawlerRunnerTestCase::test_spidermanager_deprecation"
+          ]
+        },
+        {
+          "model": "static",
+          "field": "mutation",
+          "status": "pass",
+          "ids": [
+            "tests/test_crawler.py::CrawlerRunnerTestCase::test_spidermanager_deprecation"
+          ]
+        }
+      ]
+    },
+    "thefuck/32": {
+      "status": "verified",
+      "winner": "rules",
+      "edit": "    return (command.script.split()[:1] == ['ls']) and not ('ls -' in command.script)",
+      "selectors": [
+        "tests/rules/test_ls_lah.py::test_match"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "tests/rules/test_ls_lah.py::test_match"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "tests/rules/test_ls_lah.py::test_match"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "tests/rules/test_ls_lah.py::test_match"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:3b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "tests/rules/test_ls_lah.py::test_match"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "prediction",
+          "status": "pass",
+          "ids": [
+            "tests/rules/test_ls_lah.py::test_match"
+          ]
+        }
+      ]
+    },
+    "luigi/3": {
+      "status": "verified",
+      "winner": "rules",
+      "edit": "        except TypeError:\n            return tuple(json.loads(x, object_pairs_hook=_FrozenOrderedDict))\n        except ValueError:\n            return literal_eval(x)  # if this causes an error, let that error be raised.",
+      "selectors": [
+        "test/parameter_test.py::TestSerializeTupleParameter::testSerialize"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "test/parameter_test.py::TestSerializeTupleParameter::testSerialize"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "test/parameter_test.py::TestSerializeTupleParameter::testSerialize"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "revision",
+          "status": "fail",
+          "ids": [
+            "test/parameter_test.py::TestSerializeTupleParameter::testSerialize"
+          ]
+        },
+        {
+          "model": "static",
+          "field": "mutation",
+          "status": "pass",
+          "ids": [
+            "test/parameter_test.py::TestSerializeTupleParameter::testSerialize"
+          ]
+        }
+      ]
+    },
+    "scrapy/21": {
+      "status": "verified",
+      "winner": "rules",
+      "edit": "        pending = self._parsers[netloc]\n        self._parsers[netloc] = None\n        pending.callback(None)",
+      "selectors": [
+        "tests/test_downloadermiddleware_robotstxt.py::RobotsTxtMiddlewareTest::test_robotstxt_immediate_error"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "tests/test_downloadermiddleware_robotstxt.py::RobotsTxtMiddlewareTest::test_robotstxt_immediate_error"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "tests/test_downloadermiddleware_robotstxt.py::RobotsTxtMiddlewareTest::test_robotstxt_immediate_error"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "revision",
+          "status": "fail",
+          "ids": [
+            "tests/test_downloadermiddleware_robotstxt.py::RobotsTxtMiddlewareTest::test_robotstxt_immediate_error"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "field": "revision",
+          "status": "timeout",
+          "ids": []
+        },
+        {
+          "model": "static",
+          "field": "mutation",
+          "status": "pass",
+          "ids": [
+            "tests/test_downloadermiddleware_robotstxt.py::RobotsTxtMiddlewareTest::test_robotstxt_immediate_error"
+          ]
+        }
+      ]
+    },
+    "luigi/19": {
+      "status": "verified",
+      "winner": "rules",
+      "edit": "        if new_status == FAILED and task.can_disable() and task.status != DISABLED:",
+      "selectors": [
+        "test/central_planner_test.py::CentralPlannerTest::test_automatic_re_enable_with_one_failure_allowed"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "test/central_planner_test.py::CentralPlannerTest::test_automatic_re_enable_with_one_failure_allowed"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "test/central_planner_test.py::CentralPlannerTest::test_automatic_re_enable_with_one_failure_allowed"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "test/central_planner_test.py::CentralPlannerTest::test_automatic_re_enable_with_one_failure_allowed"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:3b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "test/central_planner_test.py::CentralPlannerTest::test_automatic_re_enable_with_one_failure_allowed"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "revision",
+          "status": "fail",
+          "ids": [
+            "test/central_planner_test.py::CentralPlannerTest::test_automatic_re_enable_with_one_failure_allowed"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "field": "revision",
+          "status": "fail",
+          "ids": [
+            "test/central_planner_test.py::CentralPlannerTest::test_automatic_re_enable_with_one_failure_allowed"
+          ]
+        },
+        {
+          "model": "static",
+          "field": "mutation",
+          "status": "fail",
+          "ids": [
+            "test/central_planner_test.py::CentralPlannerTest::test_automatic_re_enable_with_one_failure_allowed"
+          ]
+        },
+        {
+          "model": "static",
+          "field": "search",
+          "status": "pass",
+          "ids": [
+            "test/central_planner_test.py::CentralPlannerTest::test_automatic_re_enable_with_one_failure_allowed"
+          ]
+        }
+      ]
+    },
+    "luigi/18": {
+      "status": "verified",
+      "winner": "model",
+      "edit": "            elif task.scheduler_disable_time is not None and new_status != DISABLED:",
+      "selectors": [
+        "test/central_planner_test.py::CentralPlannerTest::test_no_automatic_re_enable_after_auto_then_manual_disable"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "test/central_planner_test.py::CentralPlannerTest::test_no_automatic_re_enable_after_auto_then_manual_disable"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "pass",
+          "ids": [
+            "test/central_planner_test.py::CentralPlannerTest::test_no_automatic_re_enable_after_auto_then_manual_disable"
+          ]
+        }
+      ]
+    },
+    "thefuck/29": {
+      "status": "verified",
+      "winner": "rules",
+      "edit": "        \"\"\"Returns new settings with new values from `kwargs`.\"\"\"\n        conf = dict(kwargs)\n        conf.update(self)",
+      "selectors": [
+        "tests/test_types.py::test_update_settings",
+        "tests/test_utils.py::test_wrap_settings"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "tests/test_types.py::test_update_settings",
+        "tests/test_utils.py::test_wrap_settings[override0-old0-new0]",
+        "tests/test_utils.py::test_wrap_settings[override1-old1-new1]",
+        "tests/test_utils.py::test_wrap_settings[override2-old2-new2]"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "tests/test_types.py::test_update_settings",
+            "tests/test_utils.py::test_wrap_settings[override0-old0-new0]",
+            "tests/test_utils.py::test_wrap_settings[override1-old1-new1]",
+            "tests/test_utils.py::test_wrap_settings[override2-old2-new2]"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "tests/test_types.py::test_update_settings",
+            "tests/test_utils.py::test_wrap_settings[override0-old0-new0]",
+            "tests/test_utils.py::test_wrap_settings[override1-old1-new1]",
+            "tests/test_utils.py::test_wrap_settings[override2-old2-new2]"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:3b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "tests/test_types.py::test_update_settings",
+            "tests/test_utils.py::test_wrap_settings[override0-old0-new0]",
+            "tests/test_utils.py::test_wrap_settings[override1-old1-new1]",
+            "tests/test_utils.py::test_wrap_settings[override2-old2-new2]"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "revision",
+          "status": "fail",
+          "ids": [
+            "tests/test_types.py::test_update_settings",
+            "tests/test_utils.py::test_wrap_settings[override0-old0-new0]",
+            "tests/test_utils.py::test_wrap_settings[override1-old1-new1]",
+            "tests/test_utils.py::test_wrap_settings[override2-old2-new2]"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "field": "revision",
+          "status": "fail",
+          "ids": [
+            "tests/test_types.py::test_update_settings",
+            "tests/test_utils.py::test_wrap_settings[override0-old0-new0]",
+            "tests/test_utils.py::test_wrap_settings[override1-old1-new1]",
+            "tests/test_utils.py::test_wrap_settings[override2-old2-new2]"
+          ]
+        },
+        {
+          "model": "static",
+          "field": "mutation",
+          "status": "pass",
+          "ids": [
+            "tests/test_types.py::test_update_settings",
+            "tests/test_utils.py::test_wrap_settings[override0-old0-new0]",
+            "tests/test_utils.py::test_wrap_settings[override1-old1-new1]",
+            "tests/test_utils.py::test_wrap_settings[override2-old2-new2]"
+          ]
+        }
+      ]
+    },
+    "tqdm/7": {
+      "status": "unresolved",
+      "winner": null,
+      "edit": null,
+      "selectors": [
+        "tqdm/tests/tests_main.py::test_main"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "tqdm/tests/tests_main.py::test_main"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "tqdm/tests/tests_main.py::test_main"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:3b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "tqdm/tests/tests_main.py::test_main"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "revision",
+          "status": "fail",
+          "ids": [
+            "tqdm/tests/tests_main.py::test_main"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "field": "revision",
+          "status": "fail",
+          "ids": [
+            "tqdm/tests/tests_main.py::test_main"
+          ]
+        },
+        {
+          "model": "static",
+          "field": "search",
+          "status": "fail",
+          "ids": [
+            "tqdm/tests/tests_main.py::test_main"
+          ]
+        },
+        {
+          "model": "static",
+          "field": "search",
+          "status": "fail",
+          "ids": [
+            "tqdm/tests/tests_main.py::test_main"
+          ]
+        },
+        {
+          "model": "static",
+          "field": "search",
+          "status": "fail",
+          "ids": [
+            "tqdm/tests/tests_main.py::test_main"
+          ]
+        },
+        {
+          "model": "static",
+          "field": "search",
+          "status": "fail",
+          "ids": [
+            "tqdm/tests/tests_main.py::test_main"
+          ]
+        },
+        {
+          "model": "static",
+          "field": "search",
+          "status": "fail",
+          "ids": [
+            "tqdm/tests/tests_main.py::test_main"
+          ]
+        }
+      ]
+    },
+    "thefuck/21": {
+      "status": "verified",
+      "winner": "rules",
+      "edit": "    return (len(command.script.split()) > 1 and ((command.script.split()[1] == 'stash'\n        and 'usage:' in command.stderr)))",
+      "selectors": [
+        "tests/rules/test_git_fix_stash.py::test_not_match"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "tests/rules/test_git_fix_stash.py::test_not_match"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "tests/rules/test_git_fix_stash.py::test_not_match"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:3b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "tests/rules/test_git_fix_stash.py::test_not_match"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "prediction",
+          "status": "pass",
+          "ids": [
+            "tests/rules/test_git_fix_stash.py::test_not_match"
+          ]
+        }
+      ]
+    },
+    "black/4": {
+      "status": "verified",
+      "winner": "rules",
+      "edit": "        if self.previous_line is None:\n            before = 0\n        else:\n            before -= self.previous_after",
+      "selectors": [
+        "tests/test_black.py::BlackTestCase::test_beginning_backslash"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "tests/test_black.py::BlackTestCase::test_beginning_backslash"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "tests/test_black.py::BlackTestCase::test_beginning_backslash"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:3b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "tests/test_black.py::BlackTestCase::test_beginning_backslash"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "revision",
+          "status": "fail",
+          "ids": [
+            "tests/test_black.py::BlackTestCase::test_beginning_backslash"
+          ]
+        },
+        {
+          "model": "static",
+          "field": "search",
+          "status": "pass",
+          "ids": [
+            "tests/test_black.py::BlackTestCase::test_beginning_backslash"
+          ]
+        }
+      ]
+    },
+    "youtube-dl/11": {
+      "status": "verified",
+      "winner": "rules",
+      "edit": "    if int_str is None or isinstance(int_str, int):\n        return int_str",
+      "selectors": [
+        "test/test_utils.py::TestUtil::test_str_to_int"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "test/test_utils.py::TestUtil::test_str_to_int"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "test/test_utils.py::TestUtil::test_str_to_int"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "test/test_utils.py::TestUtil::test_str_to_int"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:3b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "test/test_utils.py::TestUtil::test_str_to_int"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "prediction",
+          "status": "pass",
+          "ids": [
+            "test/test_utils.py::TestUtil::test_str_to_int"
+          ]
+        }
+      ]
+    },
+    "youtube-dl/15": {
+      "status": "verified",
+      "winner": "rules",
+      "edit": "        \\b[a-zA-Z_][.a-zA-Z_0-9]*|",
+      "selectors": [
+        "test/test_utils.py::TestUtil::test_js_to_json_realworld"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "test/test_utils.py::TestUtil::test_js_to_json_realworld"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "test/test_utils.py::TestUtil::test_js_to_json_realworld"
+          ]
+        },
+        {
+          "model": "static",
+          "field": "search",
+          "status": "pass",
+          "ids": [
+            "test/test_utils.py::TestUtil::test_js_to_json_realworld"
+          ]
+        }
+      ]
+    },
+    "httpie/4": {
+      "status": "verified",
+      "winner": "model",
+      "edit": "if 'host' not in headers:",
+      "selectors": [
+        "tests/test_regressions.py::test_Host_header_overwrite"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "tests/test_regressions.py::test_Host_header_overwrite"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "pass",
+          "ids": [
+            "tests/test_regressions.py::test_Host_header_overwrite"
+          ]
+        }
+      ]
+    },
+    "scrapy/32": {
+      "status": "verified",
+      "winner": "model",
+      "edit": "        configure_logging(self.settings)\n        log_scrapy_info(self.settings)",
+      "selectors": [
+        "tests/test_crawler.py::CrawlerProcessTest::test_crawler_process_accepts_dict"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "tests/test_crawler.py::CrawlerProcessTest::test_crawler_process_accepts_dict"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "pass",
+          "ids": [
+            "tests/test_crawler.py::CrawlerProcessTest::test_crawler_process_accepts_dict"
+          ]
+        }
+      ]
+    },
+    "cookiecutter/3": {
+      "status": "verified",
+      "winner": "model",
+      "edit": "        prompt, type=click.Choice(choices), default=default, show_choices=False",
+      "selectors": [
+        "tests/test_read_user_choice.py::test_click_invocation"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "tests/test_read_user_choice.py::test_click_invocation[1-hello]",
+        "tests/test_read_user_choice.py::test_click_invocation[2-world]",
+        "tests/test_read_user_choice.py::test_click_invocation[3-foo]",
+        "tests/test_read_user_choice.py::test_click_invocation[4-bar]"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "tests/test_read_user_choice.py::test_click_invocation[1-hello]",
+            "tests/test_read_user_choice.py::test_click_invocation[2-world]",
+            "tests/test_read_user_choice.py::test_click_invocation[3-foo]",
+            "tests/test_read_user_choice.py::test_click_invocation[4-bar]"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "tests/test_read_user_choice.py::test_click_invocation[1-hello]",
+            "tests/test_read_user_choice.py::test_click_invocation[2-world]",
+            "tests/test_read_user_choice.py::test_click_invocation[3-foo]",
+            "tests/test_read_user_choice.py::test_click_invocation[4-bar]"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:3b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "tests/test_read_user_choice.py::test_click_invocation[1-hello]",
+            "tests/test_read_user_choice.py::test_click_invocation[2-world]",
+            "tests/test_read_user_choice.py::test_click_invocation[3-foo]",
+            "tests/test_read_user_choice.py::test_click_invocation[4-bar]"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "revision",
+          "status": "pass",
+          "ids": [
+            "tests/test_read_user_choice.py::test_click_invocation[1-hello]",
+            "tests/test_read_user_choice.py::test_click_invocation[2-world]",
+            "tests/test_read_user_choice.py::test_click_invocation[3-foo]",
+            "tests/test_read_user_choice.py::test_click_invocation[4-bar]"
+          ]
+        }
+      ]
+    },
+    "luigi/28": {
+      "status": "verified",
+      "winner": "model",
+      "edit": "            return stdout and table.lower() in stdout.lower()",
+      "selectors": [
+        "test/contrib/hive_test.py::HiveCommandClientTest::test_table_exists",
+        "test/contrib/hive_test.py::HiveCommandClientTest::test_apacheclient_table_exists"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "test/contrib/hive_test.py::HiveCommandClientTest::test_apacheclient_table_exists",
+        "test/contrib/hive_test.py::HiveCommandClientTest::test_table_exists"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "pass",
+          "ids": [
+            "test/contrib/hive_test.py::HiveCommandClientTest::test_apacheclient_table_exists",
+            "test/contrib/hive_test.py::HiveCommandClientTest::test_table_exists"
+          ]
+        }
+      ]
+    },
+    "scrapy/2": {
+      "status": "verified",
+      "winner": "model",
+      "edit": "        if self.limit is not None:\n            while len(self) >= self.limit:\n                self.popitem(last=False)",
+      "selectors": [
+        "tests/test_utils_datatypes.py::LocalCacheTest::test_cache_without_limit"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "tests/test_utils_datatypes.py::LocalCacheTest::test_cache_without_limit"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "pass",
+          "ids": [
+            "tests/test_utils_datatypes.py::LocalCacheTest::test_cache_without_limit"
+          ]
+        }
+      ]
+    },
+    "scrapy/18": {
+      "status": "verified",
+      "winner": "model",
+      "edit": "            filename = to_native_str(content_disposition, encoding='latin-1').split(';')[1].split('=')[1].strip('\"\\'')",
+      "selectors": [
+        "tests/test_responsetypes.py::ResponseTypesTest::test_from_content_disposition"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "tests/test_responsetypes.py::ResponseTypesTest::test_from_content_disposition"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "tests/test_responsetypes.py::ResponseTypesTest::test_from_content_disposition"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "tests/test_responsetypes.py::ResponseTypesTest::test_from_content_disposition"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "revision",
+          "status": "fail",
+          "ids": [
+            "tests/test_responsetypes.py::ResponseTypesTest::test_from_content_disposition"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "field": "revision",
+          "status": "pass",
+          "ids": [
+            "tests/test_responsetypes.py::ResponseTypesTest::test_from_content_disposition"
+          ]
+        }
+      ]
+    },
+    "scrapy/29": {
+      "status": "verified",
+      "winner": "model",
+      "edit": "    if parsed.hostname:\n        s += b\"Host: \" + to_bytes(parsed.hostname) + b\"\\r\\n\"",
+      "selectors": [
+        "tests/test_utils_request.py::UtilsRequestTest::test_request_httprepr_for_non_http_request"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "tests/test_utils_request.py::UtilsRequestTest::test_request_httprepr_for_non_http_request"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "pass",
+          "ids": [
+            "tests/test_utils_request.py::UtilsRequestTest::test_request_httprepr_for_non_http_request"
+          ]
+        }
+      ]
+    },
+    "youtube-dl/26": {
+      "status": "verified",
+      "winner": "rules",
+      "edit": "        \\b(?:0[xX][0-9a-fA-F]+|0+[0-7]+)(?:\\s*:)?|",
+      "selectors": [
+        "test/test_utils.py::TestUtil::test_js_to_json_realworld"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "test/test_utils.py::TestUtil::test_js_to_json_realworld"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "test/test_utils.py::TestUtil::test_js_to_json_realworld"
+          ]
+        },
+        {
+          "model": "static",
+          "field": "search",
+          "status": "pass",
+          "ids": [
+            "test/test_utils.py::TestUtil::test_js_to_json_realworld"
+          ]
+        }
+      ]
+    },
+    "thefuck/2": {
+      "status": "verified",
+      "winner": "model",
+      "edit": "            for path in os.environ.get('PATH', '').split(os.pathsep)",
+      "selectors": [
+        "tests/test_utils.py::test_get_all_executables_pathsep"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "tests/test_utils.py::test_get_all_executables_pathsep[/foo:/bar:/baz:/foo/bar-:]",
+        "tests/test_utils.py::test_get_all_executables_pathsep[C:\\\\\\\\foo;C:\\\\\\\\bar;C:\\\\\\\\baz;C:\\\\\\\\foo\\\\\\\\bar-;]"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "pass",
+          "ids": [
+            "tests/test_utils.py::test_get_all_executables_pathsep[/foo:/bar:/baz:/foo/bar-:]",
+            "tests/test_utils.py::test_get_all_executables_pathsep[C:\\\\\\\\foo;C:\\\\\\\\bar;C:\\\\\\\\baz;C:\\\\\\\\foo\\\\\\\\bar-;]"
+          ]
+        }
+      ]
+    },
+    "scrapy/40": {
+      "status": "verified",
+      "winner": "rules",
+      "edit": "        if not isinstance(value, (str, bytes)):\n            return value\n        if self.binary:\n            return to_bytes(value, encoding=self.encoding)\n        else:\n            return to_unicode(value, encoding=self.encoding)",
+      "selectors": [
+        "tests/test_exporters.py::PythonItemExporterTest::test_other_python_types_item"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "tests/test_exporters.py::PythonItemExporterTest::test_other_python_types_item"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:3b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "tests/test_exporters.py::PythonItemExporterTest::test_other_python_types_item"
+          ]
+        },
+        {
+          "model": "static",
+          "field": "search",
+          "status": "pass",
+          "ids": [
+            "tests/test_exporters.py::PythonItemExporterTest::test_other_python_types_item"
+          ]
+        }
+      ]
+    },
+    "youtube-dl/29": {
+      "status": "verified",
+      "winner": "model",
+      "edit": "    return compat_str(upload_date) if upload_date else None",
+      "selectors": [
+        "test/test_utils.py::TestUtil::test_unified_dates"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "test/test_utils.py::TestUtil::test_unified_dates"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "pass",
+          "ids": [
+            "test/test_utils.py::TestUtil::test_unified_dates"
+          ]
+        }
+      ]
+    },
+    "thefuck/27": {
+      "status": "verified",
+      "winner": "model",
+      "edit": "    return command.script[:command.script.find(' ')] + ' http://' + command.script[command.script.find(' ')+1:]",
+      "selectors": [
+        "tests/rules/test_open.py::test_get_new_command"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "tests/rules/test_open.py::test_get_new_command[command0-open http://foo.com]",
+        "tests/rules/test_open.py::test_get_new_command[command1-open http://foo.ly]",
+        "tests/rules/test_open.py::test_get_new_command[command2-open http://foo.org]",
+        "tests/rules/test_open.py::test_get_new_command[command3-open http://foo.net]",
+        "tests/rules/test_open.py::test_get_new_command[command4-open http://foo.se]",
+        "tests/rules/test_open.py::test_get_new_command[command5-open http://foo.io]",
+        "tests/rules/test_open.py::test_get_new_command[command6-xdg-open http://foo.io]",
+        "tests/rules/test_open.py::test_get_new_command[command7-gnome-open http://foo.io]",
+        "tests/rules/test_open.py::test_get_new_command[command8-kde-open http://foo.io]"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "tests/rules/test_open.py::test_get_new_command[command0-open http://foo.com]",
+            "tests/rules/test_open.py::test_get_new_command[command1-open http://foo.ly]",
+            "tests/rules/test_open.py::test_get_new_command[command2-open http://foo.org]",
+            "tests/rules/test_open.py::test_get_new_command[command3-open http://foo.net]",
+            "tests/rules/test_open.py::test_get_new_command[command4-open http://foo.se]",
+            "tests/rules/test_open.py::test_get_new_command[command5-open http://foo.io]",
+            "tests/rules/test_open.py::test_get_new_command[command6-xdg-open http://foo.io]",
+            "tests/rules/test_open.py::test_get_new_command[command7-gnome-open http://foo.io]",
+            "tests/rules/test_open.py::test_get_new_command[command8-kde-open http://foo.io]"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "tests/rules/test_open.py::test_get_new_command[command0-open http://foo.com]",
+            "tests/rules/test_open.py::test_get_new_command[command1-open http://foo.ly]",
+            "tests/rules/test_open.py::test_get_new_command[command2-open http://foo.org]",
+            "tests/rules/test_open.py::test_get_new_command[command3-open http://foo.net]",
+            "tests/rules/test_open.py::test_get_new_command[command4-open http://foo.se]",
+            "tests/rules/test_open.py::test_get_new_command[command5-open http://foo.io]",
+            "tests/rules/test_open.py::test_get_new_command[command6-xdg-open http://foo.io]",
+            "tests/rules/test_open.py::test_get_new_command[command7-gnome-open http://foo.io]",
+            "tests/rules/test_open.py::test_get_new_command[command8-kde-open http://foo.io]"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:3b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "tests/rules/test_open.py::test_get_new_command[command0-open http://foo.com]",
+            "tests/rules/test_open.py::test_get_new_command[command1-open http://foo.ly]",
+            "tests/rules/test_open.py::test_get_new_command[command2-open http://foo.org]",
+            "tests/rules/test_open.py::test_get_new_command[command3-open http://foo.net]",
+            "tests/rules/test_open.py::test_get_new_command[command4-open http://foo.se]",
+            "tests/rules/test_open.py::test_get_new_command[command5-open http://foo.io]",
+            "tests/rules/test_open.py::test_get_new_command[command6-xdg-open http://foo.io]",
+            "tests/rules/test_open.py::test_get_new_command[command7-gnome-open http://foo.io]",
+            "tests/rules/test_open.py::test_get_new_command[command8-kde-open http://foo.io]"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "revision",
+          "status": "pass",
+          "ids": [
+            "tests/rules/test_open.py::test_get_new_command[command0-open http://foo.com]",
+            "tests/rules/test_open.py::test_get_new_command[command1-open http://foo.ly]",
+            "tests/rules/test_open.py::test_get_new_command[command2-open http://foo.org]",
+            "tests/rules/test_open.py::test_get_new_command[command3-open http://foo.net]",
+            "tests/rules/test_open.py::test_get_new_command[command4-open http://foo.se]",
+            "tests/rules/test_open.py::test_get_new_command[command5-open http://foo.io]",
+            "tests/rules/test_open.py::test_get_new_command[command6-xdg-open http://foo.io]",
+            "tests/rules/test_open.py::test_get_new_command[command7-gnome-open http://foo.io]",
+            "tests/rules/test_open.py::test_get_new_command[command8-kde-open http://foo.io]"
+          ]
+        }
+      ]
+    },
+    "luigi/30": {
+      "status": "verified",
+      "winner": "rules",
+      "edit": "            new_deps = self._run_get_new_deps()\n            if new_deps is None:\n                status = RUNNING\n            else:\n                status = SUSPENDED\n                logger.info('[pid %s] Worker %s new requirements      %s', os.getpid(), self.worker_id, self.task.task_id)\n                return\n            if status != SUSPENDED:\n                self.task.trigger_event(Event.PROCESSING_TIME, self.task, time.time() - t0)\n                error_message = json.dumps(self.task.on_success())\n                logger.info('[pid %s] Worker %s done      %s', os.getpid(), self.worker_id, self.task.task_id)\n                self.task.trigger_event(Event.SUCCESS, self.task)\n                status = DONE",
+      "selectors": [
+        "test/test_event_callbacks.py::TestEventCallbacks::test_failure",
+        "test/test_event_callbacks.py::TestEventCallbacks::test_processing_time_handler_failure"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "test/test_event_callbacks.py::TestEventCallbacks::test_failure",
+        "test/test_event_callbacks.py::TestEventCallbacks::test_processing_time_handler_failure"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "blocked",
+          "ids": []
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "field": "raw",
+          "status": "blocked",
+          "ids": []
+        },
+        {
+          "model": "qwen2.5-coder:3b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "test/test_event_callbacks.py::TestEventCallbacks::test_failure",
+            "test/test_event_callbacks.py::TestEventCallbacks::test_processing_time_handler_failure"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "revision",
+          "status": "fail",
+          "ids": [
+            "test/test_event_callbacks.py::TestEventCallbacks::test_failure",
+            "test/test_event_callbacks.py::TestEventCallbacks::test_processing_time_handler_failure"
+          ]
+        },
+        {
+          "model": "static",
+          "field": "search",
+          "status": "pass",
+          "ids": [
+            "test/test_event_callbacks.py::TestEventCallbacks::test_failure",
+            "test/test_event_callbacks.py::TestEventCallbacks::test_processing_time_handler_failure"
+          ]
+        }
+      ]
+    },
+    "thefuck/9": {
+      "status": "verified",
+      "winner": "rules",
+      "edit": "        if upstream_option_index < len(command.script_parts):\n            command.script_parts.pop(upstream_option_index)",
+      "selectors": [
+        "tests/rules/test_git_push.py::test_get_new_command"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "tests/rules/test_git_push.py::test_get_new_command"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "tests/rules/test_git_push.py::test_get_new_command"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "tests/rules/test_git_push.py::test_get_new_command"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "field": "revision",
+          "status": "fail",
+          "ids": [
+            "tests/rules/test_git_push.py::test_get_new_command"
+          ]
+        },
+        {
+          "model": "static",
+          "field": "mutation",
+          "status": "pass",
+          "ids": [
+            "tests/rules/test_git_push.py::test_get_new_command"
+          ]
+        }
+      ]
+    },
+    "luigi/31": {
+      "status": "verified",
+      "winner": "rules",
+      "edit": "            in_workers = (assistant and bool(task.workers)) or worker in task.workers",
+      "selectors": [
+        "test/central_planner_test.py::CentralPlannerTest::test_assistant_get_work_external_task"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "test/central_planner_test.py::CentralPlannerTest::test_assistant_get_work_external_task"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "test/central_planner_test.py::CentralPlannerTest::test_assistant_get_work_external_task"
+          ]
+        },
+        {
+          "model": "static",
+          "field": "search",
+          "status": "pass",
+          "ids": [
+            "test/central_planner_test.py::CentralPlannerTest::test_assistant_get_work_external_task"
+          ]
+        }
+      ]
+    },
+    "luigi/22": {
+      "status": "verified",
+      "winner": "rules",
+      "edit": "    def __init__(self, worker_id, last_active=None):\n        if last_active is None:\n            last_active = time.time()",
+      "selectors": [
+        "test/scheduler_test.py::SchedulerTest::test_worker_prune_after_init"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "test/scheduler_test.py::SchedulerTest::test_worker_prune_after_init"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "test/scheduler_test.py::SchedulerTest::test_worker_prune_after_init"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:3b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "test/scheduler_test.py::SchedulerTest::test_worker_prune_after_init"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "field": "revision",
+          "status": "fail",
+          "ids": [
+            "test/scheduler_test.py::SchedulerTest::test_worker_prune_after_init"
+          ]
+        },
+        {
+          "model": "static",
+          "field": "search",
+          "status": "pass",
+          "ids": [
+            "test/scheduler_test.py::SchedulerTest::test_worker_prune_after_init"
+          ]
+        }
+      ]
+    },
+    "tqdm/4": {
+      "status": "verified",
+      "winner": "model",
+      "edit": "            if total:\n                total *= unit_scale",
+      "selectors": [
+        "tqdm/tests/tests_tqdm.py::test_nototal"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "tqdm/tests/tests_tqdm.py::test_nototal"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "pass",
+          "ids": [
+            "tqdm/tests/tests_tqdm.py::test_nototal"
+          ]
+        }
+      ]
+    },
+    "tqdm/6": {
+      "status": "unresolved",
+      "winner": null,
+      "edit": null,
+      "selectors": [
+        "tqdm/tests/tests_synchronisation.py::test_imap"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "tqdm/tests/tests_synchronisation.py::test_imap"
+      ],
+      "attempts": [
+        {
+          "model": "static",
+          "field": "search",
+          "status": "fail",
+          "ids": [
+            "tqdm/tests/tests_synchronisation.py::test_imap"
+          ]
+        }
+      ]
+    },
+    "ansible/15": {
+      "status": "verified",
+      "winner": "model",
+      "edit": "    if needs_update('state') and needs_update('vrf'):",
+      "selectors": [
+        "test/units/modules/network/eos/test_eos_eapi.py::TestEosEapiModule::test_eos_eapi_vrf"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "test/units/modules/network/eos/test_eos_eapi.py::TestEosEapiModule::test_eos_eapi_vrf"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "pass",
+          "ids": [
+            "test/units/modules/network/eos/test_eos_eapi.py::TestEosEapiModule::test_eos_eapi_vrf"
+          ]
+        }
+      ]
+    },
+    "tornado/11": {
+      "status": "verified",
+      "winner": "model",
+      "edit": "        if headers.get(\"Transfer-Encoding\", \"\").lower() == \"chunked\":",
+      "selectors": [
+        "tornado/test/httpserver_test.py::HTTPServerRawTest::test_chunked_request_uppercase"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "tornado/test/httpserver_test.py::HTTPServerRawTest::test_chunked_request_uppercase"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "pass",
+          "ids": [
+            "tornado/test/httpserver_test.py::HTTPServerRawTest::test_chunked_request_uppercase"
+          ]
+        }
+      ]
+    },
+    "luigi/24": {
+      "status": "verified",
+      "winner": "rules",
+      "edit": "                command += [name, '{0}={1}'.format(prop, value)]",
+      "selectors": [
+        "test/contrib/spark_test.py::SparkSubmitTaskTest::test_run",
+        "test/contrib/spark_test.py::SparkSubmitTaskTest::test_defaults"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "test/contrib/spark_test.py::SparkSubmitTaskTest::test_defaults",
+        "test/contrib/spark_test.py::SparkSubmitTaskTest::test_run"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "test/contrib/spark_test.py::SparkSubmitTaskTest::test_defaults",
+            "test/contrib/spark_test.py::SparkSubmitTaskTest::test_run"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:3b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "test/contrib/spark_test.py::SparkSubmitTaskTest::test_defaults",
+            "test/contrib/spark_test.py::SparkSubmitTaskTest::test_run"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "prediction",
+          "status": "pass",
+          "ids": [
+            "test/contrib/spark_test.py::SparkSubmitTaskTest::test_defaults",
+            "test/contrib/spark_test.py::SparkSubmitTaskTest::test_run"
+          ]
+        }
+      ]
+    },
+    "luigi/15": {
+      "status": "verified",
+      "winner": "model",
+      "edit": "            if task.status not in (DONE, DISABLED, UNKNOWN) or \\\n            getattr(task, 'scheduler_disable_time', None) is not None:",
+      "selectors": [
+        "test/central_planner_test.py::CentralPlannerTest::test_assistants_dont_nurture_finished_statuses"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "test/central_planner_test.py::CentralPlannerTest::test_assistants_dont_nurture_finished_statuses"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "pass",
+          "ids": [
+            "test/central_planner_test.py::CentralPlannerTest::test_assistants_dont_nurture_finished_statuses"
+          ]
+        }
+      ]
+    },
+    "fastapi/6": {
+      "status": "verified",
+      "winner": "rules",
+      "edit": "                if field.type_ in (list, tuple, set) or field.shape in sequence_shapes and isinstance(\n                    received_body, FormData\n                ):",
+      "selectors": [
+        "tests/test_forms_from_non_typing_sequences.py::test_python_list_param_as_form",
+        "tests/test_forms_from_non_typing_sequences.py::test_python_set_param_as_form",
+        "tests/test_forms_from_non_typing_sequences.py::test_python_tuple_param_as_form"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "tests/test_forms_from_non_typing_sequences.py::test_python_list_param_as_form",
+        "tests/test_forms_from_non_typing_sequences.py::test_python_set_param_as_form",
+        "tests/test_forms_from_non_typing_sequences.py::test_python_tuple_param_as_form"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "tests/test_forms_from_non_typing_sequences.py::test_python_list_param_as_form",
+            "tests/test_forms_from_non_typing_sequences.py::test_python_set_param_as_form",
+            "tests/test_forms_from_non_typing_sequences.py::test_python_tuple_param_as_form"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "tests/test_forms_from_non_typing_sequences.py::test_python_list_param_as_form",
+            "tests/test_forms_from_non_typing_sequences.py::test_python_set_param_as_form",
+            "tests/test_forms_from_non_typing_sequences.py::test_python_tuple_param_as_form"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:3b",
+          "field": "raw",
+          "status": "blocked",
+          "ids": []
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "field": "revision",
+          "status": "fail",
+          "ids": [
+            "tests/test_forms_from_non_typing_sequences.py::test_python_list_param_as_form",
+            "tests/test_forms_from_non_typing_sequences.py::test_python_set_param_as_form",
+            "tests/test_forms_from_non_typing_sequences.py::test_python_tuple_param_as_form"
+          ]
+        },
+        {
+          "model": "static",
+          "field": "mutation",
+          "status": "pass",
+          "ids": [
+            "tests/test_forms_from_non_typing_sequences.py::test_python_list_param_as_form",
+            "tests/test_forms_from_non_typing_sequences.py::test_python_set_param_as_form",
+            "tests/test_forms_from_non_typing_sequences.py::test_python_tuple_param_as_form"
+          ]
+        }
+      ]
+    },
+    "luigi/17": {
+      "status": "verified",
+      "winner": "model",
+      "edit": "        return scheduler.CentralPlannerScheduler(prune_on_get_work=True, record_task_history=False)",
+      "selectors": [
+        "test/scheduler_test.py::SchedulerTest::test_local_scheduler_task_history_status"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "test/scheduler_test.py::SchedulerTest::test_local_scheduler_task_history_status"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "test/scheduler_test.py::SchedulerTest::test_local_scheduler_task_history_status"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "test/scheduler_test.py::SchedulerTest::test_local_scheduler_task_history_status"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:3b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "test/scheduler_test.py::SchedulerTest::test_local_scheduler_task_history_status"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "revision",
+          "status": "pass",
+          "ids": [
+            "test/scheduler_test.py::SchedulerTest::test_local_scheduler_task_history_status"
+          ]
+        }
+      ]
+    },
+    "PySnooper/3": {
+      "status": "verified",
+      "winner": "model",
+      "edit": "            with open(output, 'a') as output_file:",
+      "selectors": [
+        "tests/test_pysnooper.py::test_file_output"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "tests/test_pysnooper.py::test_file_output"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "pass",
+          "ids": [
+            "tests/test_pysnooper.py::test_file_output"
+          ]
+        }
+      ]
+    },
+    "youtube-dl/8": {
+      "status": "verified",
+      "winner": "model",
+      "edit": "                        current_selector = FormatSelector(PICKFIRST, (first_choice, second_choice), [])",
+      "selectors": [
+        "test/test_YoutubeDL.py::TestFormatSelection::test_youtube_format_selection"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "test/test_YoutubeDL.py::TestFormatSelection::test_youtube_format_selection"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "pass",
+          "ids": [
+            "test/test_YoutubeDL.py::TestFormatSelection::test_youtube_format_selection"
+          ]
+        }
+      ]
+    },
+    "tornado/14": {
+      "status": "verified",
+      "winner": "model",
+      "edit": "            if IOLoop.current(instance=False) is not None:",
+      "selectors": [
+        "tornado/test/ioloop_test.py::TestIOLoopCurrent::test_force_current"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "tornado/test/ioloop_test.py::TestIOLoopCurrent::test_force_current"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "pass",
+          "ids": [
+            "tornado/test/ioloop_test.py::TestIOLoopCurrent::test_force_current"
+          ]
+        }
+      ]
+    },
+    "scrapy/38": {
+      "status": "verified",
+      "winner": "rules",
+      "edit": "            'descendant::*[(self::input or self::button)'\n            ' and re:test(@type, \"^(submit|image)$\", \"i\")]'\n            '|descendant::button[not(@type)]',",
+      "selectors": [
+        "tests/test_http_request.py::FormRequestTest::test_from_response_clickdata_does_not_ignore_image"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "tests/test_http_request.py::FormRequestTest::test_from_response_clickdata_does_not_ignore_image"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "blocked",
+          "ids": []
+        },
+        {
+          "model": "qwen2.5-coder:3b",
+          "field": "raw",
+          "status": "blocked",
+          "ids": []
+        },
+        {
+          "model": "static",
+          "field": "mutation",
+          "status": "pass",
+          "ids": [
+            "tests/test_http_request.py::FormRequestTest::test_from_response_clickdata_does_not_ignore_image"
+          ]
+        }
+      ]
+    },
+    "luigi/25": {
+      "status": "verified",
+      "winner": "model",
+      "edit": "        path = self.s3_load_path",
+      "selectors": [
+        "test/contrib/redshift_test.py::TestS3CopyToTable::test_s3_copy_to_table"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "test/contrib/redshift_test.py::TestS3CopyToTable::test_s3_copy_to_table"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "pass",
+          "ids": [
+            "test/contrib/redshift_test.py::TestS3CopyToTable::test_s3_copy_to_table"
+          ]
+        }
+      ]
+    },
+    "thefuck/22": {
+      "status": "verified",
+      "winner": "model",
+      "edit": "        if self._cached:\n            commands = self._remove_duplicates(self._commands)\n            self._cached = [self._cached[0]] + sorted(\n                commands, key=lambda corrected_command: corrected_command.priority)\n        else:\n            self._cached = []",
+      "selectors": [
+        "tests/test_types.py::TestSortedCorrectedCommandsSequence::test_with_blank"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "tests/test_types.py::TestSortedCorrectedCommandsSequence::test_with_blank"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "tests/test_types.py::TestSortedCorrectedCommandsSequence::test_with_blank"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "revision",
+          "status": "pass",
+          "ids": [
+            "tests/test_types.py::TestSortedCorrectedCommandsSequence::test_with_blank"
+          ]
+        }
+      ]
+    },
+    "black/20": {
+      "status": "verified",
+      "winner": "rules",
+      "edit": "        src_name = f\"{src}  (original)\"\n        dst_name = f\"{src}  (formatted)\"",
+      "selectors": [
+        "tests/test_black.py::BlackTestCase::test_expression_diff"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "tests/test_black.py::BlackTestCase::test_expression_diff"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "tests/test_black.py::BlackTestCase::test_expression_diff"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:3b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "tests/test_black.py::BlackTestCase::test_expression_diff"
+          ]
+        },
+        {
+          "model": "static",
+          "field": "search",
+          "status": "pass",
+          "ids": [
+            "tests/test_black.py::BlackTestCase::test_expression_diff"
+          ]
+        }
+      ]
+    },
+    "luigi/20": {
+      "status": "verified",
+      "winner": "model",
+      "edit": "            if param_name in params:\n                params_str[param_name] = params[param_name].serialize(param_value)",
+      "selectors": [
+        "test/task_test.py::TaskTest::test_task_to_str_to_task"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "test/task_test.py::TaskTest::test_task_to_str_to_task"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "test/task_test.py::TaskTest::test_task_to_str_to_task"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "field": "raw",
+          "status": "pass",
+          "ids": [
+            "test/task_test.py::TaskTest::test_task_to_str_to_task"
+          ]
+        }
+      ]
+    },
+    "cookiecutter/1": {
+      "status": "verified",
+      "winner": "model",
+      "edit": "        with open(context_file, encoding='utf-8') as file_handle:",
+      "selectors": [
+        "tests/test_generate_context.py::test_generate_context_decodes_non_ascii_chars"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "tests/test_generate_context.py::test_generate_context_decodes_non_ascii_chars"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "pass",
+          "ids": [
+            "tests/test_generate_context.py::test_generate_context_decodes_non_ascii_chars"
+          ]
+        }
+      ]
+    },
+    "youtube-dl/18": {
+      "status": "verified",
+      "winner": "rules",
+      "edit": "            for f in ('_type', 'url', 'ie_key', 'id', 'extractor', 'extractor_key'):",
+      "selectors": [
+        "test/test_YoutubeDL.py::TestYoutubeDL::test_do_not_override_ie_key_in_url_transparent"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "test/test_YoutubeDL.py::TestYoutubeDL::test_do_not_override_ie_key_in_url_transparent"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "test/test_YoutubeDL.py::TestYoutubeDL::test_do_not_override_ie_key_in_url_transparent"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "field": "raw",
+          "status": "blocked",
+          "ids": []
+        },
+        {
+          "model": "qwen2.5-coder:3b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "test/test_YoutubeDL.py::TestYoutubeDL::test_do_not_override_ie_key_in_url_transparent"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "revision",
+          "status": "fail",
+          "ids": [
+            "test/test_YoutubeDL.py::TestYoutubeDL::test_do_not_override_ie_key_in_url_transparent"
+          ]
+        },
+        {
+          "model": "static",
+          "field": "search",
+          "status": "fail",
+          "ids": [
+            "test/test_YoutubeDL.py::TestYoutubeDL::test_do_not_override_ie_key_in_url_transparent"
+          ]
+        },
+        {
+          "model": "static",
+          "field": "search",
+          "status": "fail",
+          "ids": [
+            "test/test_YoutubeDL.py::TestYoutubeDL::test_do_not_override_ie_key_in_url_transparent"
+          ]
+        },
+        {
+          "model": "static",
+          "field": "search",
+          "status": "pass",
+          "ids": [
+            "test/test_YoutubeDL.py::TestYoutubeDL::test_do_not_override_ie_key_in_url_transparent"
+          ]
+        }
+      ]
+    },
+    "luigi/11": {
+      "status": "verified",
+      "winner": "rules",
+      "edit": "                    task.params.get(name) == value for name, value in unbatched_params.items()) and self._schedulable(task)):",
+      "selectors": [
+        "test/scheduler_api_test.py::SchedulerApiTest::test_batch_ignore_items_not_ready"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "test/scheduler_api_test.py::SchedulerApiTest::test_batch_ignore_items_not_ready"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "blocked",
+          "ids": []
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "field": "raw",
+          "status": "blocked",
+          "ids": []
+        },
+        {
+          "model": "qwen2.5-coder:3b",
+          "field": "raw",
+          "status": "blocked",
+          "ids": []
+        },
+        {
+          "model": "static",
+          "field": "search",
+          "status": "pass",
+          "ids": [
+            "test/scheduler_api_test.py::SchedulerApiTest::test_batch_ignore_items_not_ready"
+          ]
+        }
+      ]
+    },
+    "black/3": {
+      "status": "verified",
+      "winner": "model",
+      "edit": "        exists=True, file_okay=True, dir_okay=False, readable=True, allow_dash=False",
+      "selectors": [
+        "tests/test_black.py::BlackTestCase::test_invalid_config_return_code"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "tests/test_black.py::BlackTestCase::test_invalid_config_return_code"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "pass",
+          "ids": [
+            "tests/test_black.py::BlackTestCase::test_invalid_config_return_code"
+          ]
+        }
+      ]
+    },
+    "thefuck/4": {
+      "status": "verified",
+      "winner": "rules",
+      "edit": "    alias_out = proc.stdout.read().decode('utf-8').strip().split('\\n')\n    for alias in alias_out:\n        parts = alias.replace('alias ', '', 1).replace('=', ' ', 1).split(' ', 1)\n        if len(parts) != 2:\n            continue\n        name, value = parts",
+      "selectors": [
+        "tests/shells/test_fish.py::TestFish::test_get_aliases"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "tests/shells/test_fish.py::TestFish::test_get_aliases"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "tests/shells/test_fish.py::TestFish::test_get_aliases"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "tests/shells/test_fish.py::TestFish::test_get_aliases"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:3b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "tests/shells/test_fish.py::TestFish::test_get_aliases"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "field": "revision",
+          "status": "fail",
+          "ids": [
+            "tests/shells/test_fish.py::TestFish::test_get_aliases"
+          ]
+        },
+        {
+          "model": "static",
+          "field": "mutation",
+          "status": "fail",
+          "ids": [
+            "tests/shells/test_fish.py::TestFish::test_get_aliases"
+          ]
+        },
+        {
+          "model": "static",
+          "field": "mutation",
+          "status": "fail",
+          "ids": [
+            "tests/shells/test_fish.py::TestFish::test_get_aliases"
+          ]
+        },
+        {
+          "model": "static",
+          "field": "search",
+          "status": "fail",
+          "ids": [
+            "tests/shells/test_fish.py::TestFish::test_get_aliases"
+          ]
+        },
+        {
+          "model": "static",
+          "field": "search",
+          "status": "pass",
+          "ids": [
+            "tests/shells/test_fish.py::TestFish::test_get_aliases"
+          ]
+        }
+      ]
+    },
+    "pandas/115": {
+      "status": "verified",
+      "winner": "rules",
+      "edit": "        order = np.argsort(inds[valid])\n        result[invalid] = np.interp(inds[invalid], inds[valid][order], yvalues[valid][order])",
+      "selectors": [
+        "pandas/tests/series/test_missing.py::TestSeriesInterpolateData::test_interpolate_unsorted_index"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "pandas/tests/series/test_missing.py::TestSeriesInterpolateData::test_interpolate_unsorted_index[False-expected_values1]",
+        "pandas/tests/series/test_missing.py::TestSeriesInterpolateData::test_interpolate_unsorted_index[True-expected_values0]"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "pandas/tests/series/test_missing.py::TestSeriesInterpolateData::test_interpolate_unsorted_index[False-expected_values1]",
+            "pandas/tests/series/test_missing.py::TestSeriesInterpolateData::test_interpolate_unsorted_index[True-expected_values0]"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "pandas/tests/series/test_missing.py::TestSeriesInterpolateData::test_interpolate_unsorted_index[False-expected_values1]",
+            "pandas/tests/series/test_missing.py::TestSeriesInterpolateData::test_interpolate_unsorted_index[True-expected_values0]"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "field": "revision",
+          "status": "fail",
+          "ids": [
+            "pandas/tests/series/test_missing.py::TestSeriesInterpolateData::test_interpolate_unsorted_index[False-expected_values1]",
+            "pandas/tests/series/test_missing.py::TestSeriesInterpolateData::test_interpolate_unsorted_index[True-expected_values0]"
+          ]
+        },
+        {
+          "model": "static",
+          "field": "mutation",
+          "status": "pass",
+          "ids": [
+            "pandas/tests/series/test_missing.py::TestSeriesInterpolateData::test_interpolate_unsorted_index[False-expected_values1]",
+            "pandas/tests/series/test_missing.py::TestSeriesInterpolateData::test_interpolate_unsorted_index[True-expected_values0]"
+          ]
+        }
+      ]
+    },
+    "pandas/88": {
+      "status": "verified",
+      "winner": "rules",
+      "edit": "    if table.index.nlevels > 1 and index:",
+      "selectors": [
+        "pandas/tests/reshape/test_pivot.py::TestPivotTable::test_pivot_table_multiindex_only"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "pandas/tests/reshape/test_pivot.py::TestPivotTable::test_pivot_table_multiindex_only[cols0]",
+        "pandas/tests/reshape/test_pivot.py::TestPivotTable::test_pivot_table_multiindex_only[cols1]",
+        "pandas/tests/reshape/test_pivot.py::TestPivotTable::test_pivot_table_multiindex_only[cols2]",
+        "pandas/tests/reshape/test_pivot.py::TestPivotTable::test_pivot_table_multiindex_only[cols3]"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "pandas/tests/reshape/test_pivot.py::TestPivotTable::test_pivot_table_multiindex_only[cols0]",
+            "pandas/tests/reshape/test_pivot.py::TestPivotTable::test_pivot_table_multiindex_only[cols1]",
+            "pandas/tests/reshape/test_pivot.py::TestPivotTable::test_pivot_table_multiindex_only[cols2]",
+            "pandas/tests/reshape/test_pivot.py::TestPivotTable::test_pivot_table_multiindex_only[cols3]"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "pandas/tests/reshape/test_pivot.py::TestPivotTable::test_pivot_table_multiindex_only[cols0]",
+            "pandas/tests/reshape/test_pivot.py::TestPivotTable::test_pivot_table_multiindex_only[cols1]",
+            "pandas/tests/reshape/test_pivot.py::TestPivotTable::test_pivot_table_multiindex_only[cols2]",
+            "pandas/tests/reshape/test_pivot.py::TestPivotTable::test_pivot_table_multiindex_only[cols3]"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "field": "revision",
+          "status": "fail",
+          "ids": [
+            "pandas/tests/reshape/test_pivot.py::TestPivotTable::test_pivot_table_multiindex_only[cols0]",
+            "pandas/tests/reshape/test_pivot.py::TestPivotTable::test_pivot_table_multiindex_only[cols1]",
+            "pandas/tests/reshape/test_pivot.py::TestPivotTable::test_pivot_table_multiindex_only[cols2]",
+            "pandas/tests/reshape/test_pivot.py::TestPivotTable::test_pivot_table_multiindex_only[cols3]"
+          ]
+        },
+        {
+          "model": "static",
+          "field": "mutation",
+          "status": "fail",
+          "ids": [
+            "pandas/tests/reshape/test_pivot.py::TestPivotTable::test_pivot_table_multiindex_only[cols0]",
+            "pandas/tests/reshape/test_pivot.py::TestPivotTable::test_pivot_table_multiindex_only[cols1]",
+            "pandas/tests/reshape/test_pivot.py::TestPivotTable::test_pivot_table_multiindex_only[cols2]",
+            "pandas/tests/reshape/test_pivot.py::TestPivotTable::test_pivot_table_multiindex_only[cols3]"
+          ]
+        },
+        {
+          "model": "static",
+          "field": "mutation",
+          "status": "fail",
+          "ids": [
+            "pandas/tests/reshape/test_pivot.py::TestPivotTable::test_pivot_table_multiindex_only[cols0]",
+            "pandas/tests/reshape/test_pivot.py::TestPivotTable::test_pivot_table_multiindex_only[cols1]",
+            "pandas/tests/reshape/test_pivot.py::TestPivotTable::test_pivot_table_multiindex_only[cols2]",
+            "pandas/tests/reshape/test_pivot.py::TestPivotTable::test_pivot_table_multiindex_only[cols3]"
+          ]
+        },
+        {
+          "model": "static",
+          "field": "mutation",
+          "status": "pass",
+          "ids": [
+            "pandas/tests/reshape/test_pivot.py::TestPivotTable::test_pivot_table_multiindex_only[cols0]",
+            "pandas/tests/reshape/test_pivot.py::TestPivotTable::test_pivot_table_multiindex_only[cols1]",
+            "pandas/tests/reshape/test_pivot.py::TestPivotTable::test_pivot_table_multiindex_only[cols2]",
+            "pandas/tests/reshape/test_pivot.py::TestPivotTable::test_pivot_table_multiindex_only[cols3]"
+          ]
+        }
+      ]
+    },
+    "matplotlib/28": {
+      "status": "verified",
+      "winner": "rules",
+      "edit": "        old_left, old_right = self.get_xlim()\n        if self.get_xscale() == 'log':",
+      "selectors": [
+        "lib/matplotlib/tests/test_axes.py::test_log_scales_invalid"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "lib/matplotlib/tests/test_axes.py::test_log_scales_invalid"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "lib/matplotlib/tests/test_axes.py::test_log_scales_invalid"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "lib/matplotlib/tests/test_axes.py::test_log_scales_invalid"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "field": "revision",
+          "status": "fail",
+          "ids": [
+            "lib/matplotlib/tests/test_axes.py::test_log_scales_invalid"
+          ]
+        },
+        {
+          "model": "static",
+          "field": "mutation",
+          "status": "pass",
+          "ids": [
+            "lib/matplotlib/tests/test_axes.py::test_log_scales_invalid"
+          ]
+        }
+      ]
+    },
+    "pandas/151": {
+      "status": "verified",
+      "winner": "model",
+      "edit": "        self._ndarray[key] = value",
+      "selectors": [
+        "pandas/tests/arrays/test_numpy.py::test_setitem_object_typecode",
+        "pandas/tests/arrays/test_numpy.py::test_setitem_no_coercion"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "pandas/tests/arrays/test_numpy.py::test_setitem_no_coercion",
+        "pandas/tests/arrays/test_numpy.py::test_setitem_object_typecode[None]",
+        "pandas/tests/arrays/test_numpy.py::test_setitem_object_typecode[object]"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "pandas/tests/arrays/test_numpy.py::test_setitem_no_coercion",
+            "pandas/tests/arrays/test_numpy.py::test_setitem_object_typecode[None]",
+            "pandas/tests/arrays/test_numpy.py::test_setitem_object_typecode[object]"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "pandas/tests/arrays/test_numpy.py::test_setitem_no_coercion",
+            "pandas/tests/arrays/test_numpy.py::test_setitem_object_typecode[None]",
+            "pandas/tests/arrays/test_numpy.py::test_setitem_object_typecode[object]"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "field": "revision",
+          "status": "pass",
+          "ids": [
+            "pandas/tests/arrays/test_numpy.py::test_setitem_no_coercion",
+            "pandas/tests/arrays/test_numpy.py::test_setitem_object_typecode[None]",
+            "pandas/tests/arrays/test_numpy.py::test_setitem_object_typecode[object]"
+          ]
+        }
+      ]
+    },
+    "matplotlib/23": {
+      "status": "verified",
+      "winner": "model",
+      "edit": "        x0, x1 = map(x_trf.transform, dL.intervalx)\n        y0, y1 = map(y_trf.transform, dL.intervaly)",
+      "selectors": [
+        "lib/matplotlib/tests/test_axes.py::test_aspect_nonlinear_adjustable_datalim"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "lib/matplotlib/tests/test_axes.py::test_aspect_nonlinear_adjustable_datalim"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "pass",
+          "ids": [
+            "lib/matplotlib/tests/test_axes.py::test_aspect_nonlinear_adjustable_datalim"
+          ]
+        }
+      ]
+    },
+    "pandas/116": {
+      "status": "verified",
+      "winner": "model",
+      "edit": "                left_keys = [self.left.index._values]",
+      "selectors": [
+        "pandas/tests/reshape/merge/test_merge_asof.py::TestAsOfMerge::test_merge_index_column_tz"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "pandas/tests/reshape/merge/test_merge_asof.py::TestAsOfMerge::test_merge_index_column_tz"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "pass",
+          "ids": [
+            "pandas/tests/reshape/merge/test_merge_asof.py::TestAsOfMerge::test_merge_index_column_tz"
+          ]
+        }
+      ]
+    },
+    "pandas/64": {
+      "status": "verified",
+      "winner": "model",
+      "edit": "            self.df = df.loc[:, cols]",
+      "selectors": [
+        "pandas/tests/io/excel/test_writers.py::TestExcelWriter::test_write_subset_columns"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "pandas/tests/io/excel/test_writers.py::TestExcelWriter::test_write_subset_columns[False-None-openpyxl-.xlsm]",
+        "pandas/tests/io/excel/test_writers.py::TestExcelWriter::test_write_subset_columns[False-None-openpyxl-.xlsx]",
+        "pandas/tests/io/excel/test_writers.py::TestExcelWriter::test_write_subset_columns[False-None-xlsxwriter-.xlsx]",
+        "pandas/tests/io/excel/test_writers.py::TestExcelWriter::test_write_subset_columns[False-None-xlwt-.xls]",
+        "pandas/tests/io/excel/test_writers.py::TestExcelWriter::test_write_subset_columns[True-0-openpyxl-.xlsm]",
+        "pandas/tests/io/excel/test_writers.py::TestExcelWriter::test_write_subset_columns[True-0-openpyxl-.xlsx]",
+        "pandas/tests/io/excel/test_writers.py::TestExcelWriter::test_write_subset_columns[True-0-xlsxwriter-.xlsx]",
+        "pandas/tests/io/excel/test_writers.py::TestExcelWriter::test_write_subset_columns[True-0-xlwt-.xls]"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "pass",
+          "ids": [
+            "pandas/tests/io/excel/test_writers.py::TestExcelWriter::test_write_subset_columns[False-None-openpyxl-.xlsm]",
+            "pandas/tests/io/excel/test_writers.py::TestExcelWriter::test_write_subset_columns[False-None-openpyxl-.xlsx]",
+            "pandas/tests/io/excel/test_writers.py::TestExcelWriter::test_write_subset_columns[False-None-xlsxwriter-.xlsx]",
+            "pandas/tests/io/excel/test_writers.py::TestExcelWriter::test_write_subset_columns[False-None-xlwt-.xls]",
+            "pandas/tests/io/excel/test_writers.py::TestExcelWriter::test_write_subset_columns[True-0-openpyxl-.xlsm]",
+            "pandas/tests/io/excel/test_writers.py::TestExcelWriter::test_write_subset_columns[True-0-openpyxl-.xlsx]",
+            "pandas/tests/io/excel/test_writers.py::TestExcelWriter::test_write_subset_columns[True-0-xlsxwriter-.xlsx]",
+            "pandas/tests/io/excel/test_writers.py::TestExcelWriter::test_write_subset_columns[True-0-xlwt-.xls]"
+          ]
+        }
+      ]
+    },
+    "pandas/50": {
+      "status": "verified",
+      "winner": "model",
+      "edit": "                ret[mask] = np.nan",
+      "selectors": [
+        "pandas/tests/extension/test_categorical.py::TestComparisonOps::test_not_equal_with_na"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "pandas/tests/extension/test_categorical.py::TestComparisonOps::test_not_equal_with_na[categories0]",
+        "pandas/tests/extension/test_categorical.py::TestComparisonOps::test_not_equal_with_na[categories1]",
+        "pandas/tests/extension/test_categorical.py::TestComparisonOps::test_not_equal_with_na[categories2]"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:3b",
+          "field": "raw",
+          "status": "pass",
+          "ids": [
+            "pandas/tests/extension/test_categorical.py::TestComparisonOps::test_not_equal_with_na[categories0]",
+            "pandas/tests/extension/test_categorical.py::TestComparisonOps::test_not_equal_with_na[categories1]",
+            "pandas/tests/extension/test_categorical.py::TestComparisonOps::test_not_equal_with_na[categories2]"
+          ]
+        }
+      ]
+    },
+    "pandas/58": {
+      "status": "verified",
+      "winner": "rules",
+      "edit": "        if hasattr(codes, 'isna') and codes.isna().any():\n            raise ValueError('codes cannot contain NA values')\n        if hasattr(codes, 'to_numpy') and is_integer_dtype(codes.dtype):\n            codes = codes.to_numpy(dtype='int64')\n        else:\n            codes = np.asarray(codes)  # #21767",
+      "selectors": [
+        "pandas/tests/arrays/categorical/test_constructors.py::TestCategoricalConstructors::test_from_codes_with_nullable_int",
+        "pandas/tests/arrays/categorical/test_constructors.py::TestCategoricalConstructors::test_from_codes_with_nullable_int_na_raises"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "pandas/tests/arrays/categorical/test_constructors.py::TestCategoricalConstructors::test_from_codes_with_nullable_int",
+        "pandas/tests/arrays/categorical/test_constructors.py::TestCategoricalConstructors::test_from_codes_with_nullable_int_na_raises"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "pandas/tests/arrays/categorical/test_constructors.py::TestCategoricalConstructors::test_from_codes_with_nullable_int",
+            "pandas/tests/arrays/categorical/test_constructors.py::TestCategoricalConstructors::test_from_codes_with_nullable_int_na_raises"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "pandas/tests/arrays/categorical/test_constructors.py::TestCategoricalConstructors::test_from_codes_with_nullable_int",
+            "pandas/tests/arrays/categorical/test_constructors.py::TestCategoricalConstructors::test_from_codes_with_nullable_int_na_raises"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "field": "revision",
+          "status": "fail",
+          "ids": [
+            "pandas/tests/arrays/categorical/test_constructors.py::TestCategoricalConstructors::test_from_codes_with_nullable_int",
+            "pandas/tests/arrays/categorical/test_constructors.py::TestCategoricalConstructors::test_from_codes_with_nullable_int_na_raises"
+          ]
+        },
+        {
+          "model": "static",
+          "field": "search",
+          "status": "pass",
+          "ids": [
+            "pandas/tests/arrays/categorical/test_constructors.py::TestCategoricalConstructors::test_from_codes_with_nullable_int",
+            "pandas/tests/arrays/categorical/test_constructors.py::TestCategoricalConstructors::test_from_codes_with_nullable_int_na_raises"
+          ]
+        }
+      ]
+    },
+    "pandas/96": {
+      "status": "verified",
+      "winner": "rules",
+      "edit": "                skip_bd = self.next_bday * bd",
+      "selectors": [
+        "pandas/tests/indexes/datetimes/test_date_range.py::test_date_range_with_custom_holidays"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "pandas/tests/indexes/datetimes/test_date_range.py::test_date_range_with_custom_holidays"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "pandas/tests/indexes/datetimes/test_date_range.py::test_date_range_with_custom_holidays"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "pandas/tests/indexes/datetimes/test_date_range.py::test_date_range_with_custom_holidays"
+          ]
+        },
+        {
+          "model": "static",
+          "field": "search",
+          "status": "fail",
+          "ids": [
+            "pandas/tests/indexes/datetimes/test_date_range.py::test_date_range_with_custom_holidays"
+          ]
+        },
+        {
+          "model": "static",
+          "field": "search",
+          "status": "pass",
+          "ids": [
+            "pandas/tests/indexes/datetimes/test_date_range.py::test_date_range_with_custom_holidays"
+          ]
+        }
+      ]
+    },
+    "pandas/117": {
+      "status": "verified",
+      "winner": "model",
+      "edit": "    elif isinstance(obj, (ABCSeries, np.ndarray, ABCIndexClass, ABCGeneric, list, type)):",
+      "selectors": [
+        "pandas/tests/series/test_analytics.py::TestSeriesAnalytics::test_count"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "pandas/tests/series/test_analytics.py::TestSeriesAnalytics::test_count"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "pandas/tests/series/test_analytics.py::TestSeriesAnalytics::test_count"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "pandas/tests/series/test_analytics.py::TestSeriesAnalytics::test_count"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:3b",
+          "field": "raw",
+          "status": "pass",
+          "ids": [
+            "pandas/tests/series/test_analytics.py::TestSeriesAnalytics::test_count"
+          ]
+        }
+      ]
+    },
+    "pandas/59": {
+      "status": "verified",
+      "winner": "rules",
+      "edit": "        if self.is_freq_type:\n            window = self.win_freq\n        else:\n            window = self._get_window(other)",
+      "selectors": [
+        "pandas/tests/window/test_pairwise.py::TestPairwise::test_corr_freq_memory_error"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "pandas/tests/window/test_pairwise.py::TestPairwise::test_corr_freq_memory_error"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "pandas/tests/window/test_pairwise.py::TestPairwise::test_corr_freq_memory_error"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "pandas/tests/window/test_pairwise.py::TestPairwise::test_corr_freq_memory_error"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:3b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "pandas/tests/window/test_pairwise.py::TestPairwise::test_corr_freq_memory_error"
+          ]
+        },
+        {
+          "model": "static",
+          "field": "search",
+          "status": "fail",
+          "ids": [
+            "pandas/tests/window/test_pairwise.py::TestPairwise::test_corr_freq_memory_error"
+          ]
+        },
+        {
+          "model": "static",
+          "field": "search",
+          "status": "fail",
+          "ids": [
+            "pandas/tests/window/test_pairwise.py::TestPairwise::test_corr_freq_memory_error"
+          ]
+        },
+        {
+          "model": "static",
+          "field": "search",
+          "status": "pass",
+          "ids": [
+            "pandas/tests/window/test_pairwise.py::TestPairwise::test_corr_freq_memory_error"
+          ]
+        }
+      ]
+    },
+    "pandas/10": {
+      "status": "verified",
+      "winner": "rules",
+      "edit": "        if isinstance(new, (np.ndarray, ExtensionArray)) and len(new) == len(mask):",
+      "selectors": [
+        "pandas/tests/series/methods/test_update.py::TestUpdate::test_update_extension_array_series"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "pandas/tests/series/methods/test_update.py::TestUpdate::test_update_extension_array_series[result0-target0-expected0]",
+        "pandas/tests/series/methods/test_update.py::TestUpdate::test_update_extension_array_series[result1-target1-expected1]",
+        "pandas/tests/series/methods/test_update.py::TestUpdate::test_update_extension_array_series[result2-target2-expected2]"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:7b",
+          "field": "raw",
+          "status": "blocked",
+          "ids": []
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "field": "revision",
+          "status": "fail",
+          "ids": [
+            "pandas/tests/series/methods/test_update.py::TestUpdate::test_update_extension_array_series[result0-target0-expected0]",
+            "pandas/tests/series/methods/test_update.py::TestUpdate::test_update_extension_array_series[result1-target1-expected1]",
+            "pandas/tests/series/methods/test_update.py::TestUpdate::test_update_extension_array_series[result2-target2-expected2]"
+          ]
+        },
+        {
+          "model": "static",
+          "field": "search",
+          "status": "pass",
+          "ids": [
+            "pandas/tests/series/methods/test_update.py::TestUpdate::test_update_extension_array_series[result0-target0-expected0]",
+            "pandas/tests/series/methods/test_update.py::TestUpdate::test_update_extension_array_series[result1-target1-expected1]",
+            "pandas/tests/series/methods/test_update.py::TestUpdate::test_update_extension_array_series[result2-target2-expected2]"
+          ]
+        }
+      ]
+    },
+    "matplotlib/30": {
+      "status": "verified",
+      "winner": "rules",
+      "edit": "    if N == 1:\n        lut = np.array([y0[-1]])\n    else:\n        x = x * (N - 1)\n        xind = (N - 1) * np.linspace(0, 1, N) ** gamma\n        ind = np.searchsorted(x, xind)[1:-1]\n\n        distance = (xind[1:-1] - x[ind - 1]) / (x[ind] - x[ind - 1])\n        lut = np.concatenate([\n            [y1[0]],\n            distance * (y0[ind] - y1[ind - 1]) + y1[ind - 1],\n            [y0[-1]],\n        ])",
+      "selectors": [
+        "lib/matplotlib/tests/test_colors.py::test_makeMappingArray"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "lib/matplotlib/tests/test_colors.py::test_makeMappingArray[1-result2]",
+        "lib/matplotlib/tests/test_colors.py::test_makeMappingArray[2-result1]",
+        "lib/matplotlib/tests/test_colors.py::test_makeMappingArray[5-result0]"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "lib/matplotlib/tests/test_colors.py::test_makeMappingArray[1-result2]",
+            "lib/matplotlib/tests/test_colors.py::test_makeMappingArray[2-result1]",
+            "lib/matplotlib/tests/test_colors.py::test_makeMappingArray[5-result0]"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "lib/matplotlib/tests/test_colors.py::test_makeMappingArray[1-result2]",
+            "lib/matplotlib/tests/test_colors.py::test_makeMappingArray[2-result1]",
+            "lib/matplotlib/tests/test_colors.py::test_makeMappingArray[5-result0]"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "field": "revision",
+          "status": "fail",
+          "ids": [
+            "lib/matplotlib/tests/test_colors.py::test_makeMappingArray[1-result2]",
+            "lib/matplotlib/tests/test_colors.py::test_makeMappingArray[2-result1]",
+            "lib/matplotlib/tests/test_colors.py::test_makeMappingArray[5-result0]"
+          ]
+        },
+        {
+          "model": "static",
+          "field": "search",
+          "status": "pass",
+          "ids": [
+            "lib/matplotlib/tests/test_colors.py::test_makeMappingArray[1-result2]",
+            "lib/matplotlib/tests/test_colors.py::test_makeMappingArray[2-result1]",
+            "lib/matplotlib/tests/test_colors.py::test_makeMappingArray[5-result0]"
+          ]
+        }
+      ]
+    },
+    "pandas/63": {
+      "status": "verified",
+      "winner": "rules",
+      "edit": "        return tuple(ax._convert_scalar_indexer(i, kind='loc') for ax, i in zip(self.obj.axes, key))",
+      "selectors": [
+        "pandas/tests/indexing/test_scalar.py::TestScalar2::test_series_at_raises_type_error"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "pandas/tests/indexing/test_scalar.py::TestScalar2::test_series_at_raises_type_error"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "pandas/tests/indexing/test_scalar.py::TestScalar2::test_series_at_raises_type_error"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:3b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "pandas/tests/indexing/test_scalar.py::TestScalar2::test_series_at_raises_type_error"
+          ]
+        },
+        {
+          "model": "static",
+          "field": "search",
+          "status": "fail",
+          "ids": [
+            "pandas/tests/indexing/test_scalar.py::TestScalar2::test_series_at_raises_type_error"
+          ]
+        },
+        {
+          "model": "static",
+          "field": "search",
+          "status": "pass",
+          "ids": [
+            "pandas/tests/indexing/test_scalar.py::TestScalar2::test_series_at_raises_type_error"
+          ]
+        }
+      ]
+    },
+    "pandas/76": {
+      "status": "verified",
+      "winner": "model",
+      "edit": "            except (TypeError, ValueError, OverflowError):",
+      "selectors": [
+        "pandas/tests/io/json/test_pandas.py::TestPandasContainer::test_frame_int_overflow"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "pandas/tests/io/json/test_pandas.py::TestPandasContainer::test_frame_int_overflow"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "pass",
+          "ids": [
+            "pandas/tests/io/json/test_pandas.py::TestPandasContainer::test_frame_int_overflow"
+          ]
+        }
+      ]
+    },
+    "pandas/163": {
+      "status": "verified",
+      "winner": "model",
+      "edit": "        values = values.copy()\n        values[np.isinf(values)] = np.nan",
+      "selectors": [
+        "pandas/tests/window/test_rolling.py::TestRolling::test_readonly_array"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "pandas/tests/window/test_rolling.py::TestRolling::test_readonly_array"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "pandas/tests/window/test_rolling.py::TestRolling::test_readonly_array"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "field": "revision",
+          "status": "pass",
+          "ids": [
+            "pandas/tests/window/test_rolling.py::TestRolling::test_readonly_array"
+          ]
+        }
+      ]
+    },
+    "pandas/28": {
+      "status": "verified",
+      "winner": "model",
+      "edit": "            return [Series(others, index=idx)]",
+      "selectors": [
+        "pandas/tests/test_strings.py::test_cat_different_classes"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "pandas/tests/test_strings.py::test_cat_different_classes[Index]",
+        "pandas/tests/test_strings.py::test_cat_different_classes[Series]",
+        "pandas/tests/test_strings.py::test_cat_different_classes[array]",
+        "pandas/tests/test_strings.py::test_cat_different_classes[list]",
+        "pandas/tests/test_strings.py::test_cat_different_classes[tuple]"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "pandas/tests/test_strings.py::test_cat_different_classes[Index]",
+            "pandas/tests/test_strings.py::test_cat_different_classes[Series]",
+            "pandas/tests/test_strings.py::test_cat_different_classes[array]",
+            "pandas/tests/test_strings.py::test_cat_different_classes[list]",
+            "pandas/tests/test_strings.py::test_cat_different_classes[tuple]"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "field": "raw",
+          "status": "pass",
+          "ids": [
+            "pandas/tests/test_strings.py::test_cat_different_classes[Index]",
+            "pandas/tests/test_strings.py::test_cat_different_classes[Series]",
+            "pandas/tests/test_strings.py::test_cat_different_classes[array]",
+            "pandas/tests/test_strings.py::test_cat_different_classes[list]",
+            "pandas/tests/test_strings.py::test_cat_different_classes[tuple]"
+          ]
+        }
+      ]
+    },
+    "pandas/82": {
+      "status": "verified",
+      "winner": "model",
+      "edit": "        return np.dtype(\"M8[ns]\"), tslibs.NaT",
+      "selectors": [
+        "pandas/tests/reshape/merge/test_merge.py::test_merge_datetime_upcast_dtype"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "pandas/tests/reshape/merge/test_merge.py::test_merge_datetime_upcast_dtype"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "pass",
+          "ids": [
+            "pandas/tests/reshape/merge/test_merge.py::test_merge_datetime_upcast_dtype"
+          ]
+        }
+      ]
+    },
+    "matplotlib/26": {
+      "status": "verified",
+      "winner": "model",
+      "edit": "                setter(self, max(vmin, vmax, oldmin), min(vmin, vmax, oldmax),",
+      "selectors": [
+        "lib/matplotlib/tests/test_axes.py::test_set_ticks_inverted"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "lib/matplotlib/tests/test_axes.py::test_set_ticks_inverted"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "pass",
+          "ids": [
+            "lib/matplotlib/tests/test_axes.py::test_set_ticks_inverted"
+          ]
+        }
+      ]
+    },
+    "matplotlib/3": {
+      "status": "verified",
+      "winner": "rules",
+      "edit": "        self._filled = self._fillstyle != 'none'",
+      "selectors": [
+        "lib/matplotlib/tests/test_marker.py::test_marker_fillstyle"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "lib/matplotlib/tests/test_marker.py::test_marker_fillstyle"
+      ],
+      "attempts": [
+        {
+          "model": "static",
+          "field": "search",
+          "status": "pass",
+          "ids": [
+            "lib/matplotlib/tests/test_marker.py::test_marker_fillstyle"
+          ]
+        }
+      ]
+    },
+    "pandas/33": {
+      "status": "verified",
+      "winner": "model",
+      "edit": "        data[self._mask] = np.iinfo(data.dtype).min",
+      "selectors": [
+        "pandas/tests/arrays/integer/test_function.py::test_value_counts_empty"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "pandas/tests/arrays/integer/test_function.py::test_value_counts_empty"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "pass",
+          "ids": [
+            "pandas/tests/arrays/integer/test_function.py::test_value_counts_empty"
+          ]
+        }
+      ]
+    },
+    "pandas/4": {
+      "status": "verified",
+      "winner": "rules",
+      "edit": "            if return_indexers:\n                return multi_join_idx, lidx, ridx\n            return multi_join_idx",
+      "selectors": [
+        "pandas/tests/indexes/multi/test_join.py::test_join_multi_return_indexers"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "pandas/tests/indexes/multi/test_join.py::test_join_multi_return_indexers"
+      ],
+      "attempts": [
+        {
+          "model": "static",
+          "field": "search",
+          "status": "pass",
+          "ids": [
+            "pandas/tests/indexes/multi/test_join.py::test_join_multi_return_indexers"
+          ]
+        }
+      ]
+    },
+    "keras/39": {
+      "status": "verified",
+      "winner": "rules",
+      "edit": "                    self.target is not None and current < self.target):",
+      "selectors": [
+        "tests/keras/utils/generic_utils_test.py::test_progbar"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "tests/keras/utils/generic_utils_test.py::test_progbar"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "tests/keras/utils/generic_utils_test.py::test_progbar"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:3b",
+          "field": "raw",
+          "status": "blocked",
+          "ids": []
+        },
+        {
+          "model": "static",
+          "field": "mutation",
+          "status": "fail",
+          "ids": [
+            "tests/keras/utils/generic_utils_test.py::test_progbar"
+          ]
+        },
+        {
+          "model": "static",
+          "field": "mutation",
+          "status": "pass",
+          "ids": [
+            "tests/keras/utils/generic_utils_test.py::test_progbar"
+          ]
+        }
+      ]
+    },
+    "keras/7": {
+      "status": "verified",
+      "winner": "model",
+      "edit": "        return self.model.predict(x, **kwargs).flatten()",
+      "selectors": [
+        "tests/keras/wrappers/scikit_learn_test.py::test_regression_predict_shape_correct_num_test_1"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "tests/keras/wrappers/scikit_learn_test.py::test_regression_predict_shape_correct_num_test_1"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "pass",
+          "ids": [
+            "tests/keras/wrappers/scikit_learn_test.py::test_regression_predict_shape_correct_num_test_1"
+          ]
+        }
+      ]
+    },
+    "keras/6": {
+      "status": "verified",
+      "winner": "rules",
+      "edit": "            score_array /= K.mean(mask) + K.epsilon()",
+      "selectors": [
+        "tests/test_loss_masking.py::test_masking_is_all_zeros"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "tests/test_loss_masking.py::test_masking_is_all_zeros"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "tests/test_loss_masking.py::test_masking_is_all_zeros"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "tests/test_loss_masking.py::test_masking_is_all_zeros"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:3b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "tests/test_loss_masking.py::test_masking_is_all_zeros"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "field": "revision",
+          "status": "fail",
+          "ids": [
+            "tests/test_loss_masking.py::test_masking_is_all_zeros"
+          ]
+        },
+        {
+          "model": "static",
+          "field": "mutation",
+          "status": "pass",
+          "ids": [
+            "tests/test_loss_masking.py::test_masking_is_all_zeros"
+          ]
+        }
+      ]
+    },
+    "keras/38": {
+      "status": "verified",
+      "winner": "model",
+      "edit": "            input_shape = (input_shape[0], output_dim)",
+      "selectors": [
+        "tests/keras/layers/recurrent_test.py::test_minimal_rnn_cell_layer"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "tests/keras/layers/recurrent_test.py::test_minimal_rnn_cell_layer"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "pass",
+          "ids": [
+            "tests/keras/layers/recurrent_test.py::test_minimal_rnn_cell_layer"
+          ]
+        }
+      ]
+    },
+    "keras/45": {
+      "status": "verified",
+      "winner": "model",
+      "edit": "            x_i = K.dot(inputs_i, self.kernel_i) + (self.bias_i if self.use_bias else 0)\n            x_f = K.dot(inputs_f, self.kernel_f) + (self.bias_f if self.use_bias else 0)\n            x_c = K.dot(inputs_c, self.kernel_c) + (self.bias_c if self.use_bias else 0)\n            x_o = K.dot(inputs_o, self.kernel_o) + (self.bias_o if self.use_bias else 0)",
+      "selectors": [
+        "tests/keras/layers/recurrent_test.py::test_implementation_mode[LSTM]"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "tests/keras/layers/recurrent_test.py::test_implementation_mode[LSTM]"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "tests/keras/layers/recurrent_test.py::test_implementation_mode[LSTM]"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "field": "raw",
+          "status": "pass",
+          "ids": [
+            "tests/keras/layers/recurrent_test.py::test_implementation_mode[LSTM]"
+          ]
+        }
+      ]
+    },
+    "keras/4": {
+      "status": "verified",
+      "winner": "rules",
+      "edit": "        grads = self.optimizer.compute_gradients(loss, var_list=params)",
+      "selectors": [
+        "tests/keras/optimizers_test.py::test_tfoptimizer_pass_correct_named_params_to_native_tensorflow_optimizer"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "tests/keras/optimizers_test.py::test_tfoptimizer_pass_correct_named_params_to_native_tensorflow_optimizer"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "tests/keras/optimizers_test.py::test_tfoptimizer_pass_correct_named_params_to_native_tensorflow_optimizer"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:3b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "tests/keras/optimizers_test.py::test_tfoptimizer_pass_correct_named_params_to_native_tensorflow_optimizer"
+          ]
+        },
+        {
+          "model": "static",
+          "field": "search",
+          "status": "pass",
+          "ids": [
+            "tests/keras/optimizers_test.py::test_tfoptimizer_pass_correct_named_params_to_native_tensorflow_optimizer"
+          ]
+        }
+      ]
+    },
+    "keras/24": {
+      "status": "verified",
+      "winner": "model",
+      "edit": "                    tf.summary.histogram('{}_out'.format(layer.name),\n                    layer.output[0])",
+      "selectors": [
+        "tests/keras/test_callbacks.py::test_TensorBoard_multi_input_output"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "tests/keras/test_callbacks.py::test_TensorBoard_multi_input_output"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "tests/keras/test_callbacks.py::test_TensorBoard_multi_input_output"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "field": "raw",
+          "status": "pass",
+          "ids": [
+            "tests/keras/test_callbacks.py::test_TensorBoard_multi_input_output"
+          ]
+        }
+      ]
+    },
+    "keras/14": {
+      "status": "verified",
+      "winner": "rules",
+      "edit": "    return K.mean(K.in_top_k(y_pred, K.cast(K.flatten(y_true), 'int32'), k),",
+      "selectors": [
+        "tests/keras/metrics_test.py::test_sparse_top_k_categorical_accuracy[y_pred1-y_true1]"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "tests/keras/metrics_test.py::test_sparse_top_k_categorical_accuracy[y_pred1-y_true1]"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "blocked",
+          "ids": []
+        },
+        {
+          "model": "qwen2.5-coder:3b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "tests/keras/metrics_test.py::test_sparse_top_k_categorical_accuracy[y_pred1-y_true1]"
+          ]
+        },
+        {
+          "model": "static",
+          "field": "mutation",
+          "status": "pass",
+          "ids": [
+            "tests/keras/metrics_test.py::test_sparse_top_k_categorical_accuracy[y_pred1-y_true1]"
+          ]
+        }
+      ]
+    },
+    "spacy/4": {
+      "status": "verified",
+      "winner": "model",
+      "edit": "                    head = (int(head) - 1) if head != \"_\" else id_",
+      "selectors": [
+        "spacy/tests/regression/test_issue4665.py::test_issue4665"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "spacy/tests/regression/test_issue4665.py::test_issue4665"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "pass",
+          "ids": [
+            "spacy/tests/regression/test_issue4665.py::test_issue4665"
+          ]
+        }
+      ]
+    },
+    "pandas/106": {
+      "status": "verified",
+      "winner": "model",
+      "edit": "        elif self.is_unique and self.is_all_dates:",
+      "selectors": [
+        "pandas/tests/indexes/multi/test_drop.py::test_drop_with_non_unique_datetime_index_and_invalid_keys"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "pandas/tests/indexes/multi/test_drop.py::test_drop_with_non_unique_datetime_index_and_invalid_keys"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "pass",
+          "ids": [
+            "pandas/tests/indexes/multi/test_drop.py::test_drop_with_non_unique_datetime_index_and_invalid_keys"
+          ]
+        }
+      ]
+    },
+    "pandas/150": {
+      "status": "verified",
+      "winner": "model",
+      "edit": "                if not np.array_equal(left_value, right_value):",
+      "selectors": [
+        "pandas/tests/dtypes/test_missing.py::test_array_equivalent_nested"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "pandas/tests/dtypes/test_missing.py::test_array_equivalent_nested"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "pandas/tests/dtypes/test_missing.py::test_array_equivalent_nested"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "field": "raw",
+          "status": "pass",
+          "ids": [
+            "pandas/tests/dtypes/test_missing.py::test_array_equivalent_nested"
+          ]
+        }
+      ]
+    },
+    "pandas/140": {
+      "status": "verified",
+      "winner": "model",
+      "edit": "        idx for idx, dtype in enumerate(result.dtypes) if is_object_dtype(dtype)",
+      "selectors": [
+        "pandas/tests/groupby/test_apply.py::test_apply_datetime_issue"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "pandas/tests/groupby/test_apply.py::test_apply_datetime_issue[group_column_dtlike0]",
+        "pandas/tests/groupby/test_apply.py::test_apply_datetime_issue[group_column_dtlike1]",
+        "pandas/tests/groupby/test_apply.py::test_apply_datetime_issue[group_column_dtlike2]"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "pass",
+          "ids": [
+            "pandas/tests/groupby/test_apply.py::test_apply_datetime_issue[group_column_dtlike0]",
+            "pandas/tests/groupby/test_apply.py::test_apply_datetime_issue[group_column_dtlike1]",
+            "pandas/tests/groupby/test_apply.py::test_apply_datetime_issue[group_column_dtlike2]"
+          ]
+        }
+      ]
+    },
+    "pandas/61": {
+      "status": "verified",
+      "winner": "model",
+      "edit": "                return self.iloc[key]",
+      "selectors": [
+        "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-getitem-DataFrame-CategoricalIndex]",
+        "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-getitem-DataFrame-DatetimeIndex]",
+        "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-getitem-DataFrame-Float64Index]",
+        "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-getitem-DataFrame-Index0]",
+        "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-getitem-DataFrame-Index1]",
+        "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-getitem-DataFrame-Index2]",
+        "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-getitem-DataFrame-Int64Index]",
+        "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-getitem-DataFrame-IntervalIndex]",
+        "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-getitem-DataFrame-PeriodIndex]",
+        "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-getitem-DataFrame-RangeIndex]",
+        "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-getitem-DataFrame-TimedeltaIndex]",
+        "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-getitem-Series-CategoricalIndex]",
+        "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-getitem-Series-DatetimeIndex]",
+        "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-getitem-Series-Float64Index]",
+        "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-getitem-Series-Index0]",
+        "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-getitem-Series-Index1]",
+        "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-getitem-Series-Index2]",
+        "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-getitem-Series-Int64Index]",
+        "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-getitem-Series-IntervalIndex]",
+        "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-getitem-Series-PeriodIndex]",
+        "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-getitem-Series-RangeIndex]",
+        "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-getitem-Series-TimedeltaIndex]",
+        "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-iloc-DataFrame-CategoricalIndex]",
+        "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-iloc-DataFrame-DatetimeIndex]",
+        "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-iloc-DataFrame-Float64Index]",
+        "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-iloc-DataFrame-Index0]",
+        "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-iloc-DataFrame-Index1]",
+        "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-iloc-DataFrame-Index2]",
+        "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-iloc-DataFrame-Int64Index]",
+        "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-iloc-DataFrame-IntervalIndex]",
+        "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-iloc-DataFrame-PeriodIndex]",
+        "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-iloc-DataFrame-RangeIndex]",
+        "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-iloc-DataFrame-TimedeltaIndex]",
+        "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-iloc-Series-CategoricalIndex]",
+        "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-iloc-Series-DatetimeIndex]",
+        "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-iloc-Series-Float64Index]",
+        "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-iloc-Series-Index0]",
+        "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-iloc-Series-Index1]",
+        "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-iloc-Series-Index2]",
+        "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-iloc-Series-Int64Index]",
+        "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-iloc-Series-IntervalIndex]",
+        "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-iloc-Series-PeriodIndex]",
+        "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-iloc-Series-RangeIndex]",
+        "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-iloc-Series-TimedeltaIndex]",
+        "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-loc-DataFrame-CategoricalIndex]",
+        "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-loc-DataFrame-DatetimeIndex]",
+        "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-loc-DataFrame-Float64Index]",
+        "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-loc-DataFrame-Index0]",
+        "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-loc-DataFrame-Index1]",
+        "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-loc-DataFrame-Index2]",
+        "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-loc-DataFrame-Int64Index]",
+        "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-loc-DataFrame-IntervalIndex]",
+        "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-loc-DataFrame-PeriodIndex]",
+        "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-loc-DataFrame-RangeIndex]",
+        "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-loc-DataFrame-TimedeltaIndex]",
+        "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-loc-Series-CategoricalIndex]",
+        "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-loc-Series-DatetimeIndex]",
+        "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-loc-Series-Float64Index]",
+        "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-loc-Series-Index0]",
+        "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-loc-Series-Index1]",
+        "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-loc-Series-Index2]",
+        "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-loc-Series-Int64Index]",
+        "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-loc-Series-IntervalIndex]",
+        "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-loc-Series-PeriodIndex]",
+        "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-loc-Series-RangeIndex]",
+        "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-loc-Series-TimedeltaIndex]"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "pass",
+          "ids": [
+            "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-getitem-DataFrame-CategoricalIndex]",
+            "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-getitem-DataFrame-DatetimeIndex]",
+            "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-getitem-DataFrame-Float64Index]",
+            "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-getitem-DataFrame-Index0]",
+            "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-getitem-DataFrame-Index1]",
+            "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-getitem-DataFrame-Index2]",
+            "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-getitem-DataFrame-Int64Index]",
+            "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-getitem-DataFrame-IntervalIndex]",
+            "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-getitem-DataFrame-PeriodIndex]",
+            "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-getitem-DataFrame-RangeIndex]",
+            "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-getitem-DataFrame-TimedeltaIndex]",
+            "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-getitem-Series-CategoricalIndex]",
+            "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-getitem-Series-DatetimeIndex]",
+            "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-getitem-Series-Float64Index]",
+            "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-getitem-Series-Index0]",
+            "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-getitem-Series-Index1]",
+            "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-getitem-Series-Index2]",
+            "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-getitem-Series-Int64Index]",
+            "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-getitem-Series-IntervalIndex]",
+            "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-getitem-Series-PeriodIndex]",
+            "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-getitem-Series-RangeIndex]",
+            "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-getitem-Series-TimedeltaIndex]",
+            "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-iloc-DataFrame-CategoricalIndex]",
+            "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-iloc-DataFrame-DatetimeIndex]",
+            "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-iloc-DataFrame-Float64Index]",
+            "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-iloc-DataFrame-Index0]",
+            "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-iloc-DataFrame-Index1]",
+            "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-iloc-DataFrame-Index2]",
+            "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-iloc-DataFrame-Int64Index]",
+            "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-iloc-DataFrame-IntervalIndex]",
+            "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-iloc-DataFrame-PeriodIndex]",
+            "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-iloc-DataFrame-RangeIndex]",
+            "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-iloc-DataFrame-TimedeltaIndex]",
+            "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-iloc-Series-CategoricalIndex]",
+            "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-iloc-Series-DatetimeIndex]",
+            "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-iloc-Series-Float64Index]",
+            "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-iloc-Series-Index0]",
+            "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-iloc-Series-Index1]",
+            "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-iloc-Series-Index2]",
+            "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-iloc-Series-Int64Index]",
+            "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-iloc-Series-IntervalIndex]",
+            "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-iloc-Series-PeriodIndex]",
+            "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-iloc-Series-RangeIndex]",
+            "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-iloc-Series-TimedeltaIndex]",
+            "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-loc-DataFrame-CategoricalIndex]",
+            "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-loc-DataFrame-DatetimeIndex]",
+            "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-loc-DataFrame-Float64Index]",
+            "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-loc-DataFrame-Index0]",
+            "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-loc-DataFrame-Index1]",
+            "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-loc-DataFrame-Index2]",
+            "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-loc-DataFrame-Int64Index]",
+            "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-loc-DataFrame-IntervalIndex]",
+            "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-loc-DataFrame-PeriodIndex]",
+            "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-loc-DataFrame-RangeIndex]",
+            "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-loc-DataFrame-TimedeltaIndex]",
+            "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-loc-Series-CategoricalIndex]",
+            "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-loc-Series-DatetimeIndex]",
+            "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-loc-Series-Float64Index]",
+            "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-loc-Series-Index0]",
+            "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-loc-Series-Index1]",
+            "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-loc-Series-Index2]",
+            "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-loc-Series-Int64Index]",
+            "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-loc-Series-IntervalIndex]",
+            "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-loc-Series-PeriodIndex]",
+            "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-loc-Series-RangeIndex]",
+            "pandas/tests/indexing/test_indexing.py::TestFancy::test_getitem_ndarray_3d[<lambda>-loc-Series-TimedeltaIndex]"
+          ]
+        }
+      ]
+    },
+    "pandas/143": {
+      "status": "verified",
+      "winner": "model",
+      "edit": "        if not (method is None and tolerance is None and is_list_like(target)):\n            return super().get_indexer(target, method=method, limit=limit, tolerance=tolerance)",
+      "selectors": [
+        "pandas/tests/frame/test_indexing.py::TestDataFrameIndexing::test_reindex_limit",
+        "pandas/tests/indexes/test_range.py::TestRangeIndex::test_get_indexer_limit"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "pandas/tests/frame/test_indexing.py::TestDataFrameIndexing::test_reindex_limit",
+        "pandas/tests/indexes/test_range.py::TestRangeIndex::test_get_indexer_limit"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "pass",
+          "ids": [
+            "pandas/tests/frame/test_indexing.py::TestDataFrameIndexing::test_reindex_limit",
+            "pandas/tests/indexes/test_range.py::TestRangeIndex::test_get_indexer_limit"
+          ]
+        }
+      ]
+    },
+    "pandas/48": {
+      "status": "verified",
+      "winner": "model",
+      "edit": "                    except (ValueError, TypeError):",
+      "selectors": [
+        "pandas/tests/groupby/test_function.py::test_apply_to_nullable_integer_returns_float"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "pandas/tests/groupby/test_function.py::test_apply_to_nullable_integer_returns_float[mean-values0]",
+        "pandas/tests/groupby/test_function.py::test_apply_to_nullable_integer_returns_float[mean-values1]",
+        "pandas/tests/groupby/test_function.py::test_apply_to_nullable_integer_returns_float[median-values0]",
+        "pandas/tests/groupby/test_function.py::test_apply_to_nullable_integer_returns_float[median-values1]",
+        "pandas/tests/groupby/test_function.py::test_apply_to_nullable_integer_returns_float[var-values0]",
+        "pandas/tests/groupby/test_function.py::test_apply_to_nullable_integer_returns_float[var-values1]"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "pandas/tests/groupby/test_function.py::test_apply_to_nullable_integer_returns_float[mean-values0]",
+            "pandas/tests/groupby/test_function.py::test_apply_to_nullable_integer_returns_float[mean-values1]",
+            "pandas/tests/groupby/test_function.py::test_apply_to_nullable_integer_returns_float[median-values0]",
+            "pandas/tests/groupby/test_function.py::test_apply_to_nullable_integer_returns_float[median-values1]",
+            "pandas/tests/groupby/test_function.py::test_apply_to_nullable_integer_returns_float[var-values0]",
+            "pandas/tests/groupby/test_function.py::test_apply_to_nullable_integer_returns_float[var-values1]"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "pandas/tests/groupby/test_function.py::test_apply_to_nullable_integer_returns_float[mean-values0]",
+            "pandas/tests/groupby/test_function.py::test_apply_to_nullable_integer_returns_float[mean-values1]",
+            "pandas/tests/groupby/test_function.py::test_apply_to_nullable_integer_returns_float[median-values0]",
+            "pandas/tests/groupby/test_function.py::test_apply_to_nullable_integer_returns_float[median-values1]",
+            "pandas/tests/groupby/test_function.py::test_apply_to_nullable_integer_returns_float[var-values0]",
+            "pandas/tests/groupby/test_function.py::test_apply_to_nullable_integer_returns_float[var-values1]"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:3b",
+          "field": "raw",
+          "status": "pass",
+          "ids": [
+            "pandas/tests/groupby/test_function.py::test_apply_to_nullable_integer_returns_float[mean-values0]",
+            "pandas/tests/groupby/test_function.py::test_apply_to_nullable_integer_returns_float[mean-values1]",
+            "pandas/tests/groupby/test_function.py::test_apply_to_nullable_integer_returns_float[median-values0]",
+            "pandas/tests/groupby/test_function.py::test_apply_to_nullable_integer_returns_float[median-values1]",
+            "pandas/tests/groupby/test_function.py::test_apply_to_nullable_integer_returns_float[var-values0]",
+            "pandas/tests/groupby/test_function.py::test_apply_to_nullable_integer_returns_float[var-values1]"
+          ]
+        }
+      ]
+    },
+    "pandas/126": {
+      "status": "verified",
+      "winner": "model",
+      "edit": "        elif isinstance(other, list) and len(other) > 0 and not isinstance(other[0], DataFrame):\n            other = DataFrame(other)\n            if (self.columns.get_indexer(other.columns) >= 0).all():\n                other = other.reindex(columns=self.columns)",
+      "selectors": [
+        "pandas/tests/frame/test_combine_concat.py::TestDataFrameConcatCommon::test_append_empty_list"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "pandas/tests/frame/test_combine_concat.py::TestDataFrameConcatCommon::test_append_empty_list"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "pass",
+          "ids": [
+            "pandas/tests/frame/test_combine_concat.py::TestDataFrameConcatCommon::test_append_empty_list"
+          ]
+        }
+      ]
+    },
+    "pandas/135": {
+      "status": "unresolved",
+      "winner": null,
+      "edit": null,
+      "selectors": [
+        "pandas/tests/extension/decimal/test_decimal.py::test_groupby_agg",
+        "pandas/tests/extension/decimal/test_decimal.py::test_groupby_agg_ea_method"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "pandas/tests/extension/decimal/test_decimal.py::test_groupby_agg",
+        "pandas/tests/extension/decimal/test_decimal.py::test_groupby_agg_ea_method"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "pandas/tests/extension/decimal/test_decimal.py::test_groupby_agg",
+            "pandas/tests/extension/decimal/test_decimal.py::test_groupby_agg_ea_method"
+          ]
+        },
+        {
+          "model": "static",
+          "field": "mutation",
+          "status": "fail",
+          "ids": [
+            "pandas/tests/extension/decimal/test_decimal.py::test_groupby_agg",
+            "pandas/tests/extension/decimal/test_decimal.py::test_groupby_agg_ea_method"
+          ]
+        },
+        {
+          "model": "static",
+          "field": "mutation",
+          "status": "fail",
+          "ids": [
+            "pandas/tests/extension/decimal/test_decimal.py::test_groupby_agg",
+            "pandas/tests/extension/decimal/test_decimal.py::test_groupby_agg_ea_method"
+          ]
+        },
+        {
+          "model": "static",
+          "field": "search",
+          "status": "fail",
+          "ids": [
+            "pandas/tests/extension/decimal/test_decimal.py::test_groupby_agg",
+            "pandas/tests/extension/decimal/test_decimal.py::test_groupby_agg_ea_method"
+          ]
+        }
+      ]
+    },
+    "pandas/152": {
+      "status": "verified",
+      "winner": "model",
+      "edit": "            to_concat = [self] + list(to_append)",
+      "selectors": [
+        "pandas/tests/series/test_combine_concat.py::TestSeriesCombine::test_append_tuples"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "pandas/tests/series/test_combine_concat.py::TestSeriesCombine::test_append_tuples"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "pass",
+          "ids": [
+            "pandas/tests/series/test_combine_concat.py::TestSeriesCombine::test_append_tuples"
+          ]
+        }
+      ]
+    },
+    "pandas/144": {
+      "status": "verified",
+      "winner": "rules",
+      "edit": "        if self.xticks is None:\n            ax.set_xticks(self.tick_pos)\n            ax.set_xticklabels(ticklabels)",
+      "selectors": [
+        "pandas/tests/plotting/test_series.py::TestSeriesPlots::test_xtick_barPlot"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "pandas/tests/plotting/test_series.py::TestSeriesPlots::test_xtick_barPlot"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:3b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "pandas/tests/plotting/test_series.py::TestSeriesPlots::test_xtick_barPlot"
+          ]
+        },
+        {
+          "model": "static",
+          "field": "search",
+          "status": "pass",
+          "ids": [
+            "pandas/tests/plotting/test_series.py::TestSeriesPlots::test_xtick_barPlot"
+          ]
+        }
+      ]
+    },
+    "pandas/11": {
+      "status": "verified",
+      "winner": "rules",
+      "edit": "                try:\n                    i = list(level).index(key)\n                except ValueError as err:\n                    raise ValueError(f\"Key {key} not in level {level}\") from err",
+      "selectors": [
+        "pandas/tests/reshape/test_concat.py::test_duplicate_keys"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "pandas/tests/reshape/test_concat.py::test_duplicate_keys[keys0]",
+        "pandas/tests/reshape/test_concat.py::test_duplicate_keys[keys1]"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "pandas/tests/reshape/test_concat.py::test_duplicate_keys[keys0]",
+            "pandas/tests/reshape/test_concat.py::test_duplicate_keys[keys1]"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:3b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "pandas/tests/reshape/test_concat.py::test_duplicate_keys[keys0]",
+            "pandas/tests/reshape/test_concat.py::test_duplicate_keys[keys1]"
+          ]
+        },
+        {
+          "model": "static",
+          "field": "search",
+          "status": "fail",
+          "ids": [
+            "pandas/tests/reshape/test_concat.py::test_duplicate_keys[keys0]",
+            "pandas/tests/reshape/test_concat.py::test_duplicate_keys[keys1]"
+          ]
+        },
+        {
+          "model": "static",
+          "field": "search",
+          "status": "fail",
+          "ids": [
+            "pandas/tests/reshape/test_concat.py::test_duplicate_keys[keys0]",
+            "pandas/tests/reshape/test_concat.py::test_duplicate_keys[keys1]"
+          ]
+        },
+        {
+          "model": "static",
+          "field": "search",
+          "status": "pass",
+          "ids": [
+            "pandas/tests/reshape/test_concat.py::test_duplicate_keys[keys0]",
+            "pandas/tests/reshape/test_concat.py::test_duplicate_keys[keys1]"
+          ]
+        }
+      ]
+    },
+    "pandas/56": {
+      "status": "verified",
+      "winner": "model",
+      "edit": "            series = self._iget_item_cache(col)\n            return series._values[index]",
+      "selectors": [
+        "pandas/tests/indexing/test_scalar.py::test_iat_dont_wrap_object_datetimelike"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "pandas/tests/indexing/test_scalar.py::test_iat_dont_wrap_object_datetimelike"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "pandas/tests/indexing/test_scalar.py::test_iat_dont_wrap_object_datetimelike"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "field": "raw",
+          "status": "fail",
+          "ids": [
+            "pandas/tests/indexing/test_scalar.py::test_iat_dont_wrap_object_datetimelike"
+          ]
+        },
+        {
+          "model": "qwen2.5-coder:3b",
+          "field": "raw",
+          "status": "pass",
+          "ids": [
+            "pandas/tests/indexing/test_scalar.py::test_iat_dont_wrap_object_datetimelike"
+          ]
+        }
+      ]
+    },
+    "pandas/69": {
+      "status": "verified",
+      "winner": "model",
+      "edit": "                if is_integer(i) and ax.holds_integer():",
+      "selectors": [
+        "pandas/tests/indexes/test_numeric.py::TestFloat64Index::test_lookups_datetimelike_values"
+      ],
+      "baseline": "fail",
+      "maintainer": "pass",
+      "tests": [
+        "pandas/tests/indexes/test_numeric.py::TestFloat64Index::test_lookups_datetimelike_values[vals0]",
+        "pandas/tests/indexes/test_numeric.py::TestFloat64Index::test_lookups_datetimelike_values[vals1]"
+      ],
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "field": "raw",
+          "status": "pass",
+          "ids": [
+            "pandas/tests/indexes/test_numeric.py::TestFloat64Index::test_lookups_datetimelike_values[vals0]",
+            "pandas/tests/indexes/test_numeric.py::TestFloat64Index::test_lookups_datetimelike_values[vals1]"
+          ]
+        }
+      ]
+    }
+  }
+}

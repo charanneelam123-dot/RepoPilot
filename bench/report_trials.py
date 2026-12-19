@@ -7,6 +7,18 @@ import sys
 from .history import group, NATIVE
 
 
+def attribution(attempts):
+    """Only attribute a win to a model if it preceded every rule."""
+    rule = False
+    for attempt in attempts:
+        field = attempt["field"]
+        if field in ("mutation", "search", "prediction"):
+            rule = True
+        elif field not in ("raw", "revision") or rule:
+            raise ValueError("Expected model candidates before rules")
+    return "rules" if rule else "model"
+
+
 def summarize(streams):
     expected = {r["case"] for r in json.loads(Path("bench/manifest.json").read_text())}
     records = {}
@@ -48,6 +60,8 @@ def summarize(streams):
                     raise ValueError("Incorrect verdict " + key)
             records[key] = dict(
                 status=status,
+                winner=attribution(attempts) if status == "verified" else None,
+                edit=attempts[-1]["prediction"] if status == "verified" else None,
                 selectors=r.get("tests", []),
                 baseline=base.get("status"),
                 maintainer=control.get("status"),
@@ -62,6 +76,7 @@ def summarize(streams):
     return dict(
         run=next(iter(runs)),
         counts=dict(Counter(x["status"] for x in records.values())),
+        sources=dict(Counter(x["winner"] for x in records.values() if x["winner"])),
         cases=records,
     )
 

@@ -14,3 +14,11 @@ td summary{cursor:pointer;color:#384c68;font-size:13px}td pre{max-width:min(430p
 .filters{flex-wrap:wrap;gap:12px}
 .filters input{min-width:160px;flex:1}
 @media(max-width:650px){.filters input{flex:1 0 100%}.filters select{width:100%;margin:0}}
+
+#trialPanel h3{margin:28px 0 12px}
+#trialScore{font-size:clamp(18px,2.3vw,26px);font-weight:650;line-height:1.4}
+#trialList{max-height:380px;overflow:auto;margin-top:16px}
+#trialPanel summary{cursor:pointer;padding:10px 0}
+#trialList details{border-bottom:1px solid #87949842}
+#trialList pre{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;font-size:13px}
+#trialPanel .filters{display:flex;align-items:center;justify-content:space-between}

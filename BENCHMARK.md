@@ -163,3 +163,27 @@ python -m bench.run reports/data --out reports/new.jsonl
 ~~~
 
 See [architecture](ARCHITECTURE.md) for the separate repository-level workflow.
+## Running the named upstream tests
+
+[Run 50465005109](https://github.com/charanneelam123-dot/RepoPilot/actions/runs/50465005109) used commit `5face57`. The [case report](docs/assets/trials.json) includes the first passing replacement.
+
+| First passing proposal | Cases |
+| --- | ---: |
+| Saved model proposal | 48 |
+| Model revision | 10 |
+| Rule-assisted selection | 4 |
+| Static mutation or search | 39 |
+| Unresolved | 4 |
+| Blocked | 0 |
+
+The model subtotal was 58/105. With rules the total reached 101/105. The unresolved cases were `sanic/4`, `tqdm/6`, `tqdm/7` and `pandas/135`. One reason to review even green cases is `pandas/50`. It assigns `np.nan` to a comparison mask, which can become true in a Boolean array. The named tests do not establish correctness across comparison operators.
+
+The [Docker trial](.github/workflows/history.yml) replays saved proposals for the same 105 localized BugsInPy cases. The runner checks that the original code fails and the maintainer version passes with the same test IDs. The maintainer patch is a control only. An edit earns a pass only when those same tests pass. Setup failures count against the denominator.
+
+The runner tries saved Qwen2.5-Coder edits in descending size (14B, 7B, 3B), then available model revisions from earlier failure logs, then rule-assisted predictions and static edits. It stops at the first pass. Multiple attempts make this a test-selected result. The model subtotal combines checkpoints and retries. It is unsuitable as a single-model accuracy estimate.
+
+We inspected failures and refined repair rules on this set. We also screened for suspicious edits after finding a leaked prompt marker and hard-coded plot ticks. These screens can reject valid solutions and miss other overfitting. Neither group has been evaluated on an unseen split. The runner receives the affected lines and test excerpts. It does not attempt issue localization or execute full project suites.
+
+Environment reconstruction varies by case. Most projects use an archived buggy checkout with regression tests restored. Some use compatible binary packages with the affected module substituted. Native builds use a fixed checkout with the buggy module restored before compilation. See [checkout and execution](bench/history.py) for the exact choices.
+
+To reproduce, dispatch **Original regression trials** on the recorded commit. Download all eight history artifacts from one run, name each extracted file `history-GROUP-RUNID.jsonl`, then run `python -m bench.report_trials reports/history-*-RUNID.jsonl` with the numeric ID substituted and shell glob expansion enabled. The report rejects incomplete or mixed runs. This replays frozen edits without making live model calls.

@@ -10,6 +10,12 @@ Give RepoPilot a public GitHub issue URL, or a repository URL and a reproducible
 
 ## What improved on 105 BugsInPy cases
 
+**Model edits passed the named tests in 58/105 cases (55.2%).** In the [Docker run](https://github.com/charanneelam123-dot/RepoPilot/actions/runs/50465005109), 48 passed with saved model proposals and another 10 with model revisions. Rules added 43 passes, giving **101/105 (96.2%) with rules**. Four remained unresolved. The runner knew the faulty lines and used the same tests for selection and evaluation. This is a tuned, localized test result. Autonomous issue-to-fix accuracy remains unmeasured.
+
+[Inspect every passing edit](https://charanneelam123-dot.github.io/RepoPilot/#trialPanel) · [Method and limitations](BENCHMARK.md#running-the-named-upstream-tests)
+
+### Separate syntax-tree comparison
+
 **Qwen2.5-Coder 14B matched 19 of 105 fixes unaided and 20 with repair rules.** The previous best was 10. Median generation time rose to 64.7 seconds on CPU. These are full-file syntax-tree comparisons given the faulty lines and a regression excerpt. The benchmark does not exercise the entire issue-to-PR workflow.
 
 With the faulty lines already identified, Qwen 3B matched 2 maintainer patches in the original run, 6 with failing tests and retries, and 9 with additional rules. Median latency rose from 2.75 to 6.11 seconds. The rule-assisted version passed five of seven isolated Docker probes, falling to four with extra edge cases. [Inspect the paired results and limitations](BENCHMARK.md).
