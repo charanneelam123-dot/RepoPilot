@@ -16,6 +16,9 @@ from .archive import fetch
 from .run import cases
 from .score import get_pair
 from .strong import MODEL
+from .context import extract, ROOT as TEST_CACHE
+from pilot.mutations import propose
+from itertools import chain
 from .scale import LARGE, SMALL
 
 ROOT = Path("reports/data")
@@ -27,6 +30,15 @@ def stage(a,b):
         shutil.copyfile(a,b)
 shutil.copytree('/src','/tmp/work',copy_function=stage)
 os.chdir('/tmp/work')
+if os.path.isdir('httpie'):
+    import http.server,threading
+    class LocalGet(http.server.BaseHTTPRequestHandler):
+        def do_GET(self):
+            self.send_response(200 if self.path=='/get' else 404)
+            self.send_header("Content-Length","0")
+            self.end_headers()
+    server=http.server.HTTPServer(('127.0.0.1',80),LocalGet)
+    threading.Thread(target=server.serve_forever,daemon=True).start()
 sys.exit(subprocess.call([sys.executable,'-B','-m','pytest','-v','--tb=short','-o','addopts=','--disable-warnings','-rs','-p','no:cacheprovider',*sys.argv[1:]]))
 """
 
@@ -138,6 +150,8 @@ def checkout(x, folder, project):
             "pandas/152",
         }:
             lib = "/opt/pd025"
+        if x["case"] in {"pandas/126", "pandas/135", "pandas/106"}:
+            lib = "/opt/pd025"
         dest = folder / ("lib" if project == "matplotlib" else "") / package
         dest.parent.mkdir(parents=True, exist_ok=True)
         with (dest.parent / "package.tar").open("wb") as stream:
@@ -192,6 +206,7 @@ def checkout(x, folder, project):
                         "compat",
                         "util",
                         "tests",
+                        "_config",
                         "_typing.py",
                         "io",
                         "plotting",
@@ -202,6 +217,15 @@ def checkout(x, folder, project):
                         "_testing.py",
                     )
                 ):
+                    continue
+                if x["case"] in (
+                    "pandas/61",
+                    "pandas/56",
+                    "pandas/69",
+                    "pandas/48",
+                    "pandas/143",
+                    "pandas/11",
+                ) and parts[1] not in ("tests", "core", "io", "plotting", "tseries"):
                     continue
                 if rel.suffix != ".py" and "data" not in parts:
                     continue
@@ -253,6 +277,7 @@ def execute(folder, tests):
         "--name",
         name,
         "--network=none",
+        *(["--add-host=httpbin.org:127.0.0.1"] if extra == ":/opt/httpie" else []),
         "--cap-drop=ALL",
         "--security-opt=no-new-privileges",
         "--read-only",
@@ -299,6 +324,10 @@ def execute(folder, tests):
     results = re.findall(
         r"^(\S+\.py::.+?) (PASSED|FAILED|SKIPPED|ERROR|XFAIL|XPASS)\b", log, re.M
     )
+    # A failure can also trigger a teardown error for the same pytest ID.
+    failed = {k for k, v in results if v == "FAILED"}
+    if proc.returncode == 1:
+        results = [(k, v) for k, v in results if v != "ERROR" or k not in failed]
     ids = sorted(k for k, v in results)
     states = {v for k, v in results}
     status = "blocked"
@@ -354,7 +383,13 @@ def trial(x, manifest, rows):
             return result | dict(status="control_blocked")
         seen = set()
         first = next(line for line in old.splitlines() if line.strip())
-        for model, field, value in candidates(key, rows):
+
+        def mutations():
+            test = extract(x, ROOT)["test"]
+            for candidate in propose(src, start, old, test, base["tail"]):
+                yield "static", "mutation", candidate
+
+        for model, field, value in chain(candidates(key, rows), mutations()):
             if not value.strip() or value in seen:
                 continue
             seen.add(value)
@@ -374,6 +409,7 @@ def trial(x, manifest, rows):
 
 
 def main(which):
+    TEST_CACHE.mkdir(exist_ok=True, parents=True)
     Path("reports/archive").mkdir(exist_ok=True)
     manifest = {
         r["case"]: r for r in json.loads(Path("bench/manifest.json").read_text())

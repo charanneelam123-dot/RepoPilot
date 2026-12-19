@@ -46,6 +46,12 @@ def main(tasks, history, out):
         r["case"]: r
         for r in map(json.loads, history.read_text(encoding="utf8").splitlines())
     }
+    if out.exists():
+        records = list(map(json.loads, out.read_text(encoding="utf8").splitlines()))
+        if len({r["case"] for r in records}) != len(records) or any(
+            r["case"] not in previous or r["model"] != MODEL for r in records
+        ):
+            raise ValueError("Invalid resume trace")
     done = (
         {
             r["case"]
@@ -67,17 +73,25 @@ def main(tasks, history, out):
             for m in client.get("/api/tags").json()["models"]
             if m["name"] == MODEL
         )
+        if done and any(r["digest"] != digest for r in records):
+            raise ValueError("Model changed on resume")
         for key, row in previous.items():
             if key in done or row["status"] != "unresolved":
                 continue
             t = inputs[key]
             attempts = row["attempts"]
-            old = {seen[key, a["model"]][a["field"]].strip() for a in attempts}
+
+            def prior(a):
+                if "prediction" in a:
+                    return a["prediction"]
+                return seen[key, a["model"]][a["field"]]
+
+            old = {prior(a).strip() for a in attempts}
             failed = next(
                 (r for r in attempts if r["status"] == "fail"),
                 attempts[0] if attempts else None,
             )
-            last = seen[key, failed["model"]][failed["field"]] if failed else ""
+            last = prior(failed) if failed else ""
             info = failed.get("tail", "") if failed else "No valid patch"
             message = prompt(t, row["base"]["tail"], last, info)
             trace = []
@@ -140,4 +154,6 @@ def main(tasks, history, out):
 
 
 if __name__ == "__main__":
-    main(*map(Path, sys.argv[1:]))
+    if len(sys.argv) == 5:
+        MODEL = {"7b": "qwen2.5-coder:7b", "14b": "qwen2.5-coder:14b"}[sys.argv[4]]
+    main(*map(Path, sys.argv[1:4]))

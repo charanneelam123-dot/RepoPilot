@@ -1,0 +1,72 @@
+"""Publish only case IDs, test IDs and the evidence needed to audit the trial."""
+
+from pathlib import Path
+from collections import Counter
+import json
+import sys
+from .history import group
+
+
+def summarize(streams):
+    expected = {r["case"] for r in json.loads(Path("bench/manifest.json").read_text())}
+    records = {}
+    runs={stream.stem.split("-")[-1] for stream in streams}
+    if len(runs)!=1 or not next(iter(runs)).isdigit():
+        raise ValueError("Require one consistent workflow run")
+    for stream in streams:
+        for line in stream.read_text(encoding="utf8").splitlines():
+            r = json.loads(line)
+            key = r["case"]
+            if (
+                key in records
+                or key not in expected
+                or not stream.name.startswith(
+                    "history-" + group(key.split("/")[0]) + "-"
+                )
+            ):
+                raise ValueError(key)
+            status = r["status"]
+            attempts = r.get("attempts", [])
+            base = r.get("base", {})
+            control = r.get("control", {})
+            if status in ("verified", "unresolved"):
+                if not (
+                    base.get("status") == "fail"
+                    and control.get("status") == "pass"
+                    and base["ids"]
+                    and base["ids"] == control["ids"]
+                ):
+                    raise ValueError("Missing positive and negative controls " + key)
+                wins = [
+                    a
+                    for a in attempts
+                    if a["status"] == "pass" and a["ids"] == base["ids"]
+                ]
+                if bool(wins) != (status == "verified") or (
+                    wins and wins != attempts[-1:]
+                ):
+                    raise ValueError("Incorrect verdict " + key)
+            records[key] = dict(
+                status=status,
+                selectors=r.get("tests", []),
+                baseline=base.get("status"),
+                maintainer=control.get("status"),
+                tests=base.get("ids", []),
+                attempts=[
+                    {k: a[k] for k in ("model", "field", "status", "ids")}
+                    for a in attempts
+                ],
+            )
+    if len(records) != 105 or set(records) != expected:
+        raise ValueError("Incomplete set of 105 cases")
+    return dict(
+        run=next(iter(runs)),counts=dict(Counter(x["status"] for x in records.values())), cases=records
+    )
+
+
+if __name__ == "__main__":
+    data = summarize([Path(p) for p in sys.argv[1:]])
+    print(data["counts"])
+    Path("docs/assets/trials.json").write_text(
+        json.dumps(data, indent=2), encoding="utf8"
+    )
