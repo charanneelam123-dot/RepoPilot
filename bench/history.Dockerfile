@@ -8,6 +8,6 @@ else pip install --no-cache-dir "tornado==6.1" "twisted==22.10.0" "scrapy==2.6.3
     pip install --no-deps -t /opt/httpie requests==2.0.0 && pip install -t /opt/oldpytest pytest-mock==1.10.4 pytest==3.10.1 "attrs<22" "pluggy==0.13.1" && \
     pip install -t /opt/legacy pydantic==0.26 starlette==0.12.0 && \
     pip install -t /opt/forms pydantic==1.5.1 starlette==0.12.9 && \
-    pip install -t /opt/sanic requests-async==0.2.4 "websockets==8.1" httptools==0.5.0 aiofiles==0.8.0; fi
+    pip install -t /opt/sanic https://codeload.github.com/encode/requests-async/tar.gz/23c21e05721d1bc6fbd270727782a495ae4ca228 httpcore==0.3.0 requests==2.23.0 multidict==4.7.6 "websockets==8.1" httptools==0.5.0 aiofiles==0.8.0; fi
 WORKDIR /tmp
 USER 65534:65534

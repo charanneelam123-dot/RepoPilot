@@ -324,7 +324,7 @@ def execute(folder, tests):
         "HOME=/tmp",
         "-e",
         "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1"
-        if extra in (":/opt/oldpytest", ":/opt/httpie")
+        if extra in (":/opt/oldpytest", ":/opt/httpie", ":/opt/sanic")
         else "PYTEST_ADDOPTS=",
         "-e",
         "PYTHONPATH=/tmp/work/lib:/tmp/work:/tmp/work/test:/tmp/work/src" + extra,

@@ -21,3 +21,11 @@ def test_preserve_mapping_order():
     src = "try:\n    i = data.get_loc(k)\nexcept KeyError:\n    raise"
     proposals = list(variants(src, src, 0, "", "unexpected slice"))
     assert any("isinstance(i, slice)" in p for p in proposals)
+
+
+def test_guard_transfer():
+    old = "width = self.width(data)"
+    src = "if self.fixed:\n    width = self.size\nelse:\n    " + old + "\n" + old
+    assert list(variants(old, src, src.rindex(old), "", "")) == [
+        src[: src.rindex(old) - 1]
+    ]

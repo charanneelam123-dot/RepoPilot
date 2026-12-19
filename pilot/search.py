@@ -148,3 +148,39 @@ def variants(code, source, start, test, failure):
         expr = code[7:]
         for arg in re.findall(r"\((\w+),", expr):
             yield f"result, counts = {expr}\nif hasattr({arg}, 'dtype'):\n    result = result.astype({arg}.dtype)\nreturn result, counts"
+
+    # Transfer a guard from an identical assignment elsewhere in the same module.
+    if len(code.splitlines()) == 1 and "=" in code:
+        pattern = (
+            r"(?m)^([ \t]*)if ([^\n]+):\n\1    ([^\n]+)\n\1else:\n\1    "
+            + re.escape(code)
+            + r"$"
+        )
+        for m in re.finditer(pattern, source):
+            if m[3].split("=")[0].strip() == code.split("=")[0].strip():
+                yield f"if {m[2]}:\n    {m[3]}\nelse:\n    {code}"
+    # Reuse an existing scalar validator when the test requests label semantics.
+    m = re.match(r"for (\w+), (\w+) in zip\(([\w.]+), (\w+)\):", code)
+    if m and "TypeError" in test and "label indexing" in test:
+        for method, kind in sorted(
+            set(
+                re.findall(
+                    r'\.(\w*convert_scalar_indexer)\(\w+, kind="(\w+)"\)', source
+                )
+            )
+        ):
+            if "." + kind + "[" in test:
+                axis, value, axes, keys = m.groups()
+                yield f"return tuple({axis}.{method}({value}, kind='{kind}') for {axis}, {value} in zip({axes}, {keys}))"
+    if "get_loc" in code and "slice" in failure:
+        for m in re.finditer(r"(\w+) = (\w+)\.get_loc\((\w+)\)", code):
+            idx, level, key = m.groups()
+            yield code.replace(m[0], f"{idx} = list({level}).index({key})").replace(
+                "except KeyError", "except ValueError"
+            )
+    if ".compile(" in code and r"\s*--?" in code:
+        for boundary in (r"\s+", r"(?<!\S)"):
+            for separator in (r"(?:\s+|=|$)", r"(?:=|\s*|$)"):
+                yield code.replace(r"\s*--?", boundary + "--?").replace(
+                    r"(?:\s*|=|$)", separator
+                )
