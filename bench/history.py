@@ -156,6 +156,34 @@ def checkout(x, folder, project):
         (dest.parent / "package.tar").unlink()
         if project == "matplotlib":
             (dest / "tests" / "baseline_images").mkdir(exist_ok=True)
+    if project == "pandas" and x["case"] in {
+        "pandas/" + str(n)
+        for n in (106, 61, 116, 126, 144, 56, 150, 143, 76, 135, 11, 69, 140, 48, 152)
+    }:
+        archive = folder.parent / "pandas.tar.gz"
+        archive.write_bytes(
+            download(f"https://codeload.github.com/{repo}/tar.gz/{x['fix']}")
+        )
+        with tarfile.open(archive) as tar:
+            for member in tar:
+                parts = Path(member.name).parts[1:]
+                if (
+                    not member.isfile()
+                    or not parts
+                    or parts[0] != "pandas"
+                    or ".." in parts
+                    or member.size > 8000000
+                ):
+                    continue
+                rel = Path(*parts)
+                if rel.as_posix() == x["file"] or rel.name == "_version.py":
+                    continue
+                if rel.suffix != ".py" and "data" not in parts:
+                    continue
+                dest = folder / rel
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                with tar.extractfile(member) as src, dest.open("wb") as out:
+                    shutil.copyfileobj(src, out)
     if project == "black" and not (folder / "_black_version.py").exists():
         (folder / "_black_version.py").write_text("version = '0+" + x["base"][:8] + "'")
     if project == "cookiecutter" and x["case"] == "cookiecutter/1":
@@ -222,6 +250,11 @@ def execute(folder, tests):
         "SETUPTOOLS_USE_DISTUTILS=stdlib",
         "-e",
         "MPLBACKEND=Agg",
+        *(
+            ["-e", "LC_ALL=C", "-e", "PYTHONUTF8=0", "-e", "PYTHONCOERCECLOCALE=0"]
+            if (folder / "cookiecutter").exists()
+            else []
+        ),
         "history",
         "python",
         "-I",
