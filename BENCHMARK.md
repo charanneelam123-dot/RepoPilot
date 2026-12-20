@@ -1,5 +1,11 @@
 # How often does a small model recover a maintainer's fix?
 
+## New 105-case holdout
+
+The [frozen run](https://github.com/charanneelam123-dot/RepoPilot/actions/runs/50574850073) verified 80 of 105 cases (76.2%) across eleven projects. Of 85 reproducible cases, 78 passed on the first round and two more on retry. Five remained unresolved. Nineteen failed the baseline requirement and one failed the maintainer control. All remain in the denominator. [Case report](docs/assets/holdout.json) and [fixed manifest](bench/holdout.json).
+
+The cases were selected before inference by deterministic ordering from projects supported by the core container, excluding the previous 105 IDs. Model training exposure is unknown. A local controller used model-only search, GitHub Docker results and up to three rounds. Quota interruptions required restarting the controller. Later environment changes are separate follow-ups.
+
 ## Repository discovery
 
 [First replay](https://github.com/charanneelam123-dot/RepoPilot/actions/runs/50494081322) and [final replay](https://github.com/charanneelam123-dot/RepoPilot/actions/runs/50570549988) on 105 selected BugsInPy cases across 17 projects. [Case evidence](docs/assets/repository.json) includes selected paths and test IDs.
