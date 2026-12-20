@@ -5,7 +5,7 @@ import re
 import tempfile
 import sys
 from pathlib import Path
-from .history import ROOT, targets, checkout, execute
+from .history import ROOT, targets, checkout, execute, download
 from .file_model import digest
 from .repo_trial import verify
 
@@ -78,10 +78,29 @@ def trial(x, rows):
     }.get(x["case"])
     if x["case"] in ("scrapy/13", "tornado/3"):
         tests = [x["test"] + "::" + name.split("::")[-1] for name in tests]
+    if x["test"].endswith("/__init__.py"):
+        tests = [t.replace("/__init__.py::", "/test_package_entry.py::") for t in tests]
     with tempfile.TemporaryDirectory() as tmp:
         folder = Path(tmp) / "work"
         folder.mkdir()
         checkout(x, folder, x["case"].split("/")[0])
+
+        if x["test"].endswith("/__init__.py"):
+            original = folder / x["test"]
+            original.with_name("test_package_entry.py").write_bytes(
+                original.read_bytes()
+            )
+        fixtures = {
+            "scrapy/11": "tests/sample_data/compressed/unexpected-eof.gz",
+            "black/2": "tests/data/fmtonoff4.py",
+            "black/5": "tests/data/function_trailing_comma.py",
+        }
+        asset = fixtures.get(x["case"])
+        if asset:
+            repo = x["repo"].removeprefix("https://github.com/").rstrip("/")
+            (folder / asset).write_bytes(
+                download(f"https://raw.githubusercontent.com/{repo}/{x['fix']}/{asset}")
+            )
 
         def run():
             return execute(folder, tests, environment)
@@ -91,6 +110,11 @@ def trial(x, rows):
             fixed = Path(tmp2) / "work"
             fixed.mkdir()
             checkout(dict(x, base=x["fix"]), fixed, x["case"].split("/")[0])
+            if x["test"].endswith("/__init__.py"):
+                original = fixed / x["test"]
+                original.with_name("test_package_entry.py").write_bytes(
+                    original.read_bytes()
+                )
             result["control"] = execute(fixed, tests, environment)
         if result["base"]["status"] != "fail":
             return result | dict(status="baseline_blocked")
