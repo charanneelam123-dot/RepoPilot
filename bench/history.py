@@ -338,7 +338,7 @@ def execute(folder, tests, environment=None):
         "MPLBACKEND=Agg",
         *(
             ["-e", "LC_ALL=C", "-e", "PYTHONUTF8=0", "-e", "PYTHONCOERCECLOCALE=0"]
-            if (folder / "cookiecutter").exists()
+            if (folder / "cookiecutter").exists() or (folder / "pysnooper").exists()
             else []
         ),
         "history",

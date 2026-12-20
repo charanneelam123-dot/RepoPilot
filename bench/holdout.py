@@ -75,6 +75,7 @@ def trial(x, rows):
         "fastapi/16": "fa18",
         "sanic/1": "sanic11",
         "scrapy/24": "tw20",
+        "scrapy/36": "reactor",
         "scrapy/6": "tw20",
         "scrapy/13": "tw20",
     }.get(x["case"])
@@ -106,6 +107,14 @@ def trial(x, rows):
             repo = x["repo"].removeprefix("https://github.com/").rstrip("/")
             (folder / asset).write_bytes(
                 download(f"https://raw.githubusercontent.com/{repo}/{x['fix']}/{asset}")
+            )
+
+        if asset and asset.endswith(".gz"):
+            expected = asset[:-3] + "-output.txt"
+            (folder / expected).write_bytes(
+                download(
+                    f"https://raw.githubusercontent.com/{repo}/{x['fix']}/{expected}"
+                )
             )
 
         def run():
