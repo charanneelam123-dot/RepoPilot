@@ -290,7 +290,7 @@ def checkout(x, folder, project):
         )
 
 
-def execute(folder, tests):
+def execute(folder, tests, environment=None):
     extra = ""
     if (folder / "thefuck").exists():
         extra = ":/opt/oldpytest"
@@ -300,6 +300,8 @@ def execute(folder, tests):
         extra = ":/opt/httpie"
     if (folder / "sanic").exists():
         extra = ":/opt/sanic"
+    if environment:
+        extra = ":/opt/" + environment
     name = "trial-" + uuid.uuid4().hex
     cmd = [
         "docker",

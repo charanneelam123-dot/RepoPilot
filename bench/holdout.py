@@ -65,20 +65,33 @@ def select():
 
 def trial(x, rows):
     tests = x["tests"]
+    environment = {
+        "fastapi/1": "fa13",
+        "fastapi/2": "fa13",
+        "fastapi/8": "fa32",
+        "fastapi/9": "fa30",
+        "fastapi/10": "fa30",
+        "fastapi/11": "fa30",
+        "fastapi/16": "fa18",
+        "sanic/1": "sanic11",
+        "scrapy/24": "tw20",
+    }.get(x["case"])
+    if x["case"] in ("scrapy/13", "tornado/3"):
+        tests = [x["test"] + "::" + name.split("::")[-1] for name in tests]
     with tempfile.TemporaryDirectory() as tmp:
         folder = Path(tmp) / "work"
         folder.mkdir()
         checkout(x, folder, x["case"].split("/")[0])
 
         def run():
-            return execute(folder, tests)
+            return execute(folder, tests, environment)
 
         result = dict(case=x["case"], tests=tests, base=run(), attempts=[])
         with tempfile.TemporaryDirectory() as tmp2:
             fixed = Path(tmp2) / "work"
             fixed.mkdir()
             checkout(dict(x, base=x["fix"]), fixed, x["case"].split("/")[0])
-            result["control"] = execute(fixed, tests)
+            result["control"] = execute(fixed, tests, environment)
         if result["base"]["status"] != "fail":
             return result | dict(status="baseline_blocked")
         if (
