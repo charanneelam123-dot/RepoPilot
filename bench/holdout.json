@@ -1,0 +1,1191 @@
+[
+  {
+    "case": "scrapy/23",
+    "repo": "https://github.com/scrapy/scrapy",
+    "base": "c9e046d11dc63fbdc40effce4e6d15bcecd44593",
+    "fix": "f042ad0f39594d59a1a2032e6294ff1890638138",
+    "test": "tests/test_downloadermiddleware_httpproxy.py",
+    "tests": [
+      "tests/test_downloadermiddleware_httpproxy.py::TestDefaultHeadersMiddleware::test_proxy_auth",
+      "tests/test_downloadermiddleware_httpproxy.py::TestDefaultHeadersMiddleware::test_proxy_auth_empty_passwd"
+    ],
+    "file": ""
+  },
+  {
+    "case": "black/22",
+    "repo": "https://github.com/psf/black",
+    "base": "728c56c986bc5aea4d9897d3fce3159f89991b8e",
+    "fix": "c55d08d0b96c8de8bd867ca315e380d9e9d2d7ec",
+    "test": "tests/comments3.py;tests/test_black.py",
+    "tests": [
+      "tests/test_black.py::BlackTestCase::test_comments3"
+    ],
+    "file": ""
+  },
+  {
+    "case": "fastapi/11",
+    "repo": "https://github.com/tiangolo/fastapi",
+    "base": "bf229ad5d830eb5320f966d51a55e590e8d57008",
+    "fix": "06eb4219345a77d23484528c9d164eb8d2097fec",
+    "test": "tests/test_union_body.py;tests/test_union_inherited_body.py",
+    "tests": [
+      "tests/test_union_body.py::test_item_openapi_schema",
+      "tests/test_union_body.py::test_post_other_item",
+      "tests/test_union_body.py::test_post_item",
+      "tests/test_union_inherited_body.py::test_inherited_item_openapi_schema",
+      "tests/test_union_inherited_body.py::test_post_extended_item",
+      "tests/test_union_inherited_body.py::test_post_item"
+    ],
+    "file": ""
+  },
+  {
+    "case": "fastapi/9",
+    "repo": "https://github.com/tiangolo/fastapi",
+    "base": "a7a92bc63768ccee3f3afc2b73b2c581928dfe75",
+    "fix": "c5817912d2be25bb310bf9da517882f57bbe7bb5",
+    "test": "tests/test_request_body_parameters_media_type.py",
+    "tests": [
+      "tests/test_request_body_parameters_media_type.py::test_openapi_schema"
+    ],
+    "file": ""
+  },
+  {
+    "case": "black/1",
+    "repo": "https://github.com/psf/black",
+    "base": "26c9465a22c732ab1e17b0dec578fa3432e9b558",
+    "fix": "c0a7582e3d4cc8bec3b7f5a6c52b36880dcb57d7",
+    "test": "tests/test_black.py",
+    "tests": [
+      "tests/test_black.py::BlackTestCase::test_works_in_mono_process_only_environment"
+    ],
+    "file": ""
+  },
+  {
+    "case": "scrapy/17",
+    "repo": "https://github.com/scrapy/scrapy",
+    "base": "ebef6d7c6dd8922210db8a4a44f48fe27ee0cd16",
+    "fix": "65c7c05060fd2d1fc161d4904243d5e0b31e202b",
+    "test": "tests/test_utils_response.py",
+    "tests": [
+      "tests/test_utils_response.py::ResponseUtilsTest::test_response_status_message"
+    ],
+    "file": ""
+  },
+  {
+    "case": "tornado/3",
+    "repo": "https://github.com/tornadoweb/tornado",
+    "base": "940fd87fe9145d1154c8457221f86d56ea063c65",
+    "fix": "aa622e724f80e0f7fcee369f75d69d1db13d72f2",
+    "test": "tornado/test/httpclient_test.py",
+    "tests": [
+      "tornado/test.py::httpclient_test::SyncHTTPClientSubprocessTest"
+    ],
+    "file": ""
+  },
+  {
+    "case": "thefuck/30",
+    "repo": "https://github.com/nvbn/thefuck",
+    "base": "de513cacb150049e3f95434f8d6d30b7ed1e0ea7",
+    "fix": "43fead02d3a24fef71534116c5550def0f56830c",
+    "test": "tests/rules/test_fix_file.py",
+    "tests": [
+      "tests/rules/test_fix_file.py::test_not_file"
+    ],
+    "file": ""
+  },
+  {
+    "case": "fastapi/8",
+    "repo": "https://github.com/tiangolo/fastapi",
+    "base": "fdb6d43e103bcf7a7325d796e37c9435c9460e4c",
+    "fix": "dd963511d699b463b416408a0ad705b3dda0d067",
+    "test": "tests/test_custom_route_class.py",
+    "tests": [
+      "tests/test_custom_route_class.py::test_route_classes"
+    ],
+    "file": ""
+  },
+  {
+    "case": "youtube-dl/9",
+    "repo": "https://github.com/ytdl-org/youtube-dl",
+    "base": "0130afb76e5cb6f470f39f127c8d09eea3e82d0d",
+    "fix": "cf2ac6df6896dac4d23918867bb86fac1e1088d9",
+    "test": "test/test_YoutubeDL.py",
+    "tests": [
+      "test/test_YoutubeDL.py::TestFormatSelection::test_youtube_format_selection"
+    ],
+    "file": ""
+  },
+  {
+    "case": "thefuck/13",
+    "repo": "https://github.com/nvbn/thefuck",
+    "base": "2af65071d84a7d1d14a4126364d9b4c9b5241f3c",
+    "fix": "237bc579994de633fe104714156ddfa925a50b6e",
+    "test": "tests/rules/test_git_branch_exists.py",
+    "tests": [
+      "tests/rules/test_git_branch_exists.py::test_match",
+      "tests/rules/test_git_branch_exists.py::test_get_new_command"
+    ],
+    "file": ""
+  },
+  {
+    "case": "cookiecutter/4",
+    "repo": "https://github.com/cookiecutter/cookiecutter",
+    "base": "9568ab6ecd2d6836646006c59473c4a4ac0dee04",
+    "fix": "457a1a4e862aab4102b644ff1d2b2e2b5a766b3c",
+    "test": "tests/test_hooks.py",
+    "tests": [
+      "tests/test_hooks.py::TestExternalHooks::test_run_failing_hook"
+    ],
+    "file": ""
+  },
+  {
+    "case": "tqdm/9",
+    "repo": "https://github.com/tqdm/tqdm",
+    "base": "9da1d5d116aec7a23d8f6dc22d5e23ecb1c40a7c",
+    "fix": "d877c1dfb4739852105f7b967a8fceb869ac5042",
+    "test": "tqdm/tests/tests_tqdm.py",
+    "tests": [
+      "tqdm/tests/tests_tqdm.py::test_si_format",
+      "tqdm/tests/tests_tqdm.py::test_update"
+    ],
+    "file": ""
+  },
+  {
+    "case": "youtube-dl/22",
+    "repo": "https://github.com/ytdl-org/youtube-dl",
+    "base": "1bd05345ea4b91598ec04b8e0d33fd14f9e2eddc",
+    "fix": "db13c16ef8968613680e2bbc85f373c3e74faf98",
+    "test": "test/test_YoutubeDL.py",
+    "tests": [
+      "test/test_YoutubeDL.py::TestYoutubeDL::test_match_filter"
+    ],
+    "file": ""
+  },
+  {
+    "case": "black/23",
+    "repo": "https://github.com/psf/black",
+    "base": "8de552eb4f0fbf1ad84812cde71489cc00d3ed1f",
+    "fix": "6316e293ac30a2837ec20eba289fd28a2a18cf89",
+    "test": "tests/python2.py;tests/test_black.py",
+    "tests": [
+      "tests/test_black.py::BlackTestCase::test_python2"
+    ],
+    "file": ""
+  },
+  {
+    "case": "youtube-dl/25",
+    "repo": "https://github.com/ytdl-org/youtube-dl",
+    "base": "9e5751b9fe72f7425e4cb3f22a56b6a95b59e41d",
+    "fix": "e4659b45474acb563db0ab4284abdfc80837307e",
+    "test": "test/test_utils.py",
+    "tests": [
+      "test/test_utils.py::TestUtil::test_js_to_json_realworld"
+    ],
+    "file": ""
+  },
+  {
+    "case": "scrapy/11",
+    "repo": "https://github.com/scrapy/scrapy",
+    "base": "241bd00e76df142a24699819f8496bdec8f5c83a",
+    "fix": "9de6f1ca757b7f200d15e94840c9d431cf202276",
+    "test": "tests/test_utils_gz.py",
+    "tests": [
+      "tests/test_utils_gz.py::GunzipTest::test_gunzip_illegal_eof"
+    ],
+    "file": ""
+  },
+  {
+    "case": "scrapy/5",
+    "repo": "https://github.com/scrapy/scrapy",
+    "base": "426da0ed07637e7efbcfb0fe49546e187d5d7f67",
+    "fix": "acd2b8d43b5ebec7ffd364b6f335427041a0b98d",
+    "test": "tests/test_http_response.py",
+    "tests": [
+      "tests/test_http_response.py::BaseResponseTest::test_follow_None_url"
+    ],
+    "file": ""
+  },
+  {
+    "case": "thefuck/24",
+    "repo": "https://github.com/nvbn/thefuck",
+    "base": "12394ca8423a438915fed996383b44471fc1139d",
+    "fix": "5d74344994da89ed01afd448f1c9d86b85e85351",
+    "test": "tests/test_types.py",
+    "tests": [
+      "tests/test_types.py::TestCorrectedCommand::test_equality",
+      "tests/test_types.py::TestCorrectedCommand::test_hashable"
+    ],
+    "file": ""
+  },
+  {
+    "case": "youtube-dl/23",
+    "repo": "https://github.com/ytdl-org/youtube-dl",
+    "base": "a22b2fd19bd8c08d50f884d1903486d4f00f76ec",
+    "fix": "b3ee552e4b918fb720111b23147e24fa5475a74b",
+    "test": "test/test_utils.py",
+    "tests": [
+      "test/test_utils.py::TestUtil::test_js_to_json_edgecases"
+    ],
+    "file": ""
+  },
+  {
+    "case": "black/17",
+    "repo": "https://github.com/psf/black",
+    "base": "bbc09a4f013f2a584f143f3f5e3f76f6082367d4",
+    "fix": "7fc6ce990669464f5172b63fafa3724f5f308be3",
+    "test": "tests/test_black.py",
+    "tests": [
+      "tests/test_black.py::BlackTestCase::test_empty"
+    ],
+    "file": ""
+  },
+  {
+    "case": "scrapy/27",
+    "repo": "https://github.com/scrapy/scrapy",
+    "base": "280eab241680c93a763a3ef3a9ccd0c257259ca0",
+    "fix": "d164398a27736f75286cc435eca69b06ff7c1c06",
+    "test": "tests/test_downloadermiddleware_redirect.py",
+    "tests": [
+      "tests/test_downloadermiddleware_redirect.py::RedirectMiddlewareTest::test_request_meta_handling"
+    ],
+    "file": ""
+  },
+  {
+    "case": "scrapy/12",
+    "repo": "https://github.com/scrapy/scrapy",
+    "base": "34e7dadf38ba1796094c0c76e92ea8d9837681cc",
+    "fix": "2c9a38d1f54a12c33d7c9a19e021c840c4a32dee",
+    "test": "tests/test_selector.py",
+    "tests": [
+      "tests/test_selector.py::SelectorTestCase::test_selector_bad_args"
+    ],
+    "file": ""
+  },
+  {
+    "case": "luigi/5",
+    "repo": "https://github.com/spotify/luigi",
+    "base": "45b5711d1900184ccd66c65216d28c0d69d10d4a",
+    "fix": "1fbec18ceb7c5de352e6d1df12960c61f09e67c2",
+    "test": "test/util_test.py",
+    "tests": [
+      "test/util_test.py::BasicsTest::test_inherits_has_effect_MRO",
+      "test/util_test.py::BasicsTest::test_requires_has_effect_MRO"
+    ],
+    "file": ""
+  },
+  {
+    "case": "youtube-dl/19",
+    "repo": "https://github.com/ytdl-org/youtube-dl",
+    "base": "9a0942ad55bba714d6eaeb9ee4f66a138ec85e17",
+    "fix": "15da37c7dc8cf14ba5ce880aa1805fceaa71fc44",
+    "test": "test/test_YoutubeDL.py",
+    "tests": [
+      "test/test_YoutubeDL.py::TestYoutubeDL::test_prepare_filename"
+    ],
+    "file": ""
+  },
+  {
+    "case": "scrapy/13",
+    "repo": "https://github.com/scrapy/scrapy",
+    "base": "fa78849e335994a1617ed63221a70940c21cca20",
+    "fix": "414857a593ad5b82fa21d6344928f43f93dc9f14",
+    "test": "tests/test_pipeline_images.py",
+    "tests": [
+      "tests.py::test_pipeline_images::ImagesPipelineTestCaseCustomSettings"
+    ],
+    "file": ""
+  },
+  {
+    "case": "luigi/4",
+    "repo": "https://github.com/spotify/luigi",
+    "base": "ffa51b50103a3adaf3c4d0569fdb037a7ba01e8e",
+    "fix": "8501e5dbb8d3040453a89bb0d3562526086d51e5",
+    "test": "test/contrib/redshift_test.py",
+    "tests": [
+      "test/contrib/redshift_test.py::TestS3CopyToTable::test_s3_copy_with_nonetype_columns"
+    ],
+    "file": ""
+  },
+  {
+    "case": "youtube-dl/43",
+    "repo": "https://github.com/ytdl-org/youtube-dl",
+    "base": "cecaaf3f58ad9f544dbb79af1e565d9353fa2b2d",
+    "fix": "d6c7a367e88096bb17e323954002c084477fe908",
+    "test": "test/test_utils.py",
+    "tests": [
+      "test/test_utils.py::TestUtil::test_url_basename"
+    ],
+    "file": ""
+  },
+  {
+    "case": "black/21",
+    "repo": "https://github.com/psf/black",
+    "base": "c071af761e1550c6e4ebab8e5af747d2d8fdd48e",
+    "fix": "8e7848c63efe36f09e4651bece8c0efc34a1c3e1",
+    "test": "tests/test_black.py",
+    "tests": [
+      "tests/test_black.py::BlackTestCase::test_expression_ff"
+    ],
+    "file": ""
+  },
+  {
+    "case": "scrapy/26",
+    "repo": "https://github.com/scrapy/scrapy",
+    "base": "f249b309ab779b5ab518f54f309d7a4ac6661ec7",
+    "fix": "03f1720afb4a437314659a306286f440df664a0b",
+    "test": "tests/test_settings/__init__.py",
+    "tests": [
+      "tests/test_settings/__init__.py::BaseSettingsTest::test_getcomposite"
+    ],
+    "file": ""
+  },
+  {
+    "case": "luigi/2",
+    "repo": "https://github.com/spotify/luigi",
+    "base": "baa54c9f4f809692d62d4c3e4497161717c76550",
+    "fix": "24e85945ae39e5975491527e00c3f0f64b42ea6e",
+    "test": "test/contrib/beam_dataflow_test.py",
+    "tests": [
+      "test/contrib/beam_dataflow_test.py::BeamDataflowTest::test_get_target_path"
+    ],
+    "file": ""
+  },
+  {
+    "case": "youtube-dl/40",
+    "repo": "https://github.com/ytdl-org/youtube-dl",
+    "base": "6a7a38967976ea0d0b911c2965aaa74bed2976d7",
+    "fix": "b53466e1680db3d710415329674c887d38af46c5",
+    "test": "test/test_utils.py",
+    "tests": [
+      "test/test_utils.py::TestUtil::test_struct_unpack"
+    ],
+    "file": ""
+  },
+  {
+    "case": "tornado/4",
+    "repo": "https://github.com/tornadoweb/tornado",
+    "base": "a8420fc681c5423d072978f00eab4d0645057d16",
+    "fix": "db529031a1e1a6e951826aba0b7d0b18f05cd4c7",
+    "test": "tornado/test/web_test.py",
+    "tests": [
+      "tornado/test/web_test.py::StaticFileTest::test_static_with_range_neg_past_start",
+      "tornado/test/web_test.py::StaticFileTest::test_static_unsatisfiable_range_end_less_than_start"
+    ],
+    "file": ""
+  },
+  {
+    "case": "youtube-dl/38",
+    "repo": "https://github.com/ytdl-org/youtube-dl",
+    "base": "94eae04c94a43847e8ce7c9bf3d88dd029ef62f6",
+    "fix": "b74fa8cd2c9deb412ac277c6cc44847c3839b844",
+    "test": "test/test_utils.py",
+    "tests": [
+      "test/test_utils.py::TestUtil::test_urlencode_postdata"
+    ],
+    "file": ""
+  },
+  {
+    "case": "scrapy/24",
+    "repo": "https://github.com/scrapy/scrapy",
+    "base": "98c060d0b2cc76934e16abc03a033f21850fd565",
+    "fix": "0f527849f2e8eddaf5d756b061699f2eca522a18",
+    "test": "tests/test_downloader_handlers.py",
+    "tests": [
+      "tests/test_downloader_handlers.py::HttpProxyTestCase::test_download_with_proxy_https_timeout"
+    ],
+    "file": ""
+  },
+  {
+    "case": "luigi/10",
+    "repo": "https://github.com/spotify/luigi",
+    "base": "f538d1b3d473d542a19d508e5f7e0809b1dfe5ef",
+    "fix": "3c55acd2cd5cf9c6c760bec5bb3159e0bc48a614",
+    "test": "test/scheduler_test.py",
+    "tests": [
+      "test/scheduler_test.py::SchedulerWorkerTest::test_get_pending_tasks_with_many_done_tasks"
+    ],
+    "file": ""
+  },
+  {
+    "case": "sanic/1",
+    "repo": "https://github.com/huge-success/sanic",
+    "base": "e7001b00747b659f7042b0534802b936ee8a53e0",
+    "fix": "44973125c15304b4262c51c78b5a86bd1daafa86",
+    "test": "tests/test_blueprints.py",
+    "tests": [
+      "tests/test_blueprints.py::test_bp_middleware_order"
+    ],
+    "file": ""
+  },
+  {
+    "case": "thefuck/10",
+    "repo": "https://github.com/nvbn/thefuck",
+    "base": "8bd6c5da67e55c64257345efa4e3cc454c42475c",
+    "fix": "0c84eefa55fc1b4bc4940b41d74568884344e35c",
+    "test": "tests/rules/test_man.py",
+    "tests": [
+      "tests/rules/test_man.py::test_get_new_command"
+    ],
+    "file": ""
+  },
+  {
+    "case": "youtube-dl/31",
+    "repo": "https://github.com/ytdl-org/youtube-dl",
+    "base": "ab07963b5cc79812c6fb7e4f9e363533d8123830",
+    "fix": "e8df5cee12378acd708b6686130a73c5edc06f0e",
+    "test": "test/test_utils.py",
+    "tests": [
+      "test/test_utils.py::TestUtil::test_parse_duration"
+    ],
+    "file": ""
+  },
+  {
+    "case": "thefuck/8",
+    "repo": "https://github.com/nvbn/thefuck",
+    "base": "449cb9a00693c8b4d97d5fda8d732cf0978e117e",
+    "fix": "be48f027847161f907def8987706041c65a1fd58",
+    "test": "tests/rules/test_dnf_no_such_command.py",
+    "tests": [
+      "tests/rules/test_dnf_no_such_command.py::test_get_new_command",
+      "tests/rules/test_dnf_no_such_command.py::test_get_operations"
+    ],
+    "file": ""
+  },
+  {
+    "case": "PySnooper/1",
+    "repo": "https://github.com/cool-RR/PySnooper",
+    "base": "e21a31162f4c54be693d8ca8260e42393b39abd3",
+    "fix": "56f22f8ffe1c6b2be4d2cf3ad1987fdb66113da2",
+    "test": "tests/test_chinese.py",
+    "tests": [
+      "tests/test_chinese.py::test_chinese"
+    ],
+    "file": ""
+  },
+  {
+    "case": "scrapy/28",
+    "repo": "https://github.com/scrapy/scrapy",
+    "base": "e2f31f3018c0037f65982209c22f93b80a5d6e7b",
+    "fix": "457b97c13ccf9a84f3dc7800c180cf059822c09a",
+    "test": "tests/test_dupefilters.py",
+    "tests": [
+      "tests/test_dupefilters.py::RFPDupeFilterTest::test_dupefilter_path"
+    ],
+    "file": ""
+  },
+  {
+    "case": "youtube-dl/41",
+    "repo": "https://github.com/ytdl-org/youtube-dl",
+    "base": "81c2f20b5386d89a62dc27293654d75b77f47473",
+    "fix": "026fcc04956f2077a50cd4b4e9b87f45d2bcddea",
+    "test": "test/test_utils.py",
+    "tests": [
+      "test/test_utils.py::TestUtil::test_unified_dates"
+    ],
+    "file": ""
+  },
+  {
+    "case": "scrapy/15",
+    "repo": "https://github.com/scrapy/scrapy",
+    "base": "b7925e42202d79d2ba9d00b6aded3a451c92fe81",
+    "fix": "1aec5200bc81493623f2a4e077b4e80e104e47d5",
+    "test": "tests/test_utils_url.py",
+    "tests": [
+      "tests/test_utils_url.py::CanonicalizeUrlTest::test_canonicalize_url_idna_exceptions"
+    ],
+    "file": ""
+  },
+  {
+    "case": "youtube-dl/37",
+    "repo": "https://github.com/ytdl-org/youtube-dl",
+    "base": "98b7cf1acefe398f792ca6ff4c5f84f1b7785fcb",
+    "fix": "676eb3f2dd542be3e84780b18388253382d3e465",
+    "test": "test/test_utils.py",
+    "tests": [
+      "test/test_utils.py::TestUtil::test_uppercase_escpae"
+    ],
+    "file": ""
+  },
+  {
+    "case": "youtube-dl/36",
+    "repo": "https://github.com/ytdl-org/youtube-dl",
+    "base": "173a7026d59bacfbfe7a8eea92e10ef6e89d1798",
+    "fix": "a6da7b6b9657f621a927cb4c7bc46cf7c6c27b11",
+    "test": "test/test_all_urls.py",
+    "tests": [
+      "test/test_all_urls.py::TestAllURLsMatching::test_facebook_matching"
+    ],
+    "file": ""
+  },
+  {
+    "case": "scrapy/16",
+    "repo": "https://github.com/scrapy/scrapy",
+    "base": "73a5571c6044d5aea47b4f973e325c2f3d4e25dc",
+    "fix": "68dedf54cb27847f6d035099b61aa06226549fad",
+    "test": "tests/test_utils_url.py",
+    "tests": [
+      "tests/test_utils_url.py::CanonicalizeUrlTest::test_canonicalize_url_unicode_query_string",
+      "tests/test_utils_url.py::CanonicalizeUrlTest::test_normalize_percent_encoding_in_paths",
+      "tests/test_utils_url.py::CanonicalizeUrlTest::test_normalize_percent_encoding_in_query_arguments",
+      "tests/test_utils_url.py::CanonicalizeUrlTest::test_canonicalize_idns",
+      "tests/test_utils_url.py::CanonicalizeUrlTest::test_canonicalize_urlparsed",
+      "tests/test_utils_url.py::CanonicalizeUrlTest::test_canonicalize_parse_url"
+    ],
+    "file": ""
+  },
+  {
+    "case": "tornado/10",
+    "repo": "https://github.com/tornadoweb/tornado",
+    "base": "ecd8968c5135b810cd607b5902dda2cd32122b39",
+    "fix": "5931d913b4ea250891a0b582f1f8b2901b868c79",
+    "test": "tornado/test/websocket_test.py",
+    "tests": [
+      "tornado/test/websocket_test.py::WebSocketTest::test_render_message"
+    ],
+    "file": ""
+  },
+  {
+    "case": "youtube-dl/30",
+    "repo": "https://github.com/ytdl-org/youtube-dl",
+    "base": "f5f4a27a964b41646303921104f4d6d6fd2098e4",
+    "fix": "bb8e55366289e0c129ef85abb8c1ac1cbae86a66",
+    "test": "test/test_YoutubeDL.py",
+    "tests": [
+      "test/test_YoutubeDL.py::TestFormatSelection::test_format_filtering"
+    ],
+    "file": ""
+  },
+  {
+    "case": "black/19",
+    "repo": "https://github.com/psf/black",
+    "base": "337a4199f90ca48a19cf26511e0cec330b13bd4e",
+    "fix": "29e97d1d4a7717f1bd0ca35cacf2f2ce6d815b0c",
+    "test": "tests/comments6.py;tests/test_black.py",
+    "tests": [
+      "tests/test_black.py::BlackTestCase::test_comment_in_decorator"
+    ],
+    "file": ""
+  },
+  {
+    "case": "tornado/1",
+    "repo": "https://github.com/tornadoweb/tornado",
+    "base": "6a5a0bfa370b6c0d3dbbf9589a560a98202d2baa",
+    "fix": "4677c54cc18bbfbdf0f4dadf11610fab6203fd63",
+    "test": "tornado/test/websocket_test.py",
+    "tests": [
+      "tornado/test/websocket_test.py::WebSocketTest::test_nodelay"
+    ],
+    "file": ""
+  },
+  {
+    "case": "scrapy/39",
+    "repo": "https://github.com/scrapy/scrapy",
+    "base": "692975acb40c6394424dfb728b1ffa46b3b3c55d",
+    "fix": "a1e8a8525d2312842c7e1cca8ba6e4e1a83084b7",
+    "test": "tests/test_spider.py",
+    "tests": [
+      "tests/test_spider.py::DeprecationTest::test_make_requests_from_url_deprecated"
+    ],
+    "file": ""
+  },
+  {
+    "case": "thefuck/26",
+    "repo": "https://github.com/nvbn/thefuck",
+    "base": "7cb0388ed0845545e878b29783bbf8e901a02745",
+    "fix": "feb3eee2a08f0cba4552373d728509bc90b561ab",
+    "test": "tests/rules/test_vagrant_up.py",
+    "tests": [
+      "tests/rules/test_vagrant_up.py::test_get_new_command"
+    ],
+    "file": ""
+  },
+  {
+    "case": "luigi/23",
+    "repo": "https://github.com/spotify/luigi",
+    "base": "c707253572deb795a900c3e07d21eee591a55fca",
+    "fix": "dc41727f4de88f86f4e77aa45be51eff4ee6b3be",
+    "test": "test/worker_external_task_test.py",
+    "tests": [
+      "test/worker_external_task_test.py::WorkerExternalTaskTest::test_external_dependency_completes_later"
+    ],
+    "file": ""
+  },
+  {
+    "case": "youtube-dl/34",
+    "repo": "https://github.com/ytdl-org/youtube-dl",
+    "base": "07e764439a1cdd3a3b95fbf21acc6a517c6a889e",
+    "fix": "410f3e73ab268f74a455798ee39de5caba90caea",
+    "test": "test/test_utils.py",
+    "tests": [
+      "test/test_utils.py::TestUtil::test_js_to_json"
+    ],
+    "file": ""
+  },
+  {
+    "case": "luigi/32",
+    "repo": "https://github.com/spotify/luigi",
+    "base": "7233a0cc3e34c7c14259b1fa046f66332914f410",
+    "fix": "027ac3fbcf66d5d21554c9ac6da26eee5c2e0f3d",
+    "test": "test/instance_test.py",
+    "tests": [
+      "test/instance_test.py::InstanceTest::test_unhashable_type"
+    ],
+    "file": ""
+  },
+  {
+    "case": "tornado/9",
+    "repo": "https://github.com/tornadoweb/tornado",
+    "base": "c9d2a3fa573987629ad576e991c2f3b65f4daab4",
+    "fix": "86cc31f52992fb9d11f92de6fd5496842fea2265",
+    "test": "tornado/test/httputil_test.py",
+    "tests": [
+      "tornado/test/httputil_test.py::TestUrlConcat::test_url_concat_none_params"
+    ],
+    "file": ""
+  },
+  {
+    "case": "fastapi/16",
+    "repo": "https://github.com/tiangolo/fastapi",
+    "base": "92c825be6a7362099400c9c3fe8b01ea13add3dc",
+    "fix": "9745a5d1ae86a7fefacf79bdde8e5dd2d59fa2f4",
+    "test": "tests/test_datetime_custom_encoder.py;tests/test_jsonable_encoder.py",
+    "tests": [
+      "tests/test_jsonable_encoder.py::test_encode_model_with_config"
+    ],
+    "file": ""
+  },
+  {
+    "case": "black/7",
+    "repo": "https://github.com/psf/black",
+    "base": "18119d38466652ae818436cb497f601294ed4558",
+    "fix": "de806405d2934b629d67e2a6317ad7e826765a20",
+    "test": "tests/data/tupleassign.py;tests/test_black.py",
+    "tests": [
+      "tests/test_black.py::BlackTestCase::test_tuple_assign"
+    ],
+    "file": ""
+  },
+  {
+    "case": "tqdm/1",
+    "repo": "https://github.com/tqdm/tqdm",
+    "base": "8cc777fe8401a05d07f2c97e65d15e4460feab88",
+    "fix": "c0dcf39b046d1b4ff6de14ac99ad9a1b10487512",
+    "test": "tqdm/tests/tests_contrib.py",
+    "tests": [
+      "tqdm/tests/tests_contrib.py::test_enumerate"
+    ],
+    "file": ""
+  },
+  {
+    "case": "thefuck/31",
+    "repo": "https://github.com/nvbn/thefuck",
+    "base": "66e2ec7e3f0d3f848c01d87bb3503b0ff90fc78a",
+    "fix": "1285303363bc420bd7606bd5f808e3f2b4f0e83f",
+    "test": "tests/rules/test_git_diff_staged.py",
+    "tests": [
+      "tests/rules/test_git_diff_staged.py::test_get_new_command"
+    ],
+    "file": ""
+  },
+  {
+    "case": "scrapy/14",
+    "repo": "https://github.com/scrapy/scrapy",
+    "base": "b7553d921afe356ec858bb1d2e5b1702df05ea24",
+    "fix": "d43a35735a062a4260b002cfbcd3236c77ef9399",
+    "test": "tests/test_utils_gz.py",
+    "tests": [
+      "tests/test_utils_gz.py::GunzipTest::test_is_gzipped_case_insensitive",
+      "tests/test_utils_gz.py::GunzipTest::test_is_gzipped_with_charset"
+    ],
+    "file": ""
+  },
+  {
+    "case": "thefuck/20",
+    "repo": "https://github.com/nvbn/thefuck",
+    "base": "0a6a3db65d2fc480c5b2f1135137f34c9f06b742",
+    "fix": "280751b36e715b006c631ba6c08de99ccc74f6d2",
+    "test": "tests/rules/test_dirty_unzip.py",
+    "tests": [
+      "tests/rules/test_dirty_unzip.py::test_get_new_command"
+    ],
+    "file": ""
+  },
+  {
+    "case": "fastapi/1",
+    "repo": "https://github.com/tiangolo/fastapi",
+    "base": "766157bfb4e7dfccba09ab398e8ec444d14e947c",
+    "fix": "3397d4d69a9c2d64c1219fcbf291ea5697a4abb8",
+    "test": "tests/test_jsonable_encoder.py",
+    "tests": [
+      "tests/test_jsonable_encoder.py::test_encode_model_with_default"
+    ],
+    "file": ""
+  },
+  {
+    "case": "fastapi/2",
+    "repo": "https://github.com/tiangolo/fastapi",
+    "base": "210af1fd3dc0f612a08fa02a0cb3f5adb81e5bfb",
+    "fix": "02441ff0313d5b471b662293244c53e712f1243f",
+    "test": "tests/test_ws_router.py",
+    "tests": [
+      "tests/test_ws_router.py::test_router_ws_depends_with_override"
+    ],
+    "file": ""
+  },
+  {
+    "case": "scrapy/10",
+    "repo": "https://github.com/scrapy/scrapy",
+    "base": "6cc83c041eac36e7688dbd9c4c55487a43b622e0",
+    "fix": "db408528928b2d15043593032913fe40d6eb6783",
+    "test": "tests/test_downloadermiddleware_redirect.py",
+    "tests": [
+      "tests/test_downloadermiddleware_redirect.py::RedirectMiddlewareTest::test_latin1_location",
+      "tests/test_downloadermiddleware_redirect.py::RedirectMiddlewareTest::test_utf8_location"
+    ],
+    "file": ""
+  },
+  {
+    "case": "black/18",
+    "repo": "https://github.com/psf/black",
+    "base": "dbe26161fa68632d608a440666a0960a32630902",
+    "fix": "00a302560b92951c22f0f4c8d618cf63de39bd57",
+    "test": "tests/test_black.py",
+    "tests": [
+      "tests/test_black.py::BlackTestCase::test_preserves_line_endings"
+    ],
+    "file": ""
+  },
+  {
+    "case": "black/2",
+    "repo": "https://github.com/psf/black",
+    "base": "c8ca6b2b9ff3510bee12129824cebfc2fc51e5b2",
+    "fix": "892eddacd215d685e136686b7f629ade70adca83",
+    "test": "tests/test_black.py",
+    "tests": [
+      "tests/test_black.py::BlackTestCase::test_fmtonoff4"
+    ],
+    "file": ""
+  },
+  {
+    "case": "thefuck/5",
+    "repo": "https://github.com/nvbn/thefuck",
+    "base": "7c858fadb3458be829d3d43666ccb46c3ed5b8a0",
+    "fix": "c205683a8df8a57e2db1e9816a5a7ce3255b08fc",
+    "test": "tests/rules/test_git_push.py",
+    "tests": [
+      "tests/rules/test_git_push.py::test_match_bitbucket"
+    ],
+    "file": ""
+  },
+  {
+    "case": "scrapy/33",
+    "repo": "https://github.com/scrapy/scrapy",
+    "base": "2d216771976cd7aedfb88ae97418c2d4dcc84917",
+    "fix": "6dccb3a9b320a8d0808764ac8e6e88e663e2d52c",
+    "test": "tests/test_pipeline_media.py;tests/test_utils_log.py",
+    "tests": [
+      "tests/test_pipeline_media.py::BaseMediaPipelineTestCase::test_default_item_completed",
+      "tests/test_utils_log.py::FailureToExcInfoTest::test_failure",
+      "tests/test_utils_log.py::FailureToExcInfoTest::test_non_failure"
+    ],
+    "file": ""
+  },
+  {
+    "case": "youtube-dl/5",
+    "repo": "https://github.com/ytdl-org/youtube-dl",
+    "base": "b02b960c6bba834d9e7199ac53430c7933079dc8",
+    "fix": "7dc2a74e0ac9cfa74cc9de6f586ffd5cc8bac0d9",
+    "test": "test/test_utils.py",
+    "tests": [
+      "test/test_utils.py::TestUtil::test_unified_timestamps"
+    ],
+    "file": ""
+  },
+  {
+    "case": "sanic/5",
+    "repo": "https://github.com/huge-success/sanic",
+    "base": "e3a27c2cc485d57aa1ff87d9f69098e4ab12727e",
+    "fix": "b63c06c75a54752d7f3115d3c635580db44b8399",
+    "test": "tests/test_logging.py",
+    "tests": [
+      "tests/test_logging.py::test_logging_modified_root_logger_config"
+    ],
+    "file": ""
+  },
+  {
+    "case": "scrapy/22",
+    "repo": "https://github.com/scrapy/scrapy",
+    "base": "a35aec71e96b0c0288c370afa425e8e700dca8b3",
+    "fix": "bb2cf7c0d7199fffe0aa100e5c8a51c6b4b82fc2",
+    "test": "tests/test_exporters.py",
+    "tests": [
+      "tests/test_exporters.py::XmlItemExporterTest::test_nonstring_types_item"
+    ],
+    "file": ""
+  },
+  {
+    "case": "tornado/8",
+    "repo": "https://github.com/tornadoweb/tornado",
+    "base": "34c43f4775971ab9b2b8ed43356f218add6387b2",
+    "fix": "5d4a9ab26372efd255bbb29fde55c41395ed17b1",
+    "test": "tornado/test/websocket_test.py",
+    "tests": [
+      "tornado/test/websocket_test.py::WebSocketTest::test_missing_websocket_key"
+    ],
+    "file": ""
+  },
+  {
+    "case": "thefuck/12",
+    "repo": "https://github.com/nvbn/thefuck",
+    "base": "4c2fc490f280ca3921785d8f58a37274ced35ce6",
+    "fix": "ca787a1cba3cc9b26b43919c5e60acb40ebcd919",
+    "test": "tests/rules/test_no_command.py",
+    "tests": [
+      "tests/rules/test_no_command.py::test_not_match",
+      "tests/rules/test_no_command.py::test_match"
+    ],
+    "file": ""
+  },
+  {
+    "case": "thefuck/18",
+    "repo": "https://github.com/nvbn/thefuck",
+    "base": "b65a9a0a4fd9bef394b45a1d367d29aa1e1c403e",
+    "fix": "c3b1ba763708b8faaaf55717c436c4cd4c57a7ea",
+    "test": "tests/rules/test_sudo.py",
+    "tests": [
+      "tests/rules/test_sudo.py::test_not_match"
+    ],
+    "file": ""
+  },
+  {
+    "case": "scrapy/9",
+    "repo": "https://github.com/scrapy/scrapy",
+    "base": "a9c69458ff1667cc4d20ba25bb6a0dd9a5a08ce6",
+    "fix": "ff3aec661355a82a6f77355a95e1f391fa586c2b",
+    "test": "tests/test_mail.py",
+    "tests": [
+      "tests/test_mail.py::MailSenderTest::test_send_single_values_to_and_cc"
+    ],
+    "file": ""
+  },
+  {
+    "case": "black/5",
+    "repo": "https://github.com/psf/black",
+    "base": "1bbb01b854d168d76ebe4bf78961c2152ae075d9",
+    "fix": "9394de150ebf0adc426523f46dc08e8b2b2b0b63",
+    "test": "tests/test_black.py",
+    "tests": [
+      "tests/test_black.py::BlackTestCase::test_function_trailing_comma"
+    ],
+    "file": ""
+  },
+  {
+    "case": "black/15",
+    "repo": "https://github.com/psf/black",
+    "base": "8a8c58252cc023ae250d6febd24f50a8166450d4",
+    "fix": "df2ae3bbe6c45298aabb6c04e85cb353205626f1",
+    "test": "tests/data/fmtonoff2.py;tests/test_black.py",
+    "tests": [
+      "tests/test_black.py::BlackTestCase::test_fmtonoff2"
+    ],
+    "file": ""
+  },
+  {
+    "case": "luigi/33",
+    "repo": "https://github.com/spotify/luigi",
+    "base": "a7c0662eab78fd226fd7ef6b4461d7199336cbb1",
+    "fix": "fccb631a14e1d52138d39f06004be14ca8f3337d",
+    "test": "test/parameter_test.py",
+    "tests": [
+      "test/parameter_test.py::ParameterTest::test_local_insignificant_param",
+      "test/parameter_test.py::TestRemoveGlobalParameters::test_global_significant_param",
+      "test/parameter_test.py::TestRemoveGlobalParameters::test_mixed_params",
+      "test/parameter_test.py::TestRemoveGlobalParameters::test_mixed_params_inheritence"
+    ],
+    "file": ""
+  },
+  {
+    "case": "tornado/6",
+    "repo": "https://github.com/tornadoweb/tornado",
+    "base": "fb74e4816ccfa7fc6a7abd8c8aab1f415cfc1b13",
+    "fix": "2905ee4fb3c283d40b10f609359e189c83a0dc06",
+    "test": "tornado/test/asyncio_test.py",
+    "tests": [
+      "tornado/test/asyncio_test.py::LeakTest::test_ioloop_close_leak",
+      "tornado/test/asyncio_test.py::LeakTest::test_asyncio_close_leak"
+    ],
+    "file": ""
+  },
+  {
+    "case": "youtube-dl/24",
+    "repo": "https://github.com/ytdl-org/youtube-dl",
+    "base": "2c6da7df4a4d69ec933688e3c53795fd3436a1c6",
+    "fix": "e5a088dc4be4fdcc96927a9f1b7284d4cd49c415",
+    "test": "test/test_YoutubeDL.py",
+    "tests": [
+      "test/test_YoutubeDL.py::TestYoutubeDL::test_match_filter"
+    ],
+    "file": ""
+  },
+  {
+    "case": "scrapy/30",
+    "repo": "https://github.com/scrapy/scrapy",
+    "base": "4d41cc0dc4821da07d467b368528c61ce48a0df2",
+    "fix": "3e6d6c43ac0763adf2cd92efdb4a1dc2ba165440",
+    "test": "tests/test_command_version.py",
+    "tests": [
+      "tests/test_command_version.py::VersionTest::test_output"
+    ],
+    "file": ""
+  },
+  {
+    "case": "scrapy/25",
+    "repo": "https://github.com/scrapy/scrapy",
+    "base": "57f87b95d4d705f8afdd8fb9f7551033a7d88ee2",
+    "fix": "9548691fdd47077a53f85daace091ef4af599cb9",
+    "test": "tests/test_http_request.py",
+    "tests": [
+      "tests/test_http_request.py::FormRequestTest::test_html_base_form_action"
+    ],
+    "file": ""
+  },
+  {
+    "case": "scrapy/19",
+    "repo": "https://github.com/scrapy/scrapy",
+    "base": "e328a9b9dfa4fbc79c59ed4f45f757e998301c31",
+    "fix": "1f743996ff00a7b728d59b93d0967e1eb50072f0",
+    "test": "tests/test_http_cookies.py",
+    "tests": [
+      "tests/test_http_cookies.py::WrappedRequestTest::test_get_full_url",
+      "tests/test_http_cookies.py::WrappedRequestTest::test_get_host",
+      "tests/test_http_cookies.py::WrappedRequestTest::test_get_type",
+      "tests/test_http_cookies.py::WrappedRequestTest::test_get_origin_req_host"
+    ],
+    "file": ""
+  },
+  {
+    "case": "cookiecutter/2",
+    "repo": "https://github.com/cookiecutter/cookiecutter",
+    "base": "d7e7b28811e474e14d1bed747115e47dcdd15ba3",
+    "fix": "90434ff4ea4477941444f1e83313beb414838535",
+    "test": "tests/test_hooks.py",
+    "tests": [
+      "tests/test_hooks.py::TestFindHooks::test_find_hook",
+      "tests/test_hooks.py::TestExternalHooks::test_run_hook"
+    ],
+    "file": ""
+  },
+  {
+    "case": "youtube-dl/16",
+    "repo": "https://github.com/ytdl-org/youtube-dl",
+    "base": "68d43a61b552007a718894967b869c0f1d8ff00f",
+    "fix": "3869028ffb6be6ab719e5cf1004276dfdfd1216d",
+    "test": "test/test_utils.py",
+    "tests": [
+      "test/test_utils.py::TestUtil::test_dfxp2srt"
+    ],
+    "file": ""
+  },
+  {
+    "case": "thefuck/16",
+    "repo": "https://github.com/nvbn/thefuck",
+    "base": "d92765d5df6607cb2f2fb67cee7b63f64ac7aa6b",
+    "fix": "bb5f6bb705a3b217eb682f3357ec6bbb709555c1",
+    "test": "tests/shells/test_bash.py;tests/shells/test_zsh.py",
+    "tests": [
+      "tests/shells/test_bash.py::TestBash::test_app_alias_variables_correctly_set",
+      "tests/shells/test_zsh.py::TestZsh::test_app_alias_variables_correctly_set"
+    ],
+    "file": ""
+  },
+  {
+    "case": "tornado/7",
+    "repo": "https://github.com/tornadoweb/tornado",
+    "base": "fa3409179588536f2f743d16e537f6f9827fa92f",
+    "fix": "a3b44cd701e0e82693363701bc0346b0125d2362",
+    "test": "tornado/test/ioloop_test.py",
+    "tests": [
+      "tornado/test/ioloop_test.py::TestIOLoopFutures::test_run_in_executor_native"
+    ],
+    "file": ""
+  },
+  {
+    "case": "youtube-dl/3",
+    "repo": "https://github.com/ytdl-org/youtube-dl",
+    "base": "f5469da9e6e259c1690c7ef54f1da1c19f65036f",
+    "fix": "95f3f7c20a05e7ac490e768b8470b20538ef8581",
+    "test": "test/test_utils.py",
+    "tests": [
+      "test/test_utils.py::TestUtil::test_unescape_html"
+    ],
+    "file": ""
+  },
+  {
+    "case": "fastapi/10",
+    "repo": "https://github.com/tiangolo/fastapi",
+    "base": "b77a43bcac3ec8e7edbe82543e777c60ae85c178",
+    "fix": "38495fffa560fa57a8f0e6437d8e43c36c8e5612",
+    "test": "tests/test_skip_defaults.py",
+    "tests": [
+      "tests/test_skip_defaults.py::test_return_defaults"
+    ],
+    "file": ""
+  },
+  {
+    "case": "tornado/5",
+    "repo": "https://github.com/tornadoweb/tornado",
+    "base": "2d4053daa56c609d642b214399e046671d4a593e",
+    "fix": "886643965b5cb782503d8d7b374b7a794ec2077b",
+    "test": "tornado/test/ioloop_test.py",
+    "tests": [
+      "tornado/test/ioloop_test.py::TestPeriodicCallbackMath::test_clock_backwards"
+    ],
+    "file": ""
+  },
+  {
+    "case": "thefuck/1",
+    "repo": "https://github.com/nvbn/thefuck",
+    "base": "2ced7a7f33ae0bec3ffc7a43ce95330bdf6cfcb9",
+    "fix": "444908ce1c17767ef4aaf9e0b4950497914f7f63",
+    "test": "tests/rules/test_pip_unknown_command.py",
+    "tests": [
+      "tests/rules/test_pip_unknown_command.py::test_get_new_command"
+    ],
+    "file": ""
+  },
+  {
+    "case": "black/13",
+    "repo": "https://github.com/psf/black",
+    "base": "b719d85ccc330170e40b2617307a7e3b2a0bab14",
+    "fix": "883689366ce0f0e0ddd66d81360c61abfd19b01a",
+    "test": "tests/data/python37.py;tests/test_black.py",
+    "tests": [
+      "tests/test_black.py::BlackTestCase::test_python37"
+    ],
+    "file": ""
+  },
+  {
+    "case": "tqdm/2",
+    "repo": "https://github.com/tqdm/tqdm",
+    "base": "bef86db56654d271838b145ad77f7040a73a7b4d",
+    "fix": "127af5caf19e7d29c346f5ca8a9c7ef3004b664b",
+    "test": "tqdm/tests/tests_tqdm.py",
+    "tests": [
+      "tqdm/tests/tests_tqdm.py::test_format_meter"
+    ],
+    "file": ""
+  },
+  {
+    "case": "luigi/12",
+    "repo": "https://github.com/spotify/luigi",
+    "base": "c3119757c9ad4141fb446554109fa09cbd31173c",
+    "fix": "b3e9ad57f8502a390686957b69070105fddcfd49",
+    "test": "test/hdfs_client_test.py",
+    "tests": [
+      "test/hdfs_client_test.py::HdfsClientTest::test_get_autoconfig_client_cached"
+    ],
+    "file": ""
+  },
+  {
+    "case": "luigi/9",
+    "repo": "https://github.com/spotify/luigi",
+    "base": "f7e0b7710fd8b12f27625b1efb62a8fde6e206c4",
+    "fix": "b7115974c3deadf77113686248b39567cb67e38f",
+    "test": "test/execution_summary_test.py",
+    "tests": [
+      "test/execution_summary_test.py::ExecutionSummaryTest::test_status_with_task_retry"
+    ],
+    "file": ""
+  },
+  {
+    "case": "luigi/27",
+    "repo": "https://github.com/spotify/luigi",
+    "base": "69dfec33dc7c34d551ddc71742fa9c847295b01f",
+    "fix": "fa17292ebb54c8b83db8cf0995618a2a057103a6",
+    "test": "test/parameter_test.py",
+    "tests": [
+      "test/parameter_test.py::TestParamWithDefaultFromConfig::testCommandLineWithDefault",
+      "test/parameter_test.py::TestParamWithDefaultFromConfig::testCommandLineNoDefault"
+    ],
+    "file": ""
+  },
+  {
+    "case": "scrapy/36",
+    "repo": "https://github.com/scrapy/scrapy",
+    "base": "cb8140a42a27ede87b0880372024f2f1804618b8",
+    "fix": "cf9be5344a89dd8e14f8241ec69de9c984ec1e05",
+    "test": "tests/test_utils_misc/__init__.py",
+    "tests": [
+      "tests/test_utils_misc/__init__.py::UtilsMiscTestCase::test_create_instance"
+    ],
+    "file": ""
+  },
+  {
+    "case": "youtube-dl/17",
+    "repo": "https://github.com/ytdl-org/youtube-dl",
+    "base": "4bf22f7a1014c55e3358b5a419945071b152eafc",
+    "fix": "5b232f46dcbdc805507c02edd4fd598f31d544d5",
+    "test": "test/test_utils.py",
+    "tests": [
+      "test/test_utils.py::TestUtil::test_cli_bool_option"
+    ],
+    "file": ""
+  },
+  {
+    "case": "scrapy/6",
+    "repo": "https://github.com/scrapy/scrapy",
+    "base": "8aa2e4f9976d31bbe3a0014b4f1f96ace1b87043",
+    "fix": "25f609e2a3c27ca7d7d98dbfddb2c049735935bb",
+    "test": "tests/test_pipeline_images.py",
+    "tests": [
+      "tests/test_pipeline_images.py::ImagesPipelineTestCase::test_convert_image"
+    ],
+    "file": ""
+  },
+  {
+    "case": "youtube-dl/32",
+    "repo": "https://github.com/ytdl-org/youtube-dl",
+    "base": "bf951c5e29548cfed80480389762edd29fcc8825",
+    "fix": "609a61e3e6fffce3d45e845f33ae2c5fa2d432ac",
+    "test": "test/test_utils.py",
+    "tests": [
+      "test/test_utils.py::TestUtil::test_strip_jsonp"
+    ],
+    "file": ""
+  },
+  {
+    "case": "youtube-dl/27",
+    "repo": "https://github.com/ytdl-org/youtube-dl",
+    "base": "d631d5f9f27f93767226192e4288990413fa9dbd",
+    "fix": "db2fe38b5508cbd28b89893219d9cccd41406851",
+    "test": "test/test_utils.py",
+    "tests": [
+      "test/test_utils.py::TestUtil::test_parse_dfxp_time_expr"
+    ],
+    "file": ""
+  },
+  {
+    "case": "thefuck/23",
+    "repo": "https://github.com/nvbn/thefuck",
+    "base": "4129ff2717cc6e6fa51d70cc4e6c31d56ef8e2c9",
+    "fix": "9a02e821cdc58a4aba2c0acc521fb25cacab87a5",
+    "test": "tests/test_utils.py",
+    "tests": [
+      "tests/test_utils.py::TestCache::test_when_etag_changed",
+      "tests/test_utils.py::TestCache::test_with_filled_cache",
+      "tests/test_utils.py::TestCache::test_with_blank_cache"
+    ],
+    "file": ""
+  },
+  {
+    "case": "black/12",
+    "repo": "https://github.com/psf/black",
+    "base": "8b340e210271a8108995fd479c55dbc0a34466bd",
+    "fix": "b53cb9474348e13533ccba3735191a55ef3da6c4",
+    "test": "tests/data/bracketmatch.py;tests/test_black.py",
+    "tests": [
+      "tests/test_black.py::BlackTestCase::test_bracket_match"
+    ],
+    "file": ""
+  }
+]
