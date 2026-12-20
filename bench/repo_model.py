@@ -60,6 +60,16 @@ def agent(files, task):
                 + "\n"
                 + files[active]
             )
+        reads = list(dict.fromkeys(t["read"] for t in trace if "read" in t))
+        if len(reads) > 1:
+            prompt += (
+                "\nOther files inspected. Compare, choose one to edit, include its path alongside edits. Avoid repeat reads.\n"
+                + "\n".join(
+                    p + "\n" + files[p][:130000] for p in reads[-4:] if p != active
+                )
+            )
+        if step >= 5:
+            prompt += "\nNow produce the best patch in an inspected file. Return JSON with path and edits."
         answer = infer(prompt)
         trace.append(dict(prompt=digest(prompt)))
         try:
@@ -79,6 +89,10 @@ def agent(files, task):
             else:
                 if not active:
                     raise ValueError("Read the responsible file before editing")
+                target = obj.get("path", active)
+                if target not in reads:
+                    raise ValueError("Read before editing")
+                active = target
                 edits = obj["edits"]
                 apply(files[active], edits)
                 return dict(

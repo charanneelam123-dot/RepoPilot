@@ -55,3 +55,34 @@ def test_isolation(tmp_path):
         ]
         == "unresolved"
     )
+
+
+def test_automatic_feedback(tmp_path, monkeypatch):
+    from bench import autopilot
+
+    src = tmp_path / "choice.py"
+    src.write_text("x=0")
+
+    def execute(folder, tests):
+        return dict(
+            status="pass" if src.read_text() == "x=2" else "fail",
+            ids=["test"],
+            tail="wrong value",
+        )
+
+    def agent(files, task):
+        assert files == {"choice.py": "x=0"}
+        n = len(json.loads(task)["failed"]) + 1
+        return dict(
+            path="choice.py",
+            edits=[dict(before="0", after=str(n))],
+            trace=[],
+            source_hash=digest("x=0"),
+        )
+
+    monkeypatch.setattr(autopilot, "execute", execute)
+    monkeypatch.setattr(autopilot, "agent", agent)
+    result = autopilot.repair(tmp_path, ["test"], "wrong value")
+    assert result["status"] == "verified"
+    assert len(result["attempts"]) == 2
+    assert src.read_text() == "x=0"
