@@ -10,11 +10,13 @@ Give RepoPilot a public GitHub issue URL, or a repository URL and a reproducible
 
 ## What improved on 105 BugsInPy cases
 
-**GPT-6.3 Astra passed the named regression tests on 105/105 cases without repair rules.** The [first run](https://github.com/charanneelam123-dot/RepoPilot/actions/runs/50488709561) passed 103. Two model revisions brought the [full rerun](https://github.com/charanneelam123-dot/RepoPilot/actions/runs/50489489508) to 105. The earlier Qwen evaluation passed 63 with model edits alone under a different setup.
+**105/105 named regression cases passed after repository search, without repair rules.** GPT-6.3 Astra selected the files and generated the edits. The [first run](https://github.com/charanneelam123-dot/RepoPilot/actions/runs/50494081322) passed 103. Two model revisions passed in the [full Docker replay](https://github.com/charanneelam123-dot/RepoPilot/actions/runs/50570549988).
 
-The benchmark supplies the affected file, a regression excerpt and failure output. The model locates the lines to change. This measures file-level repair on known cases. Repository-wide discovery and full project suites remain untested. The interactive demo uses a separate configuration.
+The first proposals matched the maintainer file in 102 cases. Final passing edits matched it in 103. The agent receives a regression excerpt and failure output, which can include paths. These are known single-hunk Python cases. Full suites and unseen issues remain unmeasured.
 
-[Review the edits](https://charanneelam123-dot.github.io/RepoPilot/#trialPanel) | [Method and limitations](BENCHMARK.md#file-level-model-only-trial)
+[Review the edits](https://charanneelam123-dot.github.io/RepoPilot/#trialPanel) | [Method and limits](BENCHMARK.md#repository-discovery)
+
+For a separate live loop, run `python -m bench.autopilot /path/to/public-checkout "Describe the bug" tests/test_module.py::test_name` from RepoPilot. This requires a signed-in Codex CLI and a compatible Docker image tagged `history` with the project's dependencies. Use public, non-sensitive inputs only. Selected files and logs go to the model. The command runs a baseline and up to three model repairs in a temporary copy and prints a JSON report. It leaves the checkout unchanged.
 
 ### Separate syntax-tree comparison
 

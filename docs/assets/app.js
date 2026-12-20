@@ -163,23 +163,23 @@ async function benchmark(){
 benchmark().catch(()=>set('count','Evidence file unavailable'))
 
 async function showTrials(){
- const data=await dataset('trials'),cases=Object.entries(data.cases)
+ const data=await dataset('repository'),cases=Object.entries(data.cases)
  const n=cases.length,ok=data.counts.verified||0,miss=data.counts.unresolved||0
  if(n!==105||!/^\d+$/.test(data.run))throw Error('Incomplete trial')
  set('trialScore',ok+' / '+n+' passed ('+(100*ok/n).toFixed(1)+'%) · '+miss+' unresolved · '+(n-ok-miss)+' blocked')
  el('trialRun').href='https://github.com/charanneelam123-dot/RepoPilot/actions/runs/'+data.run
  function drawTrials(){
   const list=el('trialList'),filter=el('trialFilter').value
-  set('trialSources',data.first+' passed on the first tested patch. Model retries added '+data.retries+' passes.')
+  set('trialSources',data.localized+' first proposals matched the maintainer file. '+data.first+' passed on the first tested patch. Model retries added '+data.retries+' passes.')
   list.replaceChildren()
   for(const [id,r] of cases){
    const status=['verified','unresolved'].includes(r.status)?r.status:'blocked'
    if(filter&&filter!==status)continue
    const row=node('details','')
-   const steps=r.attempts.map((a,i)=>a.model+' · Attempt '+(i+1)+' · '+a.status)
+   const steps=r.attempts.map((a,i)=>a.path+' · Attempt '+(i+1)+' · '+a.status)
    const patch=r.edit?JSON.parse(r.edit).flatMap(e=>['','Before',e.before,'After',e.after]):[]
    row.append(node('summary',id+' · '+(status==='verified'?'passed · '+r.winner:status)),
-    node('pre',[...r.selectors,'Original · '+(r.baseline||r.status),'Maintainer · '+(r.maintainer||'not run'),...steps,...patch].join('\n')))
+    node('pre',['Maintainer file · '+r.reference_file,'Indexed Python files · '+r.files,...r.selectors,'Original · '+(r.baseline||r.status),'Maintainer · '+(r.maintainer||'not run'),...steps,...patch].join('\n')))
    list.append(row)
   }
  }

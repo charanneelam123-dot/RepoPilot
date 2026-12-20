@@ -1,5 +1,20 @@
 # How often does a small model recover a maintainer's fix?
 
+## Repository discovery
+
+[First replay](https://github.com/charanneelam123-dot/RepoPilot/actions/runs/50494081322) and [final replay](https://github.com/charanneelam123-dot/RepoPilot/actions/runs/50570549988) on 105 selected BugsInPy cases across 17 projects. [Case evidence](docs/assets/repository.json) includes selected paths and test IDs.
+
+| Measure | First proposals | After retries |
+| --- | ---: | ---: |
+| Named regressions passed | 103 | 105 |
+| Same file as maintainer | 102 | 103 |
+
+The [agent](bench/repo_model.py) sees a filtered Python source index, matching symbols, a regression excerpt and a saved baseline failure. Tracebacks may identify files. It requests reads or literal searches and submits exact edits to one file. The benchmark harness knows the maintainer path for setup and scoring. The generator does not receive that label, previous file-level answers or reference patches. No repair rules supplied candidates.
+
+Generation and GitHub verification ran separately. Docker replayed [initial edits](bench/repo-round1.jsonl) and [revisions](bench/repo-round2.jsonl) against the same named tests with failing originals and passing maintainer controls. The two retries used additional regression context and failed attempts. After a stalled pandas retry, the agent was updated to retain multiple files in context. This was an iterative development evaluation, not a blind one-shot run. Scrapy/20 and tornado/2 passed with different files. Regression success alone cannot establish equivalence across other inputs.
+
+To replay frozen proposals, dispatch **Repository discovery trials** at commit `25d33e1`. The earlier file-level and localized studies below use different inputs. The separate live CLI uses a local checkout and Docker and was tested with a simulated retry. The interactive website displays saved benchmark evidence.
+
 ## File-level model-only trial
 
 | Docker replay | Passed | Failed | Blocked |
