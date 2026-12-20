@@ -319,7 +319,9 @@ def execute(folder, tests, environment=None):
         "--cpus=1",
         "--memory=2g",
         "--pids-limit=160",
-        "--tmpfs=/tmp:rw,nosuid,size=900m,mode=1777",
+        "--tmpfs=/tmp:rw,exec,nosuid,nodev,size=900m,mode=1777"
+        if (folder / "cookiecutter").exists()
+        else "--tmpfs=/tmp:rw,nosuid,size=900m,mode=1777",
         "-v",
         str(folder.resolve()) + ":/src:ro",
         "-e",

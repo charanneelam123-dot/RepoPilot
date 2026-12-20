@@ -75,6 +75,8 @@ def trial(x, rows):
         "fastapi/16": "fa18",
         "sanic/1": "sanic11",
         "scrapy/24": "tw20",
+        "scrapy/6": "tw20",
+        "scrapy/13": "tw20",
     }.get(x["case"])
     if x["case"] in ("scrapy/13", "tornado/3"):
         tests = [x["test"] + "::" + name.split("::")[-1] for name in tests]
@@ -95,6 +97,10 @@ def trial(x, rows):
             "black/2": "tests/data/fmtonoff4.py",
             "black/5": "tests/data/function_trailing_comma.py",
         }
+        if x["case"] == "black/21":
+            for name in ("tests/data/expression.py", "tests/expression.py"):
+                if (folder / name).exists():
+                    fixtures[x["case"]] = name
         asset = fixtures.get(x["case"])
         if asset:
             repo = x["repo"].removeprefix("https://github.com/").rstrip("/")
