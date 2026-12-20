@@ -18,6 +18,34 @@ def verify(folder, proposals, execute, result, collection=False):
         )
         if p["model"] != MODEL:
             raise ValueError("Unexpected model")
+        if p.get("additional"):
+            parts = [dict(p, additional=[])] + [
+                dict(q, model=MODEL, additional=[]) for q in p["additional"]
+            ]
+            paths = [q["path"] for q in parts]
+            if len(set(paths)) != len(paths) or len(paths) > 5:
+                raise ValueError("Invalid multi-file patch")
+
+            def stage(i):
+                if i == len(parts):
+                    return execute()
+                temp = dict(base=result["base"], attempts=[])
+                verify(folder, [parts[i]], lambda: stage(i + 1), temp)
+                a = temp["attempts"][0]
+                return {k: a[k] for k in ("status", "ids", "tail") if k in a}
+
+            outcome = stage(0)
+            result["attempts"].append(
+                dict(attempt, paths=paths, additional=p["additional"], **outcome)
+            )
+            if (
+                outcome["status"] == "pass"
+                and outcome["ids"] == result["control" if collection else "base"]["ids"]
+            ):
+                return result | dict(
+                    status="collection_repaired" if collection else "verified"
+                )
+            continue
         if not p["edits"]:
             result["attempts"].append(
                 dict(attempt, status="empty", ids=[], tail="No valid edit")

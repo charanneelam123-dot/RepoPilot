@@ -107,3 +107,28 @@ def test_missing_import_is_separate(tmp_path):
         == "collection_repaired"
     )
     assert verify(tmp_path, [row], run, result)["status"] == "unresolved"
+
+
+def test_joint_edits_restore(tmp_path):
+    files = [tmp_path / name for name in ("a.py", "b.py")]
+    for path in files:
+        path.write_text("x=0")
+    a, b = [
+        dict(
+            path=f.name, source_hash=digest("x=0"), edits=[dict(before="0", after="1")]
+        )
+        for f in files
+    ]
+
+    def run():
+        assert all(p.read_text() == "x=1" for p in files)
+        return dict(status="pass", ids=["test"])
+
+    result = verify(
+        tmp_path,
+        [dict(a, model=MODEL, additional=[b])],
+        run,
+        dict(base=dict(ids=["test"]), attempts=[]),
+    )
+    assert result["status"] == "verified"
+    assert all(p.read_text() == "x=0" for p in files)
