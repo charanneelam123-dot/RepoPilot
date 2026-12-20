@@ -1,0 +1,1819 @@
+{
+  "run": "50626291055",
+  "counts": {
+    "verified": 98,
+    "baseline_blocked": 3,
+    "collection_repaired": 3,
+    "control_blocked": 1
+  },
+  "cases": {
+    "scrapy/23": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/test_downloadermiddleware_httpproxy.py::TestDefaultHeadersMiddleware::test_proxy_auth",
+        "tests/test_downloadermiddleware_httpproxy.py::TestDefaultHeadersMiddleware::test_proxy_auth_empty_passwd"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "scrapy/downloadermiddlewares/httpproxy.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "scrapy/17": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/test_utils_response.py::ResponseUtilsTest::test_response_status_message"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "scrapy/utils/response.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "thefuck/13": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/rules/test_git_branch_exists.py::test_match",
+        "tests/rules/test_git_branch_exists.py::test_get_new_command"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "thefuck/rules/git_branch_exists.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "youtube-dl/25": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "test/test_utils.py::TestUtil::test_js_to_json_realworld"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "youtube_dl/utils.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "black/17": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/test_black.py::BlackTestCase::test_empty"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "black.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "scrapy/13": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/test_pipeline_images.py::ImagesPipelineTestCaseCustomSettings"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "scrapy/pipelines/images.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "luigi/2": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "test/contrib/beam_dataflow_test.py::BeamDataflowTest::test_get_target_path"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "luigi/contrib/beam_dataflow.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "luigi/10": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "test/scheduler_test.py::SchedulerWorkerTest::test_get_pending_tasks_with_many_done_tasks"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "luigi/scheduler.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "PySnooper/1": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/test_chinese.py::test_chinese"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "pysnooper/tracer.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "youtube-dl/36": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "test/test_all_urls.py::TestAllURLsMatching::test_facebook_matching"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "youtube_dl/extractor/facebook.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "tornado/1": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tornado/test/websocket_test.py::WebSocketTest::test_nodelay"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "tornado/websocket.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "luigi/32": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "test/instance_test.py::InstanceTest::test_unhashable_type"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "luigi/task_register.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "thefuck/31": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/rules/test_git_diff_staged.py::test_get_new_command"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "thefuck/rules/git_diff_staged.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "scrapy/10": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/test_downloadermiddleware_redirect.py::RedirectMiddlewareTest::test_latin1_location",
+        "tests/test_downloadermiddleware_redirect.py::RedirectMiddlewareTest::test_utf8_location"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "scrapy/downloadermiddlewares/redirect.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "youtube-dl/5": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "test/test_utils.py::TestUtil::test_unified_timestamps"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "youtube_dl/utils.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "thefuck/18": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/rules/test_sudo.py::test_not_match"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "thefuck/rules/sudo.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "tornado/6": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tornado/test/asyncio_test.py::LeakTest::test_ioloop_close_leak",
+        "tornado/test/asyncio_test.py::LeakTest::test_asyncio_close_leak"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "tornado/platform/asyncio.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "cookiecutter/2": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/test_hooks.py::TestFindHooks::test_find_hook",
+        "tests/test_hooks.py::TestExternalHooks::test_run_hook"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "cookiecutter/hooks.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "fastapi/10": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/test_skip_defaults.py::test_return_defaults"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "fastapi/routing.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "luigi/12": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "test/hdfs_client_test.py::HdfsClientTest::test_get_autoconfig_client_cached"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "luigi/contrib/hdfs/clients.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "scrapy/6": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/test_pipeline_images.py::ImagesPipelineTestCase::test_convert_image"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "scrapy/pipelines/images.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "black/22": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/test_black.py::BlackTestCase::test_comments3"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "black.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "tornado/3": {
+      "status": "baseline_blocked",
+      "base": "pass",
+      "control": "pass",
+      "selectors": [
+        "tornado/test/httpclient_test.py::SyncHTTPClientSubprocessTest"
+      ],
+      "attempts": []
+    },
+    "cookiecutter/4": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/test_hooks.py::TestExternalHooks::test_run_failing_hook"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "cookiecutter/exceptions.py"
+          ],
+          "status": "fail"
+        },
+        {
+          "files": [
+            "cookiecutter/hooks.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "scrapy/11": {
+      "status": "baseline_blocked",
+      "base": "pass",
+      "control": "pass",
+      "selectors": [
+        "tests/test_utils_gz.py::GunzipTest::test_gunzip_illegal_eof"
+      ],
+      "attempts": []
+    },
+    "scrapy/27": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/test_downloadermiddleware_redirect.py::RedirectMiddlewareTest::test_request_meta_handling"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "scrapy/downloadermiddlewares/redirect.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "luigi/4": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "test/contrib/redshift_test.py::TestS3CopyToTable::test_s3_copy_with_nonetype_columns"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "luigi/contrib/redshift.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "youtube-dl/40": {
+      "status": "collection_repaired",
+      "base": "blocked",
+      "control": "pass",
+      "selectors": [
+        "test/test_utils.py::TestUtil::test_struct_unpack"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "youtube_dl/utils.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "sanic/1": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/test_blueprints.py::test_bp_middleware_order"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "sanic/app.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "scrapy/28": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/test_dupefilters.py::RFPDupeFilterTest::test_dupefilter_path"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "scrapy/dupefilters.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "scrapy/16": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/test_utils_url.py::CanonicalizeUrlTest::test_canonicalize_url_unicode_query_string",
+        "tests/test_utils_url.py::CanonicalizeUrlTest::test_normalize_percent_encoding_in_paths",
+        "tests/test_utils_url.py::CanonicalizeUrlTest::test_normalize_percent_encoding_in_query_arguments",
+        "tests/test_utils_url.py::CanonicalizeUrlTest::test_canonicalize_idns",
+        "tests/test_utils_url.py::CanonicalizeUrlTest::test_canonicalize_urlparsed",
+        "tests/test_utils_url.py::CanonicalizeUrlTest::test_canonicalize_parse_url"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "scrapy/utils/url.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "scrapy/39": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/test_spider.py::DeprecationTest::test_make_requests_from_url_deprecated"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "scrapy/spiders/__init__.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "tornado/9": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tornado/test/httputil_test.py::TestUrlConcat::test_url_concat_none_params"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "tornado/httputil.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "scrapy/14": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/test_utils_gz.py::GunzipTest::test_is_gzipped_case_insensitive",
+        "tests/test_utils_gz.py::GunzipTest::test_is_gzipped_with_charset"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "scrapy/utils/gz.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "black/18": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/test_black.py::BlackTestCase::test_preserves_line_endings"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "black.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "sanic/5": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/test_logging.py::test_logging_modified_root_logger_config"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "sanic/log.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "scrapy/9": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/test_mail.py::MailSenderTest::test_send_single_values_to_and_cc"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "scrapy/mail.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "youtube-dl/24": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "test/test_YoutubeDL.py::TestYoutubeDL::test_match_filter"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "youtube_dl/utils.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "youtube-dl/16": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "test/test_utils.py::TestUtil::test_dfxp2srt"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "youtube_dl/utils.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "tornado/5": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tornado/test/ioloop_test.py::TestPeriodicCallbackMath::test_clock_backwards"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "tornado/ioloop.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "luigi/9": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "test/execution_summary_test.py::ExecutionSummaryTest::test_status_with_task_retry"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "luigi/execution_summary.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "youtube-dl/32": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "test/test_utils.py::TestUtil::test_strip_jsonp"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "youtube_dl/utils.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "fastapi/11": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/test_union_body.py::test_item_openapi_schema",
+        "tests/test_union_body.py::test_post_other_item",
+        "tests/test_union_body.py::test_post_item",
+        "tests/test_union_inherited_body.py::test_inherited_item_openapi_schema",
+        "tests/test_union_inherited_body.py::test_post_extended_item",
+        "tests/test_union_inherited_body.py::test_post_item"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "fastapi/dependencies/utils.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "thefuck/30": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/rules/test_fix_file.py::test_not_file"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "thefuck/rules/fix_file.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "tqdm/9": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tqdm/tests/tests_tqdm.py::test_si_format",
+        "tqdm/tests/tests_tqdm.py::test_update"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "tqdm/_tqdm.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "scrapy/5": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/test_http_response.py::BaseResponseTest::test_follow_None_url"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "scrapy/http/response/__init__.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "scrapy/12": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/test_selector.py::SelectorTestCase::test_selector_bad_args"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "scrapy/selector/unified.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "youtube-dl/43": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "test/test_utils.py::TestUtil::test_url_basename"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "youtube_dl/utils.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "tornado/4": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tornado/test/web_test.py::StaticFileTest::test_static_with_range_neg_past_start",
+        "tornado/test/web_test.py::StaticFileTest::test_static_unsatisfiable_range_end_less_than_start"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "tornado/web.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "thefuck/10": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/rules/test_man.py::test_get_new_command"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "thefuck/rules/man.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "youtube-dl/41": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "test/test_utils.py::TestUtil::test_unified_dates"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "youtube_dl/utils.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "tornado/10": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tornado/test/websocket_test.py::WebSocketTest::test_render_message"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "tornado/websocket.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "thefuck/26": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/rules/test_vagrant_up.py::test_get_new_command"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "thefuck/rules/vagrant_up.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "fastapi/16": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/test_jsonable_encoder.py::test_encode_model_with_config"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "fastapi/encoders.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "thefuck/20": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/rules/test_dirty_unzip.py::test_get_new_command"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "thefuck/rules/dirty_unzip.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "black/2": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/test_black.py::BlackTestCase::test_fmtonoff4"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "black.py"
+          ],
+          "status": "fail"
+        },
+        {
+          "files": [
+            "black.py"
+          ],
+          "status": "fail"
+        },
+        {
+          "files": [
+            "black.py"
+          ],
+          "status": "fail"
+        },
+        {
+          "files": [
+            "black.py"
+          ],
+          "status": "fail"
+        },
+        {
+          "files": [
+            "black.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "scrapy/22": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/test_exporters.py::XmlItemExporterTest::test_nonstring_types_item"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "scrapy/exporters.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "black/5": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/test_black.py::BlackTestCase::test_function_trailing_comma"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "black.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "scrapy/30": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/test_command_version.py::VersionTest::test_output"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "scrapy/cmdline.py"
+          ],
+          "status": "fail"
+        },
+        {
+          "files": [
+            "scrapy/utils/testproc.py"
+          ],
+          "status": "fail"
+        },
+        {
+          "files": [
+            "scrapy/cmdline.py"
+          ],
+          "status": "fail"
+        },
+        {
+          "files": [
+            "scrapy/cmdline.py"
+          ],
+          "status": "fail"
+        },
+        {
+          "files": [
+            "scrapy/cmdline.py"
+          ],
+          "status": "fail"
+        },
+        {
+          "files": [
+            "scrapy/cmdline.py"
+          ],
+          "status": "fail"
+        },
+        {
+          "files": [
+            "scrapy/cmdline.py"
+          ],
+          "status": "fail"
+        },
+        {
+          "files": [
+            "scrapy/cmdline.py",
+            "scrapy/utils/testproc.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "thefuck/16": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/shells/test_bash.py::TestBash::test_app_alias_variables_correctly_set",
+        "tests/shells/test_zsh.py::TestZsh::test_app_alias_variables_correctly_set"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "thefuck/shells/bash.py"
+          ],
+          "status": "fail"
+        },
+        {
+          "files": [
+            "thefuck/shells/zsh.py"
+          ],
+          "status": "fail"
+        },
+        {
+          "files": [
+            "thefuck/shells/bash.py"
+          ],
+          "status": "fail"
+        },
+        {
+          "files": [
+            "thefuck/shells/bash.py"
+          ],
+          "status": "fail"
+        },
+        {
+          "files": [
+            "thefuck/shells/zsh.py"
+          ],
+          "status": "fail"
+        },
+        {
+          "files": [
+            "thefuck/shells/zsh.py"
+          ],
+          "status": "fail"
+        },
+        {
+          "files": [
+            "thefuck/shells/zsh.py"
+          ],
+          "status": "fail"
+        },
+        {
+          "files": [
+            "thefuck/shells/bash.py",
+            "thefuck/shells/zsh.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "thefuck/1": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/rules/test_pip_unknown_command.py::test_get_new_command"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "thefuck/rules/pip_unknown_command.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "luigi/27": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "test/parameter_test.py::TestParamWithDefaultFromConfig::testCommandLineWithDefault",
+        "test/parameter_test.py::TestParamWithDefaultFromConfig::testCommandLineNoDefault"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "luigi/parameter.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "youtube-dl/27": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "test/test_utils.py::TestUtil::test_parse_dfxp_time_expr"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "youtube_dl/utils.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "fastapi/9": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/test_request_body_parameters_media_type.py::test_openapi_schema"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "fastapi/dependencies/utils.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "fastapi/8": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/test_custom_route_class.py::test_route_classes"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "fastapi/routing.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "youtube-dl/22": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "test/test_YoutubeDL.py::TestYoutubeDL::test_match_filter"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "youtube_dl/utils.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "thefuck/24": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/test_types.py::TestCorrectedCommand::test_equality",
+        "tests/test_types.py::TestCorrectedCommand::test_hashable"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "thefuck/types.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "luigi/5": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "test/util_test.py::BasicsTest::test_inherits_has_effect_MRO",
+        "test/util_test.py::BasicsTest::test_requires_has_effect_MRO"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "luigi/util.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "black/21": {
+      "status": "baseline_blocked",
+      "base": "pass",
+      "control": "pass",
+      "selectors": [
+        "tests/test_black.py::BlackTestCase::test_expression_ff"
+      ],
+      "attempts": []
+    },
+    "youtube-dl/38": {
+      "status": "collection_repaired",
+      "base": "blocked",
+      "control": "pass",
+      "selectors": [
+        "test/test_utils.py::TestUtil::test_urlencode_postdata"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "youtube_dl/utils.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "youtube-dl/31": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "test/test_utils.py::TestUtil::test_parse_duration"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "youtube_dl/utils.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "scrapy/15": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/test_utils_url.py::CanonicalizeUrlTest::test_canonicalize_url_idna_exceptions"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "scrapy/utils/url.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "youtube-dl/30": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "test/test_YoutubeDL.py::TestFormatSelection::test_format_filtering"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "youtube_dl/YoutubeDL.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "luigi/23": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "test/worker_external_task_test.py::WorkerExternalTaskTest::test_external_dependency_completes_later"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "luigi/scheduler.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "black/7": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/test_black.py::BlackTestCase::test_tuple_assign"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "black.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "fastapi/1": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/test_jsonable_encoder.py::test_encode_model_with_default"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "fastapi/encoders.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "thefuck/5": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/rules/test_git_push.py::test_match_bitbucket"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "thefuck/rules/git_push.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "tornado/8": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tornado/test/websocket_test.py::WebSocketTest::test_missing_websocket_key"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "tornado/websocket.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "black/15": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/test_black.py::BlackTestCase::test_fmtonoff2"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "black.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "scrapy/25": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/test_http_request.py::FormRequestTest::test_html_base_form_action"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "scrapy/http/request/form.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "tornado/7": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tornado/test/ioloop_test.py::TestIOLoopFutures::test_run_in_executor_native"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "tornado/ioloop.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "black/13": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/test_black.py::BlackTestCase::test_python37"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "blib2to3/pgen2/tokenize.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "scrapy/36": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/test_utils_misc/test_package_entry.py::UtilsMiscTestCase::test_create_instance"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "scrapy/utils/misc.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "thefuck/23": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/test_utils.py::TestCache::test_when_etag_changed",
+        "tests/test_utils.py::TestCache::test_with_filled_cache",
+        "tests/test_utils.py::TestCache::test_with_blank_cache"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "thefuck/utils.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "black/1": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/test_black.py::BlackTestCase::test_works_in_mono_process_only_environment"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "black.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "youtube-dl/9": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "test/test_YoutubeDL.py::TestFormatSelection::test_youtube_format_selection"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "youtube_dl/YoutubeDL.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "black/23": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/test_black.py::BlackTestCase::test_python2"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "black.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "youtube-dl/23": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "test/test_utils.py::TestUtil::test_js_to_json_edgecases"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "youtube_dl/utils.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "youtube-dl/19": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "test/test_YoutubeDL.py::TestYoutubeDL::test_prepare_filename"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "youtube_dl/YoutubeDL.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "scrapy/26": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/test_settings/test_package_entry.py::BaseSettingsTest::test_getcomposite"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "scrapy/settings/__init__.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "scrapy/24": {
+      "status": "control_blocked",
+      "base": "fail",
+      "control": "fail",
+      "selectors": [
+        "tests/test_downloader_handlers.py::HttpProxyTestCase::test_download_with_proxy_https_timeout"
+      ],
+      "attempts": []
+    },
+    "thefuck/8": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/rules/test_dnf_no_such_command.py::test_get_new_command",
+        "tests/rules/test_dnf_no_such_command.py::test_get_operations"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "thefuck/rules/dnf_no_such_command.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "youtube-dl/37": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "test/test_utils.py::TestUtil::test_uppercase_escpae"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "youtube_dl/utils.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "black/19": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/test_black.py::BlackTestCase::test_comment_in_decorator"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "black.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "youtube-dl/34": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "test/test_utils.py::TestUtil::test_js_to_json"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "youtube_dl/utils.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "tqdm/1": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tqdm/tests/tests_contrib.py::test_enumerate"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "tqdm/contrib/__init__.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "fastapi/2": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/test_ws_router.py::test_router_ws_depends_with_override"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "fastapi/routing.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "scrapy/33": {
+      "status": "collection_repaired",
+      "base": "blocked",
+      "control": "pass",
+      "selectors": [
+        "tests/test_pipeline_media.py::BaseMediaPipelineTestCase::test_default_item_completed",
+        "tests/test_utils_log.py::FailureToExcInfoTest::test_failure",
+        "tests/test_utils_log.py::FailureToExcInfoTest::test_non_failure"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "scrapy/utils/log.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "thefuck/12": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/rules/test_no_command.py::test_not_match",
+        "tests/rules/test_no_command.py::test_match"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "thefuck/rules/no_command.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "luigi/33": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "test/parameter_test.py::ParameterTest::test_local_insignificant_param",
+        "test/parameter_test.py::TestRemoveGlobalParameters::test_global_significant_param",
+        "test/parameter_test.py::TestRemoveGlobalParameters::test_mixed_params",
+        "test/parameter_test.py::TestRemoveGlobalParameters::test_mixed_params_inheritence"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "luigi/task.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "scrapy/19": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/test_http_cookies.py::WrappedRequestTest::test_get_full_url",
+        "tests/test_http_cookies.py::WrappedRequestTest::test_get_host",
+        "tests/test_http_cookies.py::WrappedRequestTest::test_get_type",
+        "tests/test_http_cookies.py::WrappedRequestTest::test_get_origin_req_host"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "scrapy/http/cookies.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "youtube-dl/3": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "test/test_utils.py::TestUtil::test_unescape_html"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "youtube_dl/utils.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "tqdm/2": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tqdm/tests/tests_tqdm.py::test_format_meter"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "tqdm/std.py"
+          ],
+          "status": "fail"
+        },
+        {
+          "files": [
+            "tqdm/std.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "youtube-dl/17": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "test/test_utils.py::TestUtil::test_cli_bool_option"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "youtube_dl/utils.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "black/12": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/test_black.py::BlackTestCase::test_bracket_match"
+      ],
+      "attempts": [
+        {
+          "files": [
+            "black.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    }
+  }
+}

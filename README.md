@@ -1,5 +1,14 @@
 # RepoPilot
 
+## Follow-up on 105 additional bugs
+
+[Docker run 50626291055](https://github.com/charanneelam123-dot/RepoPilot/actions/runs/50626291055) · [Case evidence](docs/assets/followup.json) · [Frozen manifest](bench/holdout.json)
+
+**98/105 (93.3%)** went from failing to passing with identical test IDs. Three more originally failed during import. After model edits, those tests ran and passed with the same IDs as the maintainer control. Including these gives **101/105 (96.2%)** under a broader definition. Three originals already passed and one maintainer control failed.
+
+The first frozen evaluation produced 80/105. Later rounds used corrected dependencies and fixtures, more model retries and coordinated multi-file edits. Humans adjusted the harness and restarted runs. The model selected files and generated patches without rule-based fixes. This is development on a previously held-out set, not an untouched first-pass score. Training exposure is unknown.
+
+
 [![Repair checks](https://github.com/charanneelam123-dot/RepoPilot/actions/workflows/ci.yml/badge.svg)](https://github.com/charanneelam123-dot/RepoPilot/actions/workflows/ci.yml)
 
 [Try the interactive demo](https://charanneelam123-dot.github.io/RepoPilot/) | [Watch the walkthrough](https://charanneelam123-dot.github.io/RepoPilot/walkthrough.mp4) | [105-bug study](BENCHMARK.md) | [Architecture](ARCHITECTURE.md)
