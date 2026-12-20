@@ -1,6 +1,6 @@
 param([long]$RunId, [int]$Round=1, [int]$MaxRounds=3)
 $ErrorActionPreference='Stop'
-if (!$RunId -or $Round -lt 1 -or $MaxRounds -gt 5) {throw 'Set a baseline run ID and bounded rounds'}
+if (!$RunId -or $Round -lt 1 -or $MaxRounds -gt 8) {throw 'Set a baseline run ID and bounded rounds'}
 $uri='https://api.github.com/repos/charanneelam123-dot/RepoPilot';$token=(("protocol=https`nhost=github.com`n`n"| git credential fill) -match '^password=') -replace '^password=','';$headers=@{Authorization="Bearer $token"};
 function Invoke-CheckedGit {
     git @args
@@ -30,7 +30,7 @@ for ($i=$Round; $i -le $MaxRounds+1; $i++){
     $rows=Get-Content "reports/history-native*-$RunId.jsonl" | ConvertFrom-Json
     if($rows.Count -ne 105){throw 'Incomplete run'}
     $rows | Group-Object status | Select-Object Name,Count | Out-String | Write-Output
-    if($i -gt $MaxRounds -or !($rows | Where-Object status -eq unresolved)){break}
+    if($i -gt $MaxRounds -or !($rows | Where-Object status -in unresolved,collection_unresolved)){break}
     $path="bench/held-$i.jsonl"
     if(Test-Path $path){throw 'Existing round'}
     .venv/Scripts/python -W ignore -m bench.held_agent $RunId "reports/held-$i.jsonl"

@@ -7,7 +7,7 @@ from .file_model import apply, digest, MODEL
 from .repo_model import is_code
 
 
-def verify(folder, proposals, execute, result):
+def verify(folder, proposals, execute, result, collection=False):
     for p in proposals:
         path = p["path"]
         attempt = dict(
@@ -54,6 +54,11 @@ def verify(folder, proposals, execute, result):
         finally:
             file.write_bytes(saved)
         result["attempts"].append(dict(attempt, **outcome))
-        if outcome["status"] == "pass" and outcome["ids"] == result["base"]["ids"]:
-            return result | dict(status="verified")
-    return result | dict(status="unresolved")
+        if (
+            outcome["status"] == "pass"
+            and outcome["ids"] == result["control" if collection else "base"]["ids"]
+        ):
+            return result | dict(
+                status="collection_repaired" if collection else "verified"
+            )
+    return result | dict(status="collection_unresolved" if collection else "unresolved")

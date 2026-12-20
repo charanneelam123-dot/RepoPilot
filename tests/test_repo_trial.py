@@ -86,3 +86,24 @@ def test_automatic_feedback(tmp_path, monkeypatch):
     assert result["status"] == "verified"
     assert len(result["attempts"]) == 2
     assert src.read_text() == "x=0"
+
+
+def test_missing_import_is_separate(tmp_path):
+    src = tmp_path / "module.py"
+    src.write_text("x=0")
+    row = dict(
+        path=src.name,
+        model=MODEL,
+        edits=[dict(before="0", after="1")],
+        source_hash=digest("x=0"),
+    )
+    result = dict(base=dict(ids=[]), control=dict(ids=["test"]), attempts=[])
+
+    def run():
+        return dict(status="pass", ids=["test"])
+
+    assert (
+        verify(tmp_path, [row], run, result, collection=True)["status"]
+        == "collection_repaired"
+    )
+    assert verify(tmp_path, [row], run, result)["status"] == "unresolved"

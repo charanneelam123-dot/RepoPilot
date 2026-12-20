@@ -56,7 +56,11 @@ def generate(run, out):
     def worker(x):
         k = x["case"]
         r = results[k]
-        if stop.is_set() or k in done or r["status"] != "unresolved":
+        if (
+            stop.is_set()
+            or k in done
+            or r["status"] not in ("unresolved", "collection_unresolved")
+        ):
             return
         try:
             with zipfile.ZipFile(prepare(x)) as z:
@@ -76,9 +80,10 @@ def generate(run, out):
                 if pos >= 0:
                     excerpts.append(tests[pos : pos + 1800])
             task = dict(
+                instructions="Find the root cause. Inspect related modules, follow delegation, and compare failed edits to the assertions. Avoid repeating failed patches.",
                 selectors=x["tests"],
                 regressions="\n".join(excerpts)[:10000],
-                context=tests[:16000],
+                context=tests[:32000],
                 failure=r["base"]["tail"],
                 failed=[(a["path"], a["prediction"], a["tail"]) for a in r["attempts"]],
             )

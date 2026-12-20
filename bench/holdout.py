@@ -131,6 +131,19 @@ def trial(x, rows):
                     original.read_bytes()
                 )
             result["control"] = execute(fixed, tests, environment)
+        # Report missing project symbols separately. No baseline test IDs existed.
+        base, control = result["base"], result["control"]
+        missing = re.search(
+            r"ImportError: cannot import name '[^']+' from '[^']+' \(/tmp/work/",
+            base.get("tail", ""),
+        )
+        if (
+            base["status"] == "blocked"
+            and missing
+            and control["status"] == "pass"
+            and control["ids"]
+        ):
+            return verify(folder, rows, run, result, collection=True)
         if result["base"]["status"] != "fail":
             return result | dict(status="baseline_blocked")
         if (
