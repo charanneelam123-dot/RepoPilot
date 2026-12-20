@@ -2,7 +2,7 @@ name: Unseen repository trials
 on:
   workflow_dispatch:
   push:
-    paths: ['bench/held-*.jsonl', '.github/workflows/holdout.yml']
+    paths: ['bench/held-*.jsonl', 'bench/holdout.py', 'bench/holdout.Dockerfile', '.github/workflows/holdout.yml']
 permissions:
   contents: read
 jobs:
