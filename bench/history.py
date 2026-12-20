@@ -341,7 +341,9 @@ def execute(folder, tests, environment=None):
             if (folder / "cookiecutter").exists() or (folder / "pysnooper").exists()
             else []
         ),
-        "history",
+        "history-py370"
+        if (folder / "tornado").exists() and environment == "py370"
+        else "history",
         "python",
         "-I",
         "-c",

@@ -1,6 +1,6 @@
 param([long]$RunId, [int]$Round=1, [int]$MaxRounds=3)
 $ErrorActionPreference='Stop'
-if (!$RunId -or $Round -lt 1 -or $MaxRounds -gt 8) {throw 'Set a baseline run ID and bounded rounds'}
+if (!$RunId -or $Round -lt 1 -or $MaxRounds -gt 9) {throw 'Set a baseline run ID and bounded rounds'}
 $uri='https://api.github.com/repos/charanneelam123-dot/RepoPilot';$token=(("protocol=https`nhost=github.com`n`n"| git credential fill) -match '^password=') -replace '^password=','';$headers=@{Authorization="Bearer $token"};
 function Invoke-CheckedGit {
     git @args
