@@ -76,6 +76,8 @@ def trial(x, rows):
         "sanic/1": "sanic11",
         "scrapy/24": "tw20ssl",
         "tornado/3": "py370",
+        "black/21": "py383",
+        "scrapy/11": "py383",
         "scrapy/36": "reactor",
         "scrapy/6": "tw20",
         "scrapy/13": "tw20",

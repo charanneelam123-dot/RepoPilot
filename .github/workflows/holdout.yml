@@ -31,6 +31,8 @@ jobs:
       - run: docker build -t history -f bench/holdout.Dockerfile bench
       - if: matrix.group == 1
         run: docker build -t history-py370 -f bench/py370.Dockerfile bench
+      - if: matrix.group == 1 || matrix.group == 3
+        run: docker build -t history-py383 -f bench/py383.Dockerfile bench
       - run: python -m bench.holdout ${{ matrix.group }}
       - uses: actions/upload-artifact@v4
         if: always()
