@@ -2,7 +2,7 @@ name: Fresh autonomous trials
 on:
   workflow_dispatch:
   push:
-    paths: ['bench/newset-*.jsonl', '.github/workflows/fresh.yml']
+    paths: ['bench/newset-*.jsonl', 'bench/fresh_run.py', 'bench/*-extra.Dockerfile', '.github/workflows/fresh.yml']
 permissions:
   contents: read
 jobs:

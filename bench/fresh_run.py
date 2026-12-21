@@ -13,7 +13,11 @@ from .repo_trial import verify
 def dependencies(x):
     project, num = x["case"].split("/")
     path = ROOT / "projects" / project / "bugs" / num / "requirements.txt"
-    return path.read_text(errors="replace").lower() if path.exists() else ""
+    if not path.exists():
+        return ""
+    data = path.read_bytes()
+    encoding = "utf-16" if data.startswith((b"\xff\xfe", b"\xfe\xff")) else "utf-8-sig"
+    return data.decode(encoding, errors="replace").lower()
 
 
 def profiles(folder, requirements):
@@ -22,6 +26,7 @@ def profiles(folder, requirements):
     yield "default"
     if "pytest==3." in requirements:
         yield "httpold"
+        yield "pytest36"
     if (folder / "sanic").exists():
         yield "sanic11"
         yield "clean"
@@ -109,7 +114,13 @@ def trial(x, rows, req):
                 return execute(folder, tests, None if profile == "default" else profile)
 
             ctrl = run(fixed)
-            result["environments"].append(dict(profile=env, control=ctrl["status"]))
+            result["environments"].append(
+                dict(
+                    profile=env,
+                    control=ctrl["status"],
+                    diagnostic=ctrl["tail"][-1000:] if ctrl["status"] != "pass" else "",
+                )
+            )
             if ctrl["status"] != "pass" or not ctrl["ids"]:
                 if "base" not in result:
                     result["control"] = ctrl
