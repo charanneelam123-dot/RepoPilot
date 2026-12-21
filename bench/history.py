@@ -105,6 +105,17 @@ def checkout(x, folder, project):
         links = []
         with tarfile.open(archive) as tar:
             for member in tar:
+                if member.isdir():
+                    rel = Path(*Path(member.name).parts[1:])
+                    if (
+                        rel.parts
+                        and not rel.is_absolute()
+                        and not any(
+                            part.startswith(".") or ":" in part for part in rel.parts
+                        )
+                    ):
+                        (folder / rel).mkdir(exist_ok=True, parents=True)
+                    continue
                 if member.issym() and member.name.endswith(".py"):
                     links.append((Path(*Path(member.name).parts[1:]), member.linkname))
                 if not member.isfile() or member.size > 8000000:
@@ -343,7 +354,7 @@ def execute(folder, tests, environment=None):
         "HOME=/tmp",
         "-e",
         "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1"
-        if extra in (":/opt/oldpytest", ":/opt/httpie", ":/opt/sanic")
+        if extra in (":/opt/httpold", ":/opt/oldpytest", ":/opt/httpie", ":/opt/sanic")
         else "PYTEST_ADDOPTS=",
         "-e",
         "PYTHONPATH=/tmp/work/lib:/tmp/work:/tmp/work/test:/tmp/work/src" + extra,

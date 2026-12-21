@@ -17,7 +17,11 @@ def dependencies(x):
 
 
 def profiles(folder, requirements):
+    if "httpx==0.9.3" in requirements:
+        yield "async09"
     yield "default"
+    if "pytest==3." in requirements:
+        yield "httpold"
     if (folder / "sanic").exists():
         yield "sanic11"
         yield "clean"
