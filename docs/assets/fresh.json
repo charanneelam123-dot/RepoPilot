@@ -1,11 +1,10 @@
 {
-  "run": "50773969238",
+  "run": "50784680639",
   "counts": {
     "collection_repaired": 2,
-    "control_blocked": 20,
-    "verified": 80,
-    "unresolved": 2,
-    "baseline_blocked": 1
+    "control_blocked": 2,
+    "verified": 98,
+    "baseline_blocked": 3
   },
   "cases": {
     "youtube-dl/42": {
@@ -19,6 +18,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "blocked"
         }
       ],
@@ -51,11 +51,33 @@
       "environments": [
         {
           "profile": "default",
-          "control": "blocked"
+          "control": "blocked",
+          "diagnostic": "============================= test session starts ==============================\nplatform linux -- Python 3.8.20, pytest-7.4.4, pluggy-1.5.0 -- /usr/local/bin/python\nrootdir: /tmp/work\nconfigfile: pytest.ini\nplugins: httpbin-1.0.0, cov-4.1.0, anyio-4.5.2, timeout-2.3.1, mock-3.11.1, asyncio-0.21.2\nasyncio: mode=strict\ncollecting ... collected 1 item\n\n============================= 2 warnings in 0.16s ==============================\nERROR: not found: /tmp/work/tests/test_spidermiddleware_offsite.py::TestOffsiteMiddleware4::_get_spiderargs\n(no name '/tmp/work/tests/test_spidermiddleware_offsite.py::TestOffsiteMiddleware4::_get_spiderargs' in any of [<Module test_spidermiddleware_offsite.py>])\n\n"
+        },
+        {
+          "profile": "tw20",
+          "control": "blocked",
+          "diagnostic": "============================= test session starts ==============================\nplatform linux -- Python 3.8.20, pytest-7.4.4, pluggy-1.5.0 -- /usr/local/bin/python\nrootdir: /tmp/work\nconfigfile: pytest.ini\nplugins: httpbin-1.0.0, cov-4.1.0, anyio-4.5.2, timeout-2.3.1, mock-3.11.1, asyncio-0.21.2\nasyncio: mode=strict\ncollecting ... collected 1 item\n\n============================= 2 warnings in 0.15s ==============================\nERROR: not found: /tmp/work/tests/test_spidermiddleware_offsite.py::TestOffsiteMiddleware4::_get_spiderargs\n(no name '/tmp/work/tests/test_spidermiddleware_offsite.py::TestOffsiteMiddleware4::_get_spiderargs' in any of [<Module test_spidermiddleware_offsite.py>])\n\n"
+        },
+        {
+          "profile": "reactor",
+          "control": "blocked",
+          "diagnostic": "============================= test session starts ==============================\nplatform linux -- Python 3.8.20, pytest-7.4.4, pluggy-1.5.0 -- /usr/local/bin/python\nrootdir: /tmp/work\nconfigfile: pytest.ini\nplugins: twisted-1.14.0, httpbin-1.0.0, cov-4.1.0, anyio-4.5.2, timeout-2.3.1, mock-3.11.1, asyncio-0.21.2\nasyncio: mode=strict\ncollecting ... collected 1 item\n\n============================= 2 warnings in 0.15s ==============================\nERROR: not found: /tmp/work/tests/test_spidermiddleware_offsite.py::TestOffsiteMiddleware4::_get_spiderargs\n(no name '/tmp/work/tests/test_spidermiddleware_offsite.py::TestOffsiteMiddleware4::_get_spiderargs' in any of [<Module test_spidermiddleware_offsite.py>])\n\n"
+        },
+        {
+          "profile": "tw20ssl",
+          "control": "blocked",
+          "diagnostic": "============================= test session starts ==============================\nplatform linux -- Python 3.8.20, pytest-7.4.4, pluggy-1.5.0 -- /usr/local/bin/python\nrootdir: /tmp/work\nconfigfile: pytest.ini\nplugins: httpbin-1.0.0, cov-4.1.0, anyio-4.5.2, timeout-2.3.1, mock-3.11.1, asyncio-0.21.2\nasyncio: mode=strict\ncollecting ... ERROR: not found: /tmp/work/tests/test_spidermiddleware_offsite.py::TestOffsiteMiddleware4::_get_spiderargs\n(no name '/tmp/work/tests/test_spidermiddleware_offsite.py::TestOffsiteMiddleware4::_get_spiderargs' in any of [<Module test_spidermiddleware_offsite.py>])\n\ncollected 1 item\n\n============================= 2 warnings in 0.14s ==============================\n"
+        },
+        {
+          "profile": "oldpytest",
+          "control": "blocked",
+          "diagnostic": "============================= test session starts ==============================\nplatform linux -- Python 3.8.20, pytest-3.10.1, py-1.11.0, pluggy-0.13.1 -- /usr/local/bin/python\nrootdir: /tmp/work, inifile: pytest.ini\ncollecting ... \n========================= no tests ran in 0.24 seconds =========================\nERROR: not found: /tmp/work/tests/test_spidermiddleware_offsite.py::TestOffsiteMiddleware4::_get_spiderargs\n(no name '/tmp/work/tests/test_spidermiddleware_offsite.py::TestOffsiteMiddleware4::_get_spiderargs' in any of [<UnitTestCase 'TestOffsiteMiddleware4'>])\n\n"
         },
         {
           "profile": "clean",
-          "control": "blocked"
+          "control": "blocked",
+          "diagnostic": "============================= test session starts ==============================\nplatform linux -- Python 3.8.20, pytest-7.4.4, pluggy-1.5.0 -- /usr/local/bin/python\nrootdir: /tmp/work\nconfigfile: pytest.ini\nplugins: httpbin-1.0.0, cov-4.1.0, anyio-4.5.2, timeout-2.3.1, mock-3.11.1, asyncio-0.21.2\nasyncio: mode=strict\ncollecting ... collected 1 item\n\n============================= 2 warnings in 0.15s ==============================\nERROR: not found: /tmp/work/tests/test_spidermiddleware_offsite.py::TestOffsiteMiddleware4::_get_spiderargs\n(no name '/tmp/work/tests/test_spidermiddleware_offsite.py::TestOffsiteMiddleware4::_get_spiderargs' in any of [<Module test_spidermiddleware_offsite.py>])\n\n"
         }
       ],
       "profile": null,
@@ -75,6 +97,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -109,6 +132,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -133,27 +157,39 @@
       ]
     },
     "ansible/1": {
-      "status": "control_blocked",
-      "base": "blocked",
-      "control": "blocked",
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
       "selectors": [
         "test/units/galaxy/test_collection.py::test_verify_collections_no_version"
       ],
       "environments": [
         {
           "profile": "default",
-          "control": "blocked"
-        },
-        {
-          "profile": "clean",
-          "control": "blocked"
+          "control": "pass",
+          "diagnostic": "",
+          "base": "fail"
         }
       ],
-      "profile": null,
+      "profile": "default",
       "fixtures": [],
-      "baseline_ids": [],
-      "control_ids": [],
-      "attempts": []
+      "baseline_ids": [
+        "test/units/galaxy/test_collection.py::test_verify_collections_no_version"
+      ],
+      "control_ids": [
+        "test/units/galaxy/test_collection.py::test_verify_collections_no_version"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "test/units/galaxy/test_collection.py::test_verify_collections_no_version"
+          ],
+          "files": [
+            "lib/ansible/galaxy/collection.py"
+          ],
+          "status": "pass"
+        }
+      ]
     },
     "luigi/1": {
       "status": "verified",
@@ -166,6 +202,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -190,31 +227,26 @@
       ]
     },
     "httpie/2": {
-      "status": "control_blocked",
-      "base": "blocked",
-      "control": "blocked",
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
       "selectors": [
         "tests/test_redirects.py::TestRedirects::test_max_redirects"
       ],
       "environments": [
         {
           "profile": "default",
-          "control": "blocked"
-        },
-        {
-          "profile": "oldpytest",
-          "control": "blocked"
-        },
-        {
-          "profile": "httpie",
-          "control": "blocked"
+          "control": "blocked",
+          "diagnostic": "starts ==============================\nplatform linux -- Python 3.8.20, pytest-7.4.4, pluggy-1.5.0 -- /usr/local/bin/python\nrootdir: /tmp/work\nconfigfile: pytest.ini\ncollecting ... collected 1 item\n\ntests/test_redirects.py::TestRedirects::test_max_redirects ERROR         [100%]\n\n==================================== ERRORS ====================================\n______________ ERROR at setup of TestRedirects.test_max_redirects ______________\nfile /tmp/work/tests/test_redirects.py, line 19\n      def test_max_redirects(self, httpbin):\nE       fixture 'httpbin' not found\n>       available fixtures: capfd, capfdbinary, caplog, capsys, capsysbinary, doctest_namespace, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory\n>       use 'pytest --fixtures [testpath]' for help on them.\n\n/tmp/work/tests/test_redirects.py:19\n========================= 9 warnings, 1 error in 0.11s =========================\n"
         },
         {
           "profile": "clean",
-          "control": "blocked"
+          "control": "pass",
+          "diagnostic": "",
+          "base": "fail"
         }
       ],
-      "profile": null,
+      "profile": "clean",
       "fixtures": [],
       "baseline_ids": [
         "tests/test_redirects.py::TestRedirects::test_max_redirects"
@@ -222,7 +254,17 @@
       "control_ids": [
         "tests/test_redirects.py::TestRedirects::test_max_redirects"
       ],
-      "attempts": []
+      "attempts": [
+        {
+          "ids": [
+            "tests/test_redirects.py::TestRedirects::test_max_redirects"
+          ],
+          "files": [
+            "httpie/client.py"
+          ],
+          "status": "pass"
+        }
+      ]
     },
     "luigi/8": {
       "status": "verified",
@@ -235,6 +277,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -270,6 +313,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -297,50 +341,74 @@
       ]
     },
     "luigi/26": {
-      "status": "control_blocked",
-      "base": "blocked",
-      "control": "blocked",
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
       "selectors": [
         "test/contrib/hadoop_jar_test.py::HadoopJarJobTaskTest::test_missing_jar"
       ],
       "environments": [
         {
           "profile": "default",
-          "control": "blocked"
-        },
-        {
-          "profile": "clean",
-          "control": "blocked"
+          "control": "pass",
+          "diagnostic": "",
+          "base": "fail"
         }
       ],
-      "profile": null,
+      "profile": "default",
       "fixtures": [],
-      "baseline_ids": [],
-      "control_ids": [],
-      "attempts": []
+      "baseline_ids": [
+        "test/contrib/hadoop_jar_test.py::HadoopJarJobTaskTest::test_missing_jar"
+      ],
+      "control_ids": [
+        "test/contrib/hadoop_jar_test.py::HadoopJarJobTaskTest::test_missing_jar"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "test/contrib/hadoop_jar_test.py::HadoopJarJobTaskTest::test_missing_jar"
+          ],
+          "files": [
+            "luigi/contrib/hadoop_jar.py"
+          ],
+          "status": "pass"
+        }
+      ]
     },
     "sanic/3": {
-      "status": "control_blocked",
-      "base": "blocked",
-      "control": "blocked",
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
       "selectors": [
         "tests/test_url_for.py::test_routes_with_host"
       ],
       "environments": [
         {
-          "profile": "default",
-          "control": "blocked"
-        },
-        {
-          "profile": "clean",
-          "control": "blocked"
+          "profile": "async09",
+          "control": "pass",
+          "diagnostic": "",
+          "base": "fail"
         }
       ],
-      "profile": null,
+      "profile": "async09",
       "fixtures": [],
-      "baseline_ids": [],
-      "control_ids": [],
-      "attempts": []
+      "baseline_ids": [
+        "tests/test_url_for.py::test_routes_with_host"
+      ],
+      "control_ids": [
+        "tests/test_url_for.py::test_routes_with_host"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "tests/test_url_for.py::test_routes_with_host"
+          ],
+          "files": [
+            "sanic/app.py"
+          ],
+          "status": "pass"
+        }
+      ]
     },
     "ansible/9": {
       "status": "verified",
@@ -353,6 +421,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -423,6 +492,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -457,6 +527,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -491,6 +562,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -525,6 +597,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -559,6 +632,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "blocked"
         }
       ],
@@ -581,7 +655,7 @@
       ]
     },
     "black/6": {
-      "status": "unresolved",
+      "status": "verified",
       "base": "fail",
       "control": "pass",
       "selectors": [
@@ -592,11 +666,14 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
       "profile": "default",
-      "fixtures": [],
+      "fixtures": [
+        "tests/data/async_as_identifier.py"
+      ],
       "baseline_ids": [
         "tests/test_black.py::BlackTestCase::test_async_as_identifier",
         "tests/test_black.py::BlackTestCase::test_python37"
@@ -614,51 +691,33 @@
           "files": [
             "black.py"
           ],
-          "status": "fail"
-        },
-        {
-          "ids": [
-            "tests/test_black.py::BlackTestCase::test_async_as_identifier",
-            "tests/test_black.py::BlackTestCase::test_python37"
-          ],
-          "files": [
-            "black.py"
-          ],
-          "status": "fail"
-        },
-        {
-          "ids": [
-            "tests/test_black.py::BlackTestCase::test_async_as_identifier",
-            "tests/test_black.py::BlackTestCase::test_python37"
-          ],
-          "files": [
-            "black.py"
-          ],
-          "status": "fail"
+          "status": "pass"
         }
       ]
     },
     "sanic/2": {
-      "status": "control_blocked",
-      "base": "blocked",
-      "control": "blocked",
+      "status": "baseline_blocked",
+      "base": "pass",
+      "control": "pass",
       "selectors": [
         "tests/test_app.py::test_asyncio_server_start_serving"
       ],
       "environments": [
         {
-          "profile": "default",
-          "control": "blocked"
-        },
-        {
-          "profile": "clean",
-          "control": "blocked"
+          "profile": "async09",
+          "control": "pass",
+          "diagnostic": "",
+          "base": "pass"
         }
       ],
-      "profile": null,
+      "profile": "async09",
       "fixtures": [],
-      "baseline_ids": [],
-      "control_ids": [],
+      "baseline_ids": [
+        "tests/test_app.py::test_asyncio_server_start_serving"
+      ],
+      "control_ids": [
+        "tests/test_app.py::test_asyncio_server_start_serving"
+      ],
       "attempts": []
     },
     "ansible/16": {
@@ -672,6 +731,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -705,9 +765,9 @@
       ]
     },
     "ansible/6": {
-      "status": "control_blocked",
-      "base": "blocked",
-      "control": "blocked",
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
       "selectors": [
         "test/units/galaxy/test_collection_install.py::test_build_requirement_from_path_with_manifest",
         "test/units/galaxy/test_collection_install.py::test_build_requirement_from_path_no_version",
@@ -716,18 +776,42 @@
       "environments": [
         {
           "profile": "default",
-          "control": "blocked"
-        },
-        {
-          "profile": "clean",
-          "control": "blocked"
+          "control": "pass",
+          "diagnostic": "",
+          "base": "fail"
         }
       ],
-      "profile": null,
+      "profile": "default",
       "fixtures": [],
-      "baseline_ids": [],
-      "control_ids": [],
-      "attempts": []
+      "baseline_ids": [
+        "test/units/galaxy/test_collection_install.py::test_add_collection_requirement_to_unknown_installed_version",
+        "test/units/galaxy/test_collection_install.py::test_build_requirement_from_path_no_version",
+        "test/units/galaxy/test_collection_install.py::test_build_requirement_from_path_with_manifest[1.1.1]",
+        "test/units/galaxy/test_collection_install.py::test_build_requirement_from_path_with_manifest[1.1]",
+        "test/units/galaxy/test_collection_install.py::test_build_requirement_from_path_with_manifest[1]"
+      ],
+      "control_ids": [
+        "test/units/galaxy/test_collection_install.py::test_add_collection_requirement_to_unknown_installed_version",
+        "test/units/galaxy/test_collection_install.py::test_build_requirement_from_path_no_version",
+        "test/units/galaxy/test_collection_install.py::test_build_requirement_from_path_with_manifest[1.1.1]",
+        "test/units/galaxy/test_collection_install.py::test_build_requirement_from_path_with_manifest[1.1]",
+        "test/units/galaxy/test_collection_install.py::test_build_requirement_from_path_with_manifest[1]"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "test/units/galaxy/test_collection_install.py::test_add_collection_requirement_to_unknown_installed_version",
+            "test/units/galaxy/test_collection_install.py::test_build_requirement_from_path_no_version",
+            "test/units/galaxy/test_collection_install.py::test_build_requirement_from_path_with_manifest[1.1.1]",
+            "test/units/galaxy/test_collection_install.py::test_build_requirement_from_path_with_manifest[1.1]",
+            "test/units/galaxy/test_collection_install.py::test_build_requirement_from_path_with_manifest[1]"
+          ],
+          "files": [
+            "lib/ansible/galaxy/collection.py"
+          ],
+          "status": "pass"
+        }
+      ]
     },
     "scrapy/3": {
       "status": "verified",
@@ -740,6 +824,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -774,6 +859,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -808,6 +894,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -843,6 +930,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -880,6 +968,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -918,6 +1007,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -955,6 +1045,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -991,6 +1082,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -1031,6 +1123,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -1065,6 +1158,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -1099,6 +1193,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -1133,6 +1228,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -1167,6 +1263,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -1201,6 +1298,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "pass"
         }
       ],
@@ -1225,6 +1323,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -1259,6 +1358,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -1292,19 +1392,33 @@
       "environments": [
         {
           "profile": "default",
-          "control": "blocked"
+          "control": "blocked",
+          "diagnostic": "/usr/local/lib/python3.8/site-packages/_pytest/config/__init__.py:331: PluggyTeardownRaisedWarning: A plugin raised an exception during an old-style hookwrapper teardown.\nPlugin: helpconfig, Hook: pytest_cmdline_parse\nConftestImportFailure: ValueError: fixture is being applied more than once to the same function (from /tmp/work/tests/conftest.py)\nFor more information see https://pluggy.readthedocs.io/en/stable/api_reference.html#pluggy.PluggyTeardownRaisedWarning\n  config = pluginmanager.hook.pytest_cmdline_parse(\nImportError while loading conftest '/tmp/work/tests/conftest.py'.\ntests/conftest.py:6: in <module>\n    pytest.fixture(autouse=True)(httpbin_ca_bundle)\nE   ValueError: fixture is being applied more than once to the same function\n"
         },
         {
-          "profile": "oldpytest",
-          "control": "blocked"
+          "profile": "httpold",
+          "control": "blocked",
+          "diagnostic": "ImportError while loading conftest '/tmp/work/tests/conftest.py'.\ntests/conftest.py:6: in <module>\n    pytest.fixture(autouse=True)(httpbin_ca_bundle)\nE   ValueError: fixture is being applied more than once to the same function\n"
         },
         {
-          "profile": "httpie",
-          "control": "blocked"
+          "profile": "pytest36",
+          "control": "blocked",
+          "diagnostic": "t/pytest36/pluggy/callers.py\", line 196, in _multicall\n    gen.send(outcome)\n  File \"/opt/pytest36/_pytest/helpconfig.py\", line 89, in pytest_cmdline_parse\n    config = outcome.get_result()\n  File \"/opt/pytest36/pluggy/callers.py\", line 76, in get_result\n    raise ex[1].with_traceback(ex[2])\n  File \"/opt/pytest36/pluggy/callers.py\", line 180, in _multicall\n    res = hook_impl.function(*args)\n  File \"/opt/pytest36/_pytest/config/__init__.py\", line 612, in pytest_cmdline_parse\n    self.parse(args)\n  File \"/opt/pytest36/_pytest/config/__init__.py\", line 777, in parse\n    self._preparse(args, addopts=addopts)\n  File \"/opt/pytest36/_pytest/config/__init__.py\", line 729, in _preparse\n    self.pluginmanager.load_setuptools_entrypoints(\"pytest11\")\n  File \"/opt/pytest36/pluggy/manager.py\", line 257, in load_setuptools_entrypoints\n    raise PluginValidationError(\npluggy.manager.PluginValidationError: Plugin 'anyio' could not be loaded: (idna 2.7 (/opt/pytest36), Requirement.parse('idna>=2.8'))!\n"
         },
         {
           "profile": "clean",
-          "control": "blocked"
+          "control": "blocked",
+          "diagnostic": "/usr/local/lib/python3.8/site-packages/_pytest/config/__init__.py:331: PluggyTeardownRaisedWarning: A plugin raised an exception during an old-style hookwrapper teardown.\nPlugin: helpconfig, Hook: pytest_cmdline_parse\nConftestImportFailure: ValueError: fixture is being applied more than once to the same function (from /tmp/work/tests/conftest.py)\nFor more information see https://pluggy.readthedocs.io/en/stable/api_reference.html#pluggy.PluggyTeardownRaisedWarning\n  config = pluginmanager.hook.pytest_cmdline_parse(\nImportError while loading conftest '/tmp/work/tests/conftest.py'.\ntests/conftest.py:6: in <module>\n    pytest.fixture(autouse=True)(httpbin_ca_bundle)\nE   ValueError: fixture is being applied more than once to the same function\n"
+        },
+        {
+          "profile": "oldpytest",
+          "control": "blocked",
+          "diagnostic": "ImportError while loading conftest '/tmp/work/tests/conftest.py'.\ntests/conftest.py:6: in <module>\n    pytest.fixture(autouse=True)(httpbin_ca_bundle)\nE   ValueError: fixture is being applied more than once to the same function\n"
+        },
+        {
+          "profile": "httpie",
+          "control": "blocked",
+          "diagnostic": "/usr/local/lib/python3.8/site-packages/_pytest/config/__init__.py:331: PluggyTeardownRaisedWarning: A plugin raised an exception during an old-style hookwrapper teardown.\nPlugin: helpconfig, Hook: pytest_cmdline_parse\nConftestImportFailure: ValueError: fixture is being applied more than once to the same function (from /tmp/work/tests/conftest.py)\nFor more information see https://pluggy.readthedocs.io/en/stable/api_reference.html#pluggy.PluggyTeardownRaisedWarning\n  config = pluginmanager.hook.pytest_cmdline_parse(\nImportError while loading conftest '/tmp/work/tests/conftest.py'.\ntests/conftest.py:6: in <module>\n    pytest.fixture(autouse=True)(httpbin_ca_bundle)\nE   ValueError: fixture is being applied more than once to the same function\n"
         }
       ],
       "profile": null,
@@ -1330,11 +1444,13 @@
       "environments": [
         {
           "profile": "default",
-          "control": "blocked"
+          "control": "blocked",
+          "diagnostic": "dule test_serialize_response_model.py>])\n\nERROR: not found: /tmp/work/tests/test_serialize_response_model.py::test_valid_exclude_unset\n(no name '/tmp/work/tests/test_serialize_response_model.py::test_valid_exclude_unset' in any of [<Module test_serialize_response_model.py>])\n\nERROR: not found: /tmp/work/tests/test_serialize_response_model.py::test_coerce_exclude_unset\n(no name '/tmp/work/tests/test_serialize_response_model.py::test_coerce_exclude_unset' in any of [<Module test_serialize_response_model.py>])\n\nERROR: not found: /tmp/work/tests/test_serialize_response_model.py::test_validlist_exclude_unset\n(no name '/tmp/work/tests/test_serialize_response_model.py::test_validlist_exclude_unset' in any of [<Module test_serialize_response_model.py>])\n\nERROR: not found: /tmp/work/tests/test_serialize_response_model.py::test_validdict_exclude_unset\n(no name '/tmp/work/tests/test_serialize_response_model.py::test_validdict_exclude_unset' in any of [<Module test_serialize_response_model.py>])\n\n"
         },
         {
           "profile": "fa13",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -1390,6 +1506,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -1424,6 +1541,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -1458,6 +1576,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -1498,6 +1617,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -1532,6 +1652,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -1566,6 +1687,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -1590,27 +1712,39 @@
       ]
     },
     "ansible/13": {
-      "status": "control_blocked",
-      "base": "blocked",
-      "control": "blocked",
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
       "selectors": [
         "test/units/cli/test_galaxy.py::test_collection_install_with_url"
       ],
       "environments": [
         {
           "profile": "default",
-          "control": "blocked"
-        },
-        {
-          "profile": "clean",
-          "control": "blocked"
+          "control": "pass",
+          "diagnostic": "",
+          "base": "fail"
         }
       ],
-      "profile": null,
+      "profile": "default",
       "fixtures": [],
-      "baseline_ids": [],
-      "control_ids": [],
-      "attempts": []
+      "baseline_ids": [
+        "test/units/cli/test_galaxy.py::test_collection_install_with_url"
+      ],
+      "control_ids": [
+        "test/units/cli/test_galaxy.py::test_collection_install_with_url"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "test/units/cli/test_galaxy.py::test_collection_install_with_url"
+          ],
+          "files": [
+            "lib/ansible/cli/galaxy.py"
+          ],
+          "status": "pass"
+        }
+      ]
     },
     "youtube-dl/7": {
       "status": "verified",
@@ -1623,6 +1757,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -1657,6 +1792,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -1692,6 +1828,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -1729,6 +1866,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -1766,6 +1904,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -1800,6 +1939,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -1835,6 +1975,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -1881,6 +2022,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -1915,6 +2057,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -1958,6 +2101,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -1992,6 +2136,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -2026,6 +2171,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -2061,6 +2207,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -2098,6 +2245,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -2135,6 +2283,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -2159,27 +2308,39 @@
       ]
     },
     "ansible/18": {
-      "status": "control_blocked",
-      "base": "blocked",
-      "control": "blocked",
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
       "selectors": [
         "test/units/cli/test_galaxy.py::test_collection_default"
       ],
       "environments": [
         {
           "profile": "default",
-          "control": "blocked"
-        },
-        {
-          "profile": "clean",
-          "control": "blocked"
+          "control": "pass",
+          "diagnostic": "",
+          "base": "fail"
         }
       ],
-      "profile": null,
+      "profile": "default",
       "fixtures": [],
-      "baseline_ids": [],
-      "control_ids": [],
-      "attempts": []
+      "baseline_ids": [
+        "test/units/cli/test_galaxy.py::test_collection_default[collection_skeleton0]"
+      ],
+      "control_ids": [
+        "test/units/cli/test_galaxy.py::test_collection_default[collection_skeleton0]"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "test/units/cli/test_galaxy.py::test_collection_default[collection_skeleton0]"
+          ],
+          "files": [
+            "lib/ansible/cli/galaxy.py"
+          ],
+          "status": "pass"
+        }
+      ]
     },
     "tornado/15": {
       "status": "verified",
@@ -2192,6 +2353,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -2226,6 +2388,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -2260,6 +2423,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -2294,6 +2458,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -2328,6 +2493,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -2362,6 +2528,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -2554,31 +2721,38 @@
       "environments": [
         {
           "profile": "default",
-          "control": "blocked"
+          "control": "blocked",
+          "diagnostic": "io-0.21.2, mock-3.11.1\nasyncio: mode=strict\ncollecting ... collected 0 items / 1 error\n\n==================================== ERRORS ====================================\n__________ ERROR collecting tests/test_additional_responses_router.py __________\ntests/test_additional_responses_router.py:1: in <module>\n    from fastapi import APIRouter, FastAPI\nfastapi/__init__.py:7: in <module>\n    from .applications import FastAPI\nfastapi/applications.py:3: in <module>\n    from fastapi import routing\nfastapi/routing.py:6: in <module>\n    from fastapi import params\nfastapi/params.py:14: in <module>\n    class Param(Schema):\nE   TypeError: cannot create 'cython_function_or_method' instances\n=============================== 1 error in 0.06s ===============================\nERROR: not found: /tmp/work/tests/test_additional_responses_router.py::test_openapi_schema\n(no name '/tmp/work/tests/test_additional_responses_router.py::test_openapi_schema' in any of [<Module test_additional_responses_router.py>])\n\n"
         },
         {
           "profile": "fa13",
-          "control": "blocked"
+          "control": "blocked",
+          "diagnostic": "io-0.21.2, mock-3.11.1\nasyncio: mode=strict\ncollecting ... collected 0 items / 1 error\n\n==================================== ERRORS ====================================\n__________ ERROR collecting tests/test_additional_responses_router.py __________\ntests/test_additional_responses_router.py:1: in <module>\n    from fastapi import APIRouter, FastAPI\nfastapi/__init__.py:7: in <module>\n    from .applications import FastAPI\nfastapi/applications.py:3: in <module>\n    from fastapi import routing\nfastapi/routing.py:6: in <module>\n    from fastapi import params\nfastapi/params.py:14: in <module>\n    class Param(Schema):\nE   TypeError: cannot create 'cython_function_or_method' instances\n=============================== 1 error in 0.07s ===============================\nERROR: not found: /tmp/work/tests/test_additional_responses_router.py::test_openapi_schema\n(no name '/tmp/work/tests/test_additional_responses_router.py::test_openapi_schema' in any of [<Module test_additional_responses_router.py>])\n\n"
         },
         {
           "profile": "forms",
-          "control": "blocked"
+          "control": "blocked",
+          "diagnostic": "io-0.21.2, mock-3.11.1\nasyncio: mode=strict\ncollecting ... collected 0 items / 1 error\n\n==================================== ERRORS ====================================\n__________ ERROR collecting tests/test_additional_responses_router.py __________\ntests/test_additional_responses_router.py:1: in <module>\n    from fastapi import APIRouter, FastAPI\nfastapi/__init__.py:7: in <module>\n    from .applications import FastAPI\nfastapi/applications.py:3: in <module>\n    from fastapi import routing\nfastapi/routing.py:6: in <module>\n    from fastapi import params\nfastapi/params.py:14: in <module>\n    class Param(Schema):\nE   TypeError: cannot create 'cython_function_or_method' instances\n=============================== 1 error in 0.06s ===============================\nERROR: not found: /tmp/work/tests/test_additional_responses_router.py::test_openapi_schema\n(no name '/tmp/work/tests/test_additional_responses_router.py::test_openapi_schema' in any of [<Module test_additional_responses_router.py>])\n\n"
         },
         {
           "profile": "fa32",
-          "control": "fail"
+          "control": "fail",
+          "diagnostic": "l__\n    await route(scope, receive, send)\n/opt/fa32/starlette/routing.py:208: in __call__\n    await self.app(scope, receive, send)\n/opt/fa32/starlette/routing.py:43: in app\n    response = await run_in_threadpool(func, request)\n/opt/fa32/starlette/concurrency.py:25: in run_in_threadpool\n    return await loop.run_in_executor(None, func, *args)\n/usr/local/lib/python3.8/concurrent/futures/thread.py:57: in run\n    result = self.fn(*self.args, **self.kwargs)\nfastapi/applications.py:83: in <lambda>\n    lambda req: JSONResponse(self.openapi()),\nfastapi/applications.py:69: in openapi\n    self.openapi_schema = get_openapi(\nfastapi/openapi/utils.py:245: in get_openapi\n    flat_models = get_flat_models_from_routes(routes)\nfastapi/utils.py:35: in get_flat_models_from_routes\n    flat_models = get_flat_models_from_fields(\nE   TypeError: get_flat_models_from_fields() missing 1 required positional argument: 'known_models'\n============================== 1 failed in 0.16s ===============================\n"
         },
         {
           "profile": "fa30",
-          "control": "fail"
+          "control": "fail",
+          "diagnostic": "l__\n    await route(scope, receive, send)\n/opt/fa30/starlette/routing.py:208: in __call__\n    await self.app(scope, receive, send)\n/opt/fa30/starlette/routing.py:43: in app\n    response = await run_in_threadpool(func, request)\n/opt/fa30/starlette/concurrency.py:25: in run_in_threadpool\n    return await loop.run_in_executor(None, func, *args)\n/usr/local/lib/python3.8/concurrent/futures/thread.py:57: in run\n    result = self.fn(*self.args, **self.kwargs)\nfastapi/applications.py:83: in <lambda>\n    lambda req: JSONResponse(self.openapi()),\nfastapi/applications.py:69: in openapi\n    self.openapi_schema = get_openapi(\nfastapi/openapi/utils.py:245: in get_openapi\n    flat_models = get_flat_models_from_routes(routes)\nfastapi/utils.py:35: in get_flat_models_from_routes\n    flat_models = get_flat_models_from_fields(\nE   TypeError: get_flat_models_from_fields() missing 1 required positional argument: 'known_models'\n============================== 1 failed in 0.16s ===============================\n"
         },
         {
           "profile": "fa18",
-          "control": "fail"
+          "control": "fail",
+          "diagnostic": "_____ test_openapi_schema ______________________________\ntests/test_additional_responses_router.py:75: in test_openapi_schema\n    response = client.get(\"/openapi.json\")\n/usr/local/lib/python3.8/site-packages/requests/sessions.py:602: in get\n    return self.request(\"GET\", url, **kwargs)\n/opt/fa18/starlette/testclient.py:366: in request\n    return super().request(\n/usr/local/lib/python3.8/site-packages/requests/sessions.py:589: in request\n    resp = self.send(prep, **send_kwargs)\n/usr/local/lib/python3.8/site-packages/requests/sessions.py:703: in send\n    r = adapter.send(request, **kwargs)\n/opt/fa18/starlette/testclient.py:211: in send\n    raise exc from None\n/opt/fa18/starlette/testclient.py:207: in send\n    connection = self.app(scope)\n/opt/fa18/starlette/applications.py:161: in __call__\n    return self.lifespan_middleware(scope)\nE   AttributeError: 'FastAPI' object has no attribute 'lifespan_middleware'\n============================== 1 failed in 0.12s ===============================\n"
         },
         {
           "profile": "legacy",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -2613,6 +2787,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -2646,31 +2821,38 @@
       "environments": [
         {
           "profile": "default",
-          "control": "blocked"
+          "control": "blocked",
+          "diagnostic": ", asyncio-0.21.2, mock-3.11.1\nasyncio: mode=strict\ncollecting ... collected 0 items / 1 error\n\n==================================== ERRORS ====================================\n_____________ ERROR collecting tests/test_additional_properties.py _____________\ntests/test_additional_properties.py:3: in <module>\n    from fastapi import FastAPI\nfastapi/__init__.py:7: in <module>\n    from .applications import FastAPI\nfastapi/applications.py:3: in <module>\n    from fastapi import routing\nfastapi/routing.py:6: in <module>\n    from fastapi import params\nfastapi/params.py:14: in <module>\n    class Param(Schema):\nE   TypeError: cannot create 'cython_function_or_method' instances\n=============================== 1 error in 0.06s ===============================\nERROR: not found: /tmp/work/tests/test_additional_properties.py::test_additional_properties_schema\n(no name '/tmp/work/tests/test_additional_properties.py::test_additional_properties_schema' in any of [<Module test_additional_properties.py>])\n\n"
         },
         {
           "profile": "fa13",
-          "control": "blocked"
+          "control": "blocked",
+          "diagnostic": ", asyncio-0.21.2, mock-3.11.1\nasyncio: mode=strict\ncollecting ... collected 0 items / 1 error\n\n==================================== ERRORS ====================================\n_____________ ERROR collecting tests/test_additional_properties.py _____________\ntests/test_additional_properties.py:3: in <module>\n    from fastapi import FastAPI\nfastapi/__init__.py:7: in <module>\n    from .applications import FastAPI\nfastapi/applications.py:3: in <module>\n    from fastapi import routing\nfastapi/routing.py:6: in <module>\n    from fastapi import params\nfastapi/params.py:14: in <module>\n    class Param(Schema):\nE   TypeError: cannot create 'cython_function_or_method' instances\n=============================== 1 error in 0.06s ===============================\nERROR: not found: /tmp/work/tests/test_additional_properties.py::test_additional_properties_schema\n(no name '/tmp/work/tests/test_additional_properties.py::test_additional_properties_schema' in any of [<Module test_additional_properties.py>])\n\n"
         },
         {
           "profile": "forms",
-          "control": "blocked"
+          "control": "blocked",
+          "diagnostic": ", asyncio-0.21.2, mock-3.11.1\nasyncio: mode=strict\ncollecting ... collected 0 items / 1 error\n\n==================================== ERRORS ====================================\n_____________ ERROR collecting tests/test_additional_properties.py _____________\ntests/test_additional_properties.py:3: in <module>\n    from fastapi import FastAPI\nfastapi/__init__.py:7: in <module>\n    from .applications import FastAPI\nfastapi/applications.py:3: in <module>\n    from fastapi import routing\nfastapi/routing.py:6: in <module>\n    from fastapi import params\nfastapi/params.py:14: in <module>\n    class Param(Schema):\nE   TypeError: cannot create 'cython_function_or_method' instances\n=============================== 1 error in 0.06s ===============================\nERROR: not found: /tmp/work/tests/test_additional_properties.py::test_additional_properties_schema\n(no name '/tmp/work/tests/test_additional_properties.py::test_additional_properties_schema' in any of [<Module test_additional_properties.py>])\n\n"
         },
         {
           "profile": "fa32",
-          "control": "fail"
+          "control": "fail",
+          "diagnostic": "l__\n    await route(scope, receive, send)\n/opt/fa32/starlette/routing.py:208: in __call__\n    await self.app(scope, receive, send)\n/opt/fa32/starlette/routing.py:43: in app\n    response = await run_in_threadpool(func, request)\n/opt/fa32/starlette/concurrency.py:25: in run_in_threadpool\n    return await loop.run_in_executor(None, func, *args)\n/usr/local/lib/python3.8/concurrent/futures/thread.py:57: in run\n    result = self.fn(*self.args, **self.kwargs)\nfastapi/applications.py:83: in <lambda>\n    lambda req: JSONResponse(self.openapi()),\nfastapi/applications.py:69: in openapi\n    self.openapi_schema = get_openapi(\nfastapi/openapi/utils.py:227: in get_openapi\n    flat_models = get_flat_models_from_routes(routes)\nfastapi/utils.py:33: in get_flat_models_from_routes\n    flat_models = get_flat_models_from_fields(\nE   TypeError: get_flat_models_from_fields() missing 1 required positional argument: 'known_models'\n============================== 1 failed in 0.16s ===============================\n"
         },
         {
           "profile": "fa30",
-          "control": "fail"
+          "control": "fail",
+          "diagnostic": "l__\n    await route(scope, receive, send)\n/opt/fa30/starlette/routing.py:208: in __call__\n    await self.app(scope, receive, send)\n/opt/fa30/starlette/routing.py:43: in app\n    response = await run_in_threadpool(func, request)\n/opt/fa30/starlette/concurrency.py:25: in run_in_threadpool\n    return await loop.run_in_executor(None, func, *args)\n/usr/local/lib/python3.8/concurrent/futures/thread.py:57: in run\n    result = self.fn(*self.args, **self.kwargs)\nfastapi/applications.py:83: in <lambda>\n    lambda req: JSONResponse(self.openapi()),\nfastapi/applications.py:69: in openapi\n    self.openapi_schema = get_openapi(\nfastapi/openapi/utils.py:227: in get_openapi\n    flat_models = get_flat_models_from_routes(routes)\nfastapi/utils.py:33: in get_flat_models_from_routes\n    flat_models = get_flat_models_from_fields(\nE   TypeError: get_flat_models_from_fields() missing 1 required positional argument: 'known_models'\n============================== 1 failed in 0.16s ===============================\n"
         },
         {
           "profile": "fa18",
-          "control": "fail"
+          "control": "fail",
+          "diagnostic": "ional_properties_schema _______________________\ntests/test_additional_properties.py:102: in test_additional_properties_schema\n    response = client.get(\"/openapi.json\")\n/usr/local/lib/python3.8/site-packages/requests/sessions.py:602: in get\n    return self.request(\"GET\", url, **kwargs)\n/opt/fa18/starlette/testclient.py:366: in request\n    return super().request(\n/usr/local/lib/python3.8/site-packages/requests/sessions.py:589: in request\n    resp = self.send(prep, **send_kwargs)\n/usr/local/lib/python3.8/site-packages/requests/sessions.py:703: in send\n    r = adapter.send(request, **kwargs)\n/opt/fa18/starlette/testclient.py:211: in send\n    raise exc from None\n/opt/fa18/starlette/testclient.py:207: in send\n    connection = self.app(scope)\n/opt/fa18/starlette/applications.py:161: in __call__\n    return self.lifespan_middleware(scope)\nE   AttributeError: 'FastAPI' object has no attribute 'lifespan_middleware'\n============================== 1 failed in 0.12s ===============================\n"
         },
         {
           "profile": "legacy",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -2705,6 +2887,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -2740,6 +2923,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -2778,6 +2962,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -2815,6 +3000,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -2839,31 +3025,39 @@
       ]
     },
     "keras/35": {
-      "status": "control_blocked",
-      "base": "blocked",
-      "control": "blocked",
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
       "selectors": [
         "tests/keras/preprocessing/image_test.py::TestImage::test_directory_iterator"
       ],
       "environments": [
         {
           "profile": "default",
-          "control": "blocked"
-        },
-        {
-          "profile": "oldpytest",
-          "control": "blocked"
-        },
-        {
-          "profile": "clean",
-          "control": "blocked"
+          "control": "pass",
+          "diagnostic": "",
+          "base": "fail"
         }
       ],
-      "profile": null,
+      "profile": "default",
       "fixtures": [],
-      "baseline_ids": [],
-      "control_ids": [],
-      "attempts": []
+      "baseline_ids": [
+        "tests/keras/preprocessing/image_test.py::TestImage::test_directory_iterator"
+      ],
+      "control_ids": [
+        "tests/keras/preprocessing/image_test.py::TestImage::test_directory_iterator"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "tests/keras/preprocessing/image_test.py::TestImage::test_directory_iterator"
+          ],
+          "files": [
+            "keras/preprocessing/image.py"
+          ],
+          "status": "pass"
+        }
+      ]
     },
     "keras/11": {
       "status": "verified",
@@ -2876,6 +3070,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -2910,6 +3105,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -2934,35 +3130,44 @@
       ]
     },
     "keras/22": {
-      "status": "control_blocked",
-      "base": "blocked",
-      "control": "blocked",
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
       "selectors": [
         "tests/keras/layers/core_test.py::test_sequential_as_downstream_of_masking_layer"
       ],
       "environments": [
         {
           "profile": "default",
-          "control": "blocked"
+          "control": "blocked",
+          "diagnostic": "io: mode=strict\ncollecting ... collected 0 items / 1 error\n\n==================================== ERRORS ====================================\n_______________ ERROR collecting tests/keras/layers/core_test.py _______________\ntests/keras/layers/core_test.py:5: in <module>\n    from keras import backend as K\nkeras/__init__.py:5: in <module>\n    from . import applications\nkeras/applications/__init__.py:13: in <module>\n    keras_applications.set_keras_submodules(\nE   AttributeError: module 'keras_applications' has no attribute 'set_keras_submodules'\n------------------------------- Captured stderr --------------------------------\nUsing TensorFlow backend.\n========================= 7 warnings, 1 error in 2.85s =========================\nERROR: not found: /tmp/work/tests/keras/layers/core_test.py::test_sequential_as_downstream_of_masking_layer\n(no name '/tmp/work/tests/keras/layers/core_test.py::test_sequential_as_downstream_of_masking_layer' in any of [<Module tests/keras/layers/core_test.py>])\n\n"
         },
         {
-          "profile": "oldpytest",
-          "control": "blocked"
-        },
-        {
-          "profile": "httpie",
-          "control": "blocked"
-        },
-        {
-          "profile": "clean",
-          "control": "blocked"
+          "profile": "legacykeras",
+          "control": "pass",
+          "diagnostic": "",
+          "base": "fail"
         }
       ],
-      "profile": null,
+      "profile": "legacykeras",
       "fixtures": [],
-      "baseline_ids": [],
-      "control_ids": [],
-      "attempts": []
+      "baseline_ids": [
+        "tests/keras/layers/core_test.py::test_sequential_as_downstream_of_masking_layer"
+      ],
+      "control_ids": [
+        "tests/keras/layers/core_test.py::test_sequential_as_downstream_of_masking_layer"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "tests/keras/layers/core_test.py::test_sequential_as_downstream_of_masking_layer"
+          ],
+          "files": [
+            "keras/engine/input_layer.py"
+          ],
+          "status": "pass"
+        }
+      ]
     },
     "keras/25": {
       "status": "verified",
@@ -2975,6 +3180,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -2999,35 +3205,44 @@
       ]
     },
     "keras/21": {
-      "status": "control_blocked",
-      "base": "blocked",
-      "control": "blocked",
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
       "selectors": [
         "tests/keras/test_callbacks.py::test_EarlyStopping_final_weights_when_restoring_model_weights"
       ],
       "environments": [
         {
           "profile": "default",
-          "control": "blocked"
+          "control": "blocked",
+          "diagnostic": "ecting ... collected 0 items / 1 error\n\n==================================== ERRORS ====================================\n________________ ERROR collecting tests/keras/test_callbacks.py ________________\ntests/keras/test_callbacks.py:9: in <module>\n    from keras import optimizers\nkeras/__init__.py:5: in <module>\n    from . import applications\nkeras/applications/__init__.py:13: in <module>\n    keras_applications.set_keras_submodules(\nE   AttributeError: module 'keras_applications' has no attribute 'set_keras_submodules'\n------------------------------- Captured stderr --------------------------------\nUsing TensorFlow backend.\n========================= 7 warnings, 1 error in 2.87s =========================\nERROR: not found: /tmp/work/tests/keras/test_callbacks.py::test_EarlyStopping_final_weights_when_restoring_model_weights\n(no name '/tmp/work/tests/keras/test_callbacks.py::test_EarlyStopping_final_weights_when_restoring_model_weights' in any of [<Module tests/keras/test_callbacks.py>])\n\n"
         },
         {
-          "profile": "oldpytest",
-          "control": "blocked"
-        },
-        {
-          "profile": "httpie",
-          "control": "blocked"
-        },
-        {
-          "profile": "clean",
-          "control": "blocked"
+          "profile": "legacykeras",
+          "control": "pass",
+          "diagnostic": "",
+          "base": "fail"
         }
       ],
-      "profile": null,
+      "profile": "legacykeras",
       "fixtures": [],
-      "baseline_ids": [],
-      "control_ids": [],
-      "attempts": []
+      "baseline_ids": [
+        "tests/keras/test_callbacks.py::test_EarlyStopping_final_weights_when_restoring_model_weights"
+      ],
+      "control_ids": [
+        "tests/keras/test_callbacks.py::test_EarlyStopping_final_weights_when_restoring_model_weights"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "tests/keras/test_callbacks.py::test_EarlyStopping_final_weights_when_restoring_model_weights"
+          ],
+          "files": [
+            "keras/callbacks.py"
+          ],
+          "status": "pass"
+        }
+      ]
     },
     "keras/41": {
       "status": "verified",
@@ -3040,6 +3255,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -3074,6 +3290,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -3109,6 +3326,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -3146,6 +3364,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -3205,6 +3424,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -3239,6 +3459,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -3273,6 +3494,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -3307,6 +3529,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -3331,31 +3554,39 @@
       ]
     },
     "keras/5": {
-      "status": "control_blocked",
-      "base": "blocked",
-      "control": "blocked",
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
       "selectors": [
         "tests/keras/utils/data_utils_test.py::test_data_utils"
       ],
       "environments": [
         {
           "profile": "default",
-          "control": "blocked"
-        },
-        {
-          "profile": "oldpytest",
-          "control": "blocked"
-        },
-        {
-          "profile": "clean",
-          "control": "blocked"
+          "control": "pass",
+          "diagnostic": "",
+          "base": "fail"
         }
       ],
-      "profile": null,
+      "profile": "default",
       "fixtures": [],
-      "baseline_ids": [],
-      "control_ids": [],
-      "attempts": []
+      "baseline_ids": [
+        "tests/keras/utils/data_utils_test.py::test_data_utils"
+      ],
+      "control_ids": [
+        "tests/keras/utils/data_utils_test.py::test_data_utils"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "tests/keras/utils/data_utils_test.py::test_data_utils"
+          ],
+          "files": [
+            "keras/utils/data_utils.py"
+          ],
+          "status": "pass"
+        }
+      ]
     },
     "keras/37": {
       "status": "verified",
@@ -3368,6 +3599,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -3392,31 +3624,39 @@
       ]
     },
     "keras/30": {
-      "status": "control_blocked",
-      "base": "blocked",
-      "control": "blocked",
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
       "selectors": [
         "tests/keras/engine/test_training.py::test_model_with_external_loss"
       ],
       "environments": [
         {
           "profile": "default",
-          "control": "blocked"
-        },
-        {
-          "profile": "oldpytest",
-          "control": "blocked"
-        },
-        {
-          "profile": "clean",
-          "control": "blocked"
+          "control": "pass",
+          "diagnostic": "",
+          "base": "fail"
         }
       ],
-      "profile": null,
+      "profile": "default",
       "fixtures": [],
-      "baseline_ids": [],
-      "control_ids": [],
-      "attempts": []
+      "baseline_ids": [
+        "tests/keras/engine/test_training.py::test_model_with_external_loss"
+      ],
+      "control_ids": [
+        "tests/keras/engine/test_training.py::test_model_with_external_loss"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "tests/keras/engine/test_training.py::test_model_with_external_loss"
+          ],
+          "files": [
+            "keras/engine/training.py"
+          ],
+          "status": "pass"
+        }
+      ]
     },
     "keras/20": {
       "status": "verified",
@@ -3429,6 +3669,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -3462,7 +3703,7 @@
       ]
     },
     "keras/9": {
-      "status": "unresolved",
+      "status": "verified",
       "base": "fail",
       "control": "pass",
       "selectors": [
@@ -3472,6 +3713,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -3504,35 +3746,52 @@
             null
           ],
           "status": "empty"
+        },
+        {
+          "ids": [
+            "tests/test_doc_auto_generation.py::test_doc_lists[docs_descriptor1]"
+          ],
+          "files": [
+            "docs/autogen.py"
+          ],
+          "status": "pass"
         }
       ]
     },
     "keras/13": {
-      "status": "control_blocked",
-      "base": "blocked",
-      "control": "blocked",
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
       "selectors": [
         "tests/keras/engine/test_training.py::test_model_methods"
       ],
       "environments": [
         {
           "profile": "default",
-          "control": "blocked"
-        },
-        {
-          "profile": "oldpytest",
-          "control": "blocked"
-        },
-        {
-          "profile": "clean",
-          "control": "blocked"
+          "control": "pass",
+          "diagnostic": "",
+          "base": "fail"
         }
       ],
-      "profile": null,
+      "profile": "default",
       "fixtures": [],
-      "baseline_ids": [],
-      "control_ids": [],
-      "attempts": []
+      "baseline_ids": [
+        "tests/keras/engine/test_training.py::test_model_methods"
+      ],
+      "control_ids": [
+        "tests/keras/engine/test_training.py::test_model_methods"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "tests/keras/engine/test_training.py::test_model_methods"
+          ],
+          "files": [
+            "keras/engine/training_generator.py"
+          ],
+          "status": "pass"
+        }
+      ]
     },
     "keras/44": {
       "status": "verified",
@@ -3545,6 +3804,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -3575,35 +3835,39 @@
       ]
     },
     "keras/42": {
-      "status": "control_blocked",
-      "base": "blocked",
-      "control": "blocked",
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
       "selectors": [
         "tests/keras/engine/test_training.py::test_model_methods"
       ],
       "environments": [
         {
           "profile": "default",
-          "control": "blocked"
-        },
-        {
-          "profile": "oldpytest",
-          "control": "blocked"
-        },
-        {
-          "profile": "httpie",
-          "control": "blocked"
-        },
-        {
-          "profile": "clean",
-          "control": "blocked"
+          "control": "pass",
+          "diagnostic": "",
+          "base": "fail"
         }
       ],
-      "profile": null,
+      "profile": "default",
       "fixtures": [],
-      "baseline_ids": [],
-      "control_ids": [],
-      "attempts": []
+      "baseline_ids": [
+        "tests/keras/engine/test_training.py::test_model_methods"
+      ],
+      "control_ids": [
+        "tests/keras/engine/test_training.py::test_model_methods"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "tests/keras/engine/test_training.py::test_model_methods"
+          ],
+          "files": [
+            "keras/engine/training.py"
+          ],
+          "status": "pass"
+        }
+      ]
     },
     "keras/40": {
       "status": "verified",
@@ -3616,6 +3880,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -3640,35 +3905,44 @@
       ]
     },
     "keras/23": {
-      "status": "control_blocked",
-      "base": "blocked",
-      "control": "blocked",
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
       "selectors": [
         "tests/keras/test_sequential_model.py::test_nested_sequential_deferred_build"
       ],
       "environments": [
         {
           "profile": "default",
-          "control": "blocked"
+          "control": "blocked",
+          "diagnostic": ": mode=strict\ncollecting ... ERROR: not found: /tmp/work/tests/keras/test_sequential_model.py::test_nested_sequential_deferred_build\n(no name '/tmp/work/tests/keras/test_sequential_model.py::test_nested_sequential_deferred_build' in any of [<Module tests/keras/test_sequential_model.py>])\n\ncollected 0 items / 1 error\n\n==================================== ERRORS ====================================\n____________ ERROR collecting tests/keras/test_sequential_model.py _____________\ntests/keras/test_sequential_model.py:8: in <module>\n    from keras import backend as K\nkeras/__init__.py:5: in <module>\n    from . import applications\nkeras/applications/__init__.py:13: in <module>\n    keras_applications.set_keras_submodules(\nE   AttributeError: module 'keras_applications' has no attribute 'set_keras_submodules'\n------------------------------- Captured stderr --------------------------------\nUsing TensorFlow backend.\n========================= 6 warnings, 1 error in 1.86s =========================\n"
         },
         {
-          "profile": "oldpytest",
-          "control": "blocked"
-        },
-        {
-          "profile": "httpie",
-          "control": "blocked"
-        },
-        {
-          "profile": "clean",
-          "control": "blocked"
+          "profile": "legacykeras",
+          "control": "pass",
+          "diagnostic": "",
+          "base": "fail"
         }
       ],
-      "profile": null,
+      "profile": "legacykeras",
       "fixtures": [],
-      "baseline_ids": [],
-      "control_ids": [],
-      "attempts": []
+      "baseline_ids": [
+        "tests/keras/test_sequential_model.py::test_nested_sequential_deferred_build"
+      ],
+      "control_ids": [
+        "tests/keras/test_sequential_model.py::test_nested_sequential_deferred_build"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "tests/keras/test_sequential_model.py::test_nested_sequential_deferred_build"
+          ],
+          "files": [
+            "keras/engine/sequential.py"
+          ],
+          "status": "pass"
+        }
+      ]
     },
     "keras/18": {
       "status": "verified",
@@ -3681,6 +3955,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -3715,6 +3990,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -3739,35 +4015,43 @@
       ]
     },
     "keras/10": {
-      "status": "control_blocked",
-      "base": "blocked",
-      "control": "blocked",
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
       "selectors": [
         "tests/keras/engine/test_training.py::test_sample_weights"
       ],
       "environments": [
         {
           "profile": "default",
-          "control": "blocked"
-        },
-        {
-          "profile": "oldpytest",
-          "control": "blocked"
-        },
-        {
-          "profile": "clean",
-          "control": "blocked"
+          "control": "pass",
+          "diagnostic": "",
+          "base": "fail"
         }
       ],
-      "profile": null,
+      "profile": "default",
       "fixtures": [],
-      "baseline_ids": [],
-      "control_ids": [],
-      "attempts": []
+      "baseline_ids": [
+        "tests/keras/engine/test_training.py::test_sample_weights"
+      ],
+      "control_ids": [
+        "tests/keras/engine/test_training.py::test_sample_weights"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "tests/keras/engine/test_training.py::test_sample_weights"
+          ],
+          "files": [
+            "keras/engine/training_utils.py"
+          ],
+          "status": "pass"
+        }
+      ]
     },
     "keras/17": {
-      "status": "verified",
-      "base": "fail",
+      "status": "baseline_blocked",
+      "base": "pass",
       "control": "pass",
       "selectors": [
         "tests/keras/metrics_test.py::test_sparse_categorical_accuracy_correctness"
@@ -3776,7 +4060,8 @@
         {
           "profile": "default",
           "control": "pass",
-          "base": "fail"
+          "diagnostic": "",
+          "base": "pass"
         }
       ],
       "profile": "default",
@@ -3787,17 +4072,7 @@
       "control_ids": [
         "tests/keras/metrics_test.py::test_sparse_categorical_accuracy_correctness"
       ],
-      "attempts": [
-        {
-          "ids": [
-            "tests/keras/metrics_test.py::test_sparse_categorical_accuracy_correctness"
-          ],
-          "files": [
-            "keras/metrics.py"
-          ],
-          "status": "pass"
-        }
-      ]
+      "attempts": []
     },
     "keras/19": {
       "status": "verified",
@@ -3811,6 +4086,7 @@
         {
           "profile": "default",
           "control": "pass",
+          "diagnostic": "",
           "base": "fail"
         }
       ],
@@ -3838,9 +4114,9 @@
       ]
     },
     "keras/16": {
-      "status": "control_blocked",
+      "status": "verified",
       "base": "fail",
-      "control": "fail",
+      "control": "pass",
       "selectors": [
         "tests/keras/test_sequential_model.py::test_sequential",
         "tests/keras/test_sequential_model.py::test_sequential_deferred_build"
@@ -3848,18 +4124,12 @@
       "environments": [
         {
           "profile": "default",
-          "control": "fail"
-        },
-        {
-          "profile": "oldpytest",
-          "control": "fail"
-        },
-        {
-          "profile": "clean",
-          "control": "fail"
+          "control": "pass",
+          "diagnostic": "",
+          "base": "fail"
         }
       ],
-      "profile": null,
+      "profile": "default",
       "fixtures": [],
       "baseline_ids": [
         "tests/keras/test_sequential_model.py::test_sequential",
@@ -3869,7 +4139,18 @@
         "tests/keras/test_sequential_model.py::test_sequential",
         "tests/keras/test_sequential_model.py::test_sequential_deferred_build"
       ],
-      "attempts": []
+      "attempts": [
+        {
+          "ids": [
+            "tests/keras/test_sequential_model.py::test_sequential",
+            "tests/keras/test_sequential_model.py::test_sequential_deferred_build"
+          ],
+          "files": [
+            "keras/engine/sequential.py"
+          ],
+          "status": "pass"
+        }
+      ]
     }
   }
 }
