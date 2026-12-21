@@ -2,9 +2,11 @@
 
 ## Follow-up on 105 additional bugs
 
-[Docker run 50626291055](https://github.com/charanneelam123-dot/RepoPilot/actions/runs/50626291055) · [Case evidence](docs/assets/followup.json) · [Frozen manifest](bench/holdout.json)
+[Docker run 50714255008](https://github.com/charanneelam123-dot/RepoPilot/actions/runs/50714255008) · [Case evidence](docs/assets/followup.json) · [Frozen manifest](bench/holdout.json)
 
-**98/105 (93.3%)** went from failing to passing with identical test IDs. Three more originally failed during import. After model edits, those tests ran and passed with the same IDs as the maintainer control. Including these gives **101/105 (96.2%)** under a broader definition. Three originals already passed and one maintainer control failed.
+**100/105 (95.24%)** failed before repair and passed afterward with identical test IDs. Tornado/3 and Scrapy/24 reproduced in historical environments and passed with [model-generated patches](bench/held-9.jsonl). The [previous replay](https://github.com/charanneelam123-dot/RepoPilot/actions/runs/50714203863) also verified 100 cases.
+
+Five cases remain outside the strict score. YouTube-dl/38, YouTube-dl/40 and Scrapy/33 failed during import before tests could run. Their patched versions passed the same tests as the maintainer controls. Black/21 and Scrapy/11 already passed on the original code under both Python 3.8.20 and 3.8.3.
 
 The first frozen evaluation produced 80/105. Later rounds used corrected dependencies and fixtures, more model retries and coordinated multi-file edits. Humans adjusted the harness and restarted runs. The model selected files and generated patches without rule-based fixes. This is development on a previously held-out set, not an untouched first-pass score. Training exposure is unknown.
 

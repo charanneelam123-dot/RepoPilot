@@ -1,10 +1,9 @@
 {
-  "run": "50626291055",
+  "run": "50714255008",
   "counts": {
-    "verified": 98,
-    "baseline_blocked": 3,
-    "collection_repaired": 3,
-    "control_blocked": 1
+    "verified": 100,
+    "baseline_blocked": 2,
+    "collection_repaired": 3
   },
   "cases": {
     "scrapy/23": {
@@ -365,13 +364,20 @@
       ]
     },
     "tornado/3": {
-      "status": "baseline_blocked",
-      "base": "pass",
+      "status": "verified",
+      "base": "fail",
       "control": "pass",
       "selectors": [
         "tornado/test/httpclient_test.py::SyncHTTPClientSubprocessTest"
       ],
-      "attempts": []
+      "attempts": [
+        {
+          "files": [
+            "tornado/httpclient.py"
+          ],
+          "status": "pass"
+        }
+      ]
     },
     "cookiecutter/4": {
       "status": "verified",
@@ -1567,13 +1573,20 @@
       ]
     },
     "scrapy/24": {
-      "status": "control_blocked",
+      "status": "verified",
       "base": "fail",
-      "control": "fail",
+      "control": "pass",
       "selectors": [
         "tests/test_downloader_handlers.py::HttpProxyTestCase::test_download_with_proxy_https_timeout"
       ],
-      "attempts": []
+      "attempts": [
+        {
+          "files": [
+            "scrapy/core/downloader/handlers/http11.py"
+          ],
+          "status": "pass"
+        }
+      ]
     },
     "thefuck/8": {
       "status": "verified",
