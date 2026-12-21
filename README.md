@@ -1,5 +1,13 @@
 # RepoPilot
 
+## Third set of 105 bugs across 12 projects
+
+[Final replay](https://github.com/charanneelam123-dot/RepoPilot/actions/runs/50773969238) · [Test IDs and environment attempts](docs/assets/fresh.json) · [Fixed cases](bench/fresh.json)
+
+**80/105 (76.2%)** passed strict verification. Two more recovered from import failures. Twenty maintainer controls failed to produce a clean pass, one baseline was blocked and two bugs remained unresolved. All 105 stayed in the denominator.
+
+The agent used public regression excerpts, failure output and repository search. The controller selected from preconfigured Docker profiles using dependency metadata, then generated and tested up to three rounds of model edits. The first round verified 76 cases. No per-bug repair rules were added. Quota, process and network interruptions required manual restarts. These bug IDs were excluded from both prior sets. Training exposure is unknown.
+
 ## Follow-up on 105 additional bugs
 
 [Docker run 50714255008](https://github.com/charanneelam123-dot/RepoPilot/actions/runs/50714255008) · [Case evidence](docs/assets/followup.json) · [Frozen manifest](bench/holdout.json)

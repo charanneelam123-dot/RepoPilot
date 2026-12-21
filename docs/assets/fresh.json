@@ -1,0 +1,3875 @@
+{
+  "run": "50773969238",
+  "counts": {
+    "collection_repaired": 2,
+    "control_blocked": 20,
+    "verified": 80,
+    "unresolved": 2,
+    "baseline_blocked": 1
+  },
+  "cases": {
+    "youtube-dl/42": {
+      "status": "collection_repaired",
+      "base": "blocked",
+      "control": "pass",
+      "selectors": [
+        "test/test_utils.py::TestUtil::test_fix_xml_ampersands"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "blocked"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [],
+      "control_ids": [
+        "test/test_utils.py::TestUtil::test_fix_xml_ampersands"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "test/test_utils.py::TestUtil::test_fix_xml_ampersands"
+          ],
+          "files": [
+            "youtube_dl/utils.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "scrapy/1": {
+      "status": "control_blocked",
+      "base": "blocked",
+      "control": "blocked",
+      "selectors": [
+        "tests/test_spidermiddleware_offsite.py::TestOffsiteMiddleware4::_get_spiderargs",
+        "tests/test_spidermiddleware_offsite.py::TestOffsiteMiddleware4::test_process_spider_output"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "blocked"
+        },
+        {
+          "profile": "clean",
+          "control": "blocked"
+        }
+      ],
+      "profile": null,
+      "fixtures": [],
+      "baseline_ids": [],
+      "control_ids": [],
+      "attempts": []
+    },
+    "fastapi/4": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/test_param_in_path_and_dependency.py::test_reused_param"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "tests/test_param_in_path_and_dependency.py::test_reused_param"
+      ],
+      "control_ids": [
+        "tests/test_param_in_path_and_dependency.py::test_reused_param"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "tests/test_param_in_path_and_dependency.py::test_reused_param"
+          ],
+          "files": [
+            "fastapi/openapi/utils.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "ansible/5": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "test/units/module_utils/common/validation/test_check_required_arguments.py::test_check_required_arguments_missing_multiple"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "test/units/module_utils/common/validation/test_check_required_arguments.py::test_check_required_arguments_missing_multiple"
+      ],
+      "control_ids": [
+        "test/units/module_utils/common/validation/test_check_required_arguments.py::test_check_required_arguments_missing_multiple"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "test/units/module_utils/common/validation/test_check_required_arguments.py::test_check_required_arguments_missing_multiple"
+          ],
+          "files": [
+            "lib/ansible/module_utils/common/validation.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "ansible/1": {
+      "status": "control_blocked",
+      "base": "blocked",
+      "control": "blocked",
+      "selectors": [
+        "test/units/galaxy/test_collection.py::test_verify_collections_no_version"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "blocked"
+        },
+        {
+          "profile": "clean",
+          "control": "blocked"
+        }
+      ],
+      "profile": null,
+      "fixtures": [],
+      "baseline_ids": [],
+      "control_ids": [],
+      "attempts": []
+    },
+    "luigi/1": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "test/server_test.py::MetricsHandlerTest::test_get"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "test/server_test.py::MetricsHandlerTest::test_get"
+      ],
+      "control_ids": [
+        "test/server_test.py::MetricsHandlerTest::test_get"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "test/server_test.py::MetricsHandlerTest::test_get"
+          ],
+          "files": [
+            "luigi/server.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "httpie/2": {
+      "status": "control_blocked",
+      "base": "blocked",
+      "control": "blocked",
+      "selectors": [
+        "tests/test_redirects.py::TestRedirects::test_max_redirects"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "blocked"
+        },
+        {
+          "profile": "oldpytest",
+          "control": "blocked"
+        },
+        {
+          "profile": "httpie",
+          "control": "blocked"
+        },
+        {
+          "profile": "clean",
+          "control": "blocked"
+        }
+      ],
+      "profile": null,
+      "fixtures": [],
+      "baseline_ids": [
+        "tests/test_redirects.py::TestRedirects::test_max_redirects"
+      ],
+      "control_ids": [
+        "tests/test_redirects.py::TestRedirects::test_max_redirects"
+      ],
+      "attempts": []
+    },
+    "luigi/8": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "test/contrib/redshift_test.py::TestS3CopyToSchemaTable::test_s3_copy_to_table"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "test/contrib/redshift_test.py::TestS3CopyToSchemaTable::test_s3_copy_to_table"
+      ],
+      "control_ids": [
+        "test/contrib/redshift_test.py::TestS3CopyToSchemaTable::test_s3_copy_to_table"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "test/contrib/redshift_test.py::TestS3CopyToSchemaTable::test_s3_copy_to_table"
+          ],
+          "files": [
+            "luigi/contrib/redshift.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "luigi/6": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "test/parameter_test.py::TestParametersHashability::test_list_dict",
+        "test/parameter_test.py::TestParametersHashability::test_tuple_dict"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "test/parameter_test.py::TestParametersHashability::test_list_dict",
+        "test/parameter_test.py::TestParametersHashability::test_tuple_dict"
+      ],
+      "control_ids": [
+        "test/parameter_test.py::TestParametersHashability::test_list_dict",
+        "test/parameter_test.py::TestParametersHashability::test_tuple_dict"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "test/parameter_test.py::TestParametersHashability::test_list_dict",
+            "test/parameter_test.py::TestParametersHashability::test_tuple_dict"
+          ],
+          "files": [
+            "luigi/parameter.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "luigi/26": {
+      "status": "control_blocked",
+      "base": "blocked",
+      "control": "blocked",
+      "selectors": [
+        "test/contrib/hadoop_jar_test.py::HadoopJarJobTaskTest::test_missing_jar"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "blocked"
+        },
+        {
+          "profile": "clean",
+          "control": "blocked"
+        }
+      ],
+      "profile": null,
+      "fixtures": [],
+      "baseline_ids": [],
+      "control_ids": [],
+      "attempts": []
+    },
+    "sanic/3": {
+      "status": "control_blocked",
+      "base": "blocked",
+      "control": "blocked",
+      "selectors": [
+        "tests/test_url_for.py::test_routes_with_host"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "blocked"
+        },
+        {
+          "profile": "clean",
+          "control": "blocked"
+        }
+      ],
+      "profile": null,
+      "fixtures": [],
+      "baseline_ids": [],
+      "control_ids": [],
+      "attempts": []
+    },
+    "ansible/9": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "test/units/modules/packaging/os/test_redhat_subscription.py::test_redhat_subscribtion"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "test/units/modules/packaging/os/test_redhat_subscription.py::test_redhat_subscribtion[test_already_registered_system]",
+        "test/units/modules/packaging/os/test_redhat_subscription.py::test_redhat_subscribtion[test_attaching_different_pool_ids]",
+        "test/units/modules/packaging/os/test_redhat_subscription.py::test_redhat_subscribtion[test_force_registeration_username_password]",
+        "test/units/modules/packaging/os/test_redhat_subscription.py::test_redhat_subscribtion[test_registeration_activation_key]",
+        "test/units/modules/packaging/os/test_redhat_subscription.py::test_redhat_subscribtion[test_registeration_username_password]",
+        "test/units/modules/packaging/os/test_redhat_subscription.py::test_redhat_subscribtion[test_registeration_username_password_auto_attach]",
+        "test/units/modules/packaging/os/test_redhat_subscription.py::test_redhat_subscribtion[test_registeration_username_password_one_pool_id]",
+        "test/units/modules/packaging/os/test_redhat_subscription.py::test_redhat_subscribtion[test_registeration_username_password_pool]",
+        "test/units/modules/packaging/os/test_redhat_subscription.py::test_redhat_subscribtion[test_registeration_username_password_pool_ids]",
+        "test/units/modules/packaging/os/test_redhat_subscription.py::test_redhat_subscribtion[test_registeration_username_password_pool_ids_quantities]",
+        "test/units/modules/packaging/os/test_redhat_subscription.py::test_redhat_subscribtion[test_registeration_username_password_proxy_options]",
+        "test/units/modules/packaging/os/test_redhat_subscription.py::test_redhat_subscribtion[test_unregisteration]",
+        "test/units/modules/packaging/os/test_redhat_subscription.py::test_redhat_subscribtion[test_unregisteration_of_unregistered_system]"
+      ],
+      "control_ids": [
+        "test/units/modules/packaging/os/test_redhat_subscription.py::test_redhat_subscribtion[test_already_registered_system]",
+        "test/units/modules/packaging/os/test_redhat_subscription.py::test_redhat_subscribtion[test_attaching_different_pool_ids]",
+        "test/units/modules/packaging/os/test_redhat_subscription.py::test_redhat_subscribtion[test_force_registeration_username_password]",
+        "test/units/modules/packaging/os/test_redhat_subscription.py::test_redhat_subscribtion[test_registeration_activation_key]",
+        "test/units/modules/packaging/os/test_redhat_subscription.py::test_redhat_subscribtion[test_registeration_username_password]",
+        "test/units/modules/packaging/os/test_redhat_subscription.py::test_redhat_subscribtion[test_registeration_username_password_auto_attach]",
+        "test/units/modules/packaging/os/test_redhat_subscription.py::test_redhat_subscribtion[test_registeration_username_password_one_pool_id]",
+        "test/units/modules/packaging/os/test_redhat_subscription.py::test_redhat_subscribtion[test_registeration_username_password_pool]",
+        "test/units/modules/packaging/os/test_redhat_subscription.py::test_redhat_subscribtion[test_registeration_username_password_pool_ids]",
+        "test/units/modules/packaging/os/test_redhat_subscription.py::test_redhat_subscribtion[test_registeration_username_password_pool_ids_quantities]",
+        "test/units/modules/packaging/os/test_redhat_subscription.py::test_redhat_subscribtion[test_registeration_username_password_proxy_options]",
+        "test/units/modules/packaging/os/test_redhat_subscription.py::test_redhat_subscribtion[test_unregisteration]",
+        "test/units/modules/packaging/os/test_redhat_subscription.py::test_redhat_subscribtion[test_unregisteration_of_unregistered_system]"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "test/units/modules/packaging/os/test_redhat_subscription.py::test_redhat_subscribtion[test_already_registered_system]",
+            "test/units/modules/packaging/os/test_redhat_subscription.py::test_redhat_subscribtion[test_attaching_different_pool_ids]",
+            "test/units/modules/packaging/os/test_redhat_subscription.py::test_redhat_subscribtion[test_force_registeration_username_password]",
+            "test/units/modules/packaging/os/test_redhat_subscription.py::test_redhat_subscribtion[test_registeration_activation_key]",
+            "test/units/modules/packaging/os/test_redhat_subscription.py::test_redhat_subscribtion[test_registeration_username_password]",
+            "test/units/modules/packaging/os/test_redhat_subscription.py::test_redhat_subscribtion[test_registeration_username_password_auto_attach]",
+            "test/units/modules/packaging/os/test_redhat_subscription.py::test_redhat_subscribtion[test_registeration_username_password_one_pool_id]",
+            "test/units/modules/packaging/os/test_redhat_subscription.py::test_redhat_subscribtion[test_registeration_username_password_pool]",
+            "test/units/modules/packaging/os/test_redhat_subscription.py::test_redhat_subscribtion[test_registeration_username_password_pool_ids]",
+            "test/units/modules/packaging/os/test_redhat_subscription.py::test_redhat_subscribtion[test_registeration_username_password_pool_ids_quantities]",
+            "test/units/modules/packaging/os/test_redhat_subscription.py::test_redhat_subscribtion[test_registeration_username_password_proxy_options]",
+            "test/units/modules/packaging/os/test_redhat_subscription.py::test_redhat_subscribtion[test_unregisteration]",
+            "test/units/modules/packaging/os/test_redhat_subscription.py::test_redhat_subscribtion[test_unregisteration_of_unregistered_system]"
+          ],
+          "files": [
+            "lib/ansible/modules/packaging/os/redhat_subscription.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "black/16": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/test_black.py::BlackTestCase::test_symlink_out_of_root_directory"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "tests/test_black.py::BlackTestCase::test_symlink_out_of_root_directory"
+      ],
+      "control_ids": [
+        "tests/test_black.py::BlackTestCase::test_symlink_out_of_root_directory"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "tests/test_black.py::BlackTestCase::test_symlink_out_of_root_directory"
+          ],
+          "files": [
+            "black.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "youtube-dl/20": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "test/test_utils.py::TestUtil::test_get_element_by_attribute"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "test/test_utils.py::TestUtil::test_get_element_by_attribute"
+      ],
+      "control_ids": [
+        "test/test_utils.py::TestUtil::test_get_element_by_attribute"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "test/test_utils.py::TestUtil::test_get_element_by_attribute"
+          ],
+          "files": [
+            "youtube_dl/utils.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "tqdm/8": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tqdm/tests/tests_tqdm.py::test_format_meter"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "tqdm/tests/tests_tqdm.py::test_format_meter"
+      ],
+      "control_ids": [
+        "tqdm/tests/tests_tqdm.py::test_format_meter"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "tqdm/tests/tests_tqdm.py::test_format_meter"
+          ],
+          "files": [
+            "tqdm/_tqdm.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "luigi/14": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "test/central_planner_test.py::CentralPlannerTest::test_no_crash_on_only_disable_hard_timeout"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "test/central_planner_test.py::CentralPlannerTest::test_no_crash_on_only_disable_hard_timeout"
+      ],
+      "control_ids": [
+        "test/central_planner_test.py::CentralPlannerTest::test_no_crash_on_only_disable_hard_timeout"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "test/central_planner_test.py::CentralPlannerTest::test_no_crash_on_only_disable_hard_timeout"
+          ],
+          "files": [
+            "luigi/scheduler.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "youtube-dl/39": {
+      "status": "collection_repaired",
+      "base": "blocked",
+      "control": "pass",
+      "selectors": [
+        "test/test_utils.py::TestUtil::test_limit_length"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "blocked"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [],
+      "control_ids": [
+        "test/test_utils.py::TestUtil::test_limit_length"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "test/test_utils.py::TestUtil::test_limit_length"
+          ],
+          "files": [
+            "youtube_dl/utils.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "black/6": {
+      "status": "unresolved",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/test_black.py::BlackTestCase::test_async_as_identifier",
+        "tests/test_black.py::BlackTestCase::test_python37"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "tests/test_black.py::BlackTestCase::test_async_as_identifier",
+        "tests/test_black.py::BlackTestCase::test_python37"
+      ],
+      "control_ids": [
+        "tests/test_black.py::BlackTestCase::test_async_as_identifier",
+        "tests/test_black.py::BlackTestCase::test_python37"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "tests/test_black.py::BlackTestCase::test_async_as_identifier",
+            "tests/test_black.py::BlackTestCase::test_python37"
+          ],
+          "files": [
+            "black.py"
+          ],
+          "status": "fail"
+        },
+        {
+          "ids": [
+            "tests/test_black.py::BlackTestCase::test_async_as_identifier",
+            "tests/test_black.py::BlackTestCase::test_python37"
+          ],
+          "files": [
+            "black.py"
+          ],
+          "status": "fail"
+        },
+        {
+          "ids": [
+            "tests/test_black.py::BlackTestCase::test_async_as_identifier",
+            "tests/test_black.py::BlackTestCase::test_python37"
+          ],
+          "files": [
+            "black.py"
+          ],
+          "status": "fail"
+        }
+      ]
+    },
+    "sanic/2": {
+      "status": "control_blocked",
+      "base": "blocked",
+      "control": "blocked",
+      "selectors": [
+        "tests/test_app.py::test_asyncio_server_start_serving"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "blocked"
+        },
+        {
+          "profile": "clean",
+          "control": "blocked"
+        }
+      ],
+      "profile": null,
+      "fixtures": [],
+      "baseline_ids": [],
+      "control_ids": [],
+      "attempts": []
+    },
+    "ansible/16": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "test/units/module_utils/facts/hardware/test_linux_get_cpu_info.py::test_get_cpu_info_missing_arch"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "test/units/module_utils/facts/hardware/test_linux_get_cpu_info.py::test_get_cpu_info_missing_arch"
+      ],
+      "control_ids": [
+        "test/units/module_utils/facts/hardware/test_linux_get_cpu_info.py::test_get_cpu_info_missing_arch"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "test/units/module_utils/facts/hardware/test_linux_get_cpu_info.py::test_get_cpu_info_missing_arch"
+          ],
+          "files": [
+            "lib/ansible/module_utils/facts/hardware/linux.py"
+          ],
+          "status": "fail"
+        },
+        {
+          "ids": [
+            "test/units/module_utils/facts/hardware/test_linux_get_cpu_info.py::test_get_cpu_info_missing_arch"
+          ],
+          "files": [
+            "lib/ansible/module_utils/facts/hardware/linux.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "ansible/6": {
+      "status": "control_blocked",
+      "base": "blocked",
+      "control": "blocked",
+      "selectors": [
+        "test/units/galaxy/test_collection_install.py::test_build_requirement_from_path_with_manifest",
+        "test/units/galaxy/test_collection_install.py::test_build_requirement_from_path_no_version",
+        "test/units/galaxy/test_collection_install.py::test_add_collection_requirement_to_unknown_installed_version"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "blocked"
+        },
+        {
+          "profile": "clean",
+          "control": "blocked"
+        }
+      ],
+      "profile": null,
+      "fixtures": [],
+      "baseline_ids": [],
+      "control_ids": [],
+      "attempts": []
+    },
+    "scrapy/3": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/test_downloadermiddleware_redirect.py::RedirectMiddlewareTest::test_redirect_302_relative"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "tests/test_downloadermiddleware_redirect.py::RedirectMiddlewareTest::test_redirect_302_relative"
+      ],
+      "control_ids": [
+        "tests/test_downloadermiddleware_redirect.py::RedirectMiddlewareTest::test_redirect_302_relative"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "tests/test_downloadermiddleware_redirect.py::RedirectMiddlewareTest::test_redirect_302_relative"
+          ],
+          "files": [
+            "scrapy/downloadermiddlewares/redirect.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "youtube-dl/21": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "test/test_utils.py::TestUtil::test_urljoin"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "test/test_utils.py::TestUtil::test_urljoin"
+      ],
+      "control_ids": [
+        "test/test_utils.py::TestUtil::test_urljoin"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "test/test_utils.py::TestUtil::test_urljoin"
+          ],
+          "files": [
+            "youtube_dl/utils.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "tornado/13": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tornado/test/http1connection_test.py::HTTP1ConnectionTest::test_http10_no_content_length"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "tornado/test/http1connection_test.py::HTTP1ConnectionTest::test_http10_no_content_length"
+      ],
+      "control_ids": [
+        "tornado/test/http1connection_test.py::HTTP1ConnectionTest::test_http10_no_content_length"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "tornado/test/http1connection_test.py::HTTP1ConnectionTest::test_http10_no_content_length"
+          ],
+          "files": [
+            "tornado/http1connection.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "ansible/2": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "test/units/utils/test_version.py::test_alpha",
+        "test/units/utils/test_version.py::test_numeric"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "test/units/utils/test_version.py::test_alpha",
+        "test/units/utils/test_version.py::test_numeric"
+      ],
+      "control_ids": [
+        "test/units/utils/test_version.py::test_alpha",
+        "test/units/utils/test_version.py::test_numeric"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "test/units/utils/test_version.py::test_alpha",
+            "test/units/utils/test_version.py::test_numeric"
+          ],
+          "files": [
+            "lib/ansible/utils/version.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "thefuck/7": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/rules/test_php_s.py::test_match"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "tests/rules/test_php_s.py::test_match[command0]",
+        "tests/rules/test_php_s.py::test_match[command1]"
+      ],
+      "control_ids": [
+        "tests/rules/test_php_s.py::test_match[command0]",
+        "tests/rules/test_php_s.py::test_match[command1]"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "tests/rules/test_php_s.py::test_match[command0]",
+            "tests/rules/test_php_s.py::test_match[command1]"
+          ],
+          "files": [
+            "thefuck/rules/php_s.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "ansible/10": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "test/units/modules/system/test_pamd.py::PamdServiceTestCase::test_remove_first_rule",
+        "test/units/modules/system/test_pamd.py::PamdServiceTestCase::test_remove_last_rule"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "test/units/modules/system/test_pamd.py::PamdServiceTestCase::test_remove_first_rule",
+        "test/units/modules/system/test_pamd.py::PamdServiceTestCase::test_remove_last_rule"
+      ],
+      "control_ids": [
+        "test/units/modules/system/test_pamd.py::PamdServiceTestCase::test_remove_first_rule",
+        "test/units/modules/system/test_pamd.py::PamdServiceTestCase::test_remove_last_rule"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "test/units/modules/system/test_pamd.py::PamdServiceTestCase::test_remove_first_rule",
+            "test/units/modules/system/test_pamd.py::PamdServiceTestCase::test_remove_last_rule"
+          ],
+          "files": [
+            "lib/ansible/modules/system/pamd.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "thefuck/11": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/rules/test_git_push.py::test_get_new_command"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "tests/rules/test_git_push.py::test_get_new_command"
+      ],
+      "control_ids": [
+        "tests/rules/test_git_push.py::test_get_new_command"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "tests/rules/test_git_push.py::test_get_new_command"
+          ],
+          "files": [
+            "thefuck/rules/git_push.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "scrapy/34": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/test_item.py::ItemTest::test_metaclass_with_fields_attribute",
+        "tests/test_item.py::ItemTest::test_metaclass_multiple_inheritance_simple",
+        "tests/test_item.py::ItemTest::test_metaclass_multiple_inheritance_diamond"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "tests/test_item.py::ItemTest::test_metaclass_multiple_inheritance_diamond",
+        "tests/test_item.py::ItemTest::test_metaclass_multiple_inheritance_simple",
+        "tests/test_item.py::ItemTest::test_metaclass_with_fields_attribute"
+      ],
+      "control_ids": [
+        "tests/test_item.py::ItemTest::test_metaclass_multiple_inheritance_diamond",
+        "tests/test_item.py::ItemTest::test_metaclass_multiple_inheritance_simple",
+        "tests/test_item.py::ItemTest::test_metaclass_with_fields_attribute"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "tests/test_item.py::ItemTest::test_metaclass_multiple_inheritance_diamond",
+            "tests/test_item.py::ItemTest::test_metaclass_multiple_inheritance_simple",
+            "tests/test_item.py::ItemTest::test_metaclass_with_fields_attribute"
+          ],
+          "files": [
+            "scrapy/item.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "ansible/8": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "test/units/plugins/shell/test_powershell.py::test_join_path_unc"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "test/units/plugins/shell/test_powershell.py::test_join_path_unc"
+      ],
+      "control_ids": [
+        "test/units/plugins/shell/test_powershell.py::test_join_path_unc"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "test/units/plugins/shell/test_powershell.py::test_join_path_unc"
+          ],
+          "files": [
+            "lib/ansible/plugins/shell/powershell.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "youtube-dl/2": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "test/test_InfoExtractor.py::TestInfoExtractor::test_parse_mpd_formats"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "test/test_InfoExtractor.py::TestInfoExtractor::test_parse_mpd_formats"
+      ],
+      "control_ids": [
+        "test/test_InfoExtractor.py::TestInfoExtractor::test_parse_mpd_formats"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "test/test_InfoExtractor.py::TestInfoExtractor::test_parse_mpd_formats"
+          ],
+          "files": [
+            "youtube_dl/extractor/common.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "youtube-dl/4": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "test/test_jsinterp.py::TestJSInterpreter::test_call"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "test/test_jsinterp.py::TestJSInterpreter::test_call"
+      ],
+      "control_ids": [
+        "test/test_jsinterp.py::TestJSInterpreter::test_call"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "test/test_jsinterp.py::TestJSInterpreter::test_call"
+          ],
+          "files": [
+            "youtube_dl/jsinterp.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "youtube-dl/13": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "test/test_utils.py::TestUtil::test_urljoin"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "test/test_utils.py::TestUtil::test_urljoin"
+      ],
+      "control_ids": [
+        "test/test_utils.py::TestUtil::test_urljoin"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "test/test_utils.py::TestUtil::test_urljoin"
+          ],
+          "files": [
+            "youtube_dl/utils.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "black/11": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/test_black.py::BlackTestCase::test_comments6"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "tests/test_black.py::BlackTestCase::test_comments6"
+      ],
+      "control_ids": [
+        "tests/test_black.py::BlackTestCase::test_comments6"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "tests/test_black.py::BlackTestCase::test_comments6"
+          ],
+          "files": [
+            "black.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "scrapy/7": {
+      "status": "baseline_blocked",
+      "base": "pass",
+      "control": "pass",
+      "selectors": [
+        "tests/test_http_request.py::FormRequestTest::test_spaces_in_action"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "pass"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "tests/test_http_request.py::FormRequestTest::test_spaces_in_action"
+      ],
+      "control_ids": [
+        "tests/test_http_request.py::FormRequestTest::test_spaces_in_action"
+      ],
+      "attempts": []
+    },
+    "ansible/17": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "test/units/module_utils/facts/test_facts.py::TestFactsLinuxHardwareGetMountFacts::test_get_mount_facts"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "test/units/module_utils/facts/test_facts.py::TestFactsLinuxHardwareGetMountFacts::test_get_mount_facts"
+      ],
+      "control_ids": [
+        "test/units/module_utils/facts/test_facts.py::TestFactsLinuxHardwareGetMountFacts::test_get_mount_facts"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "test/units/module_utils/facts/test_facts.py::TestFactsLinuxHardwareGetMountFacts::test_get_mount_facts"
+          ],
+          "files": [
+            "lib/ansible/module_utils/facts/hardware/linux.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "luigi/29": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "test/task_test.py::TaskTest::test_external_tasks_loadable"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "test/task_test.py::TaskTest::test_external_tasks_loadable"
+      ],
+      "control_ids": [
+        "test/task_test.py::TaskTest::test_external_tasks_loadable"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "test/task_test.py::TaskTest::test_external_tasks_loadable"
+          ],
+          "files": [
+            "luigi/task_register.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "httpie/1": {
+      "status": "control_blocked",
+      "base": "blocked",
+      "control": "blocked",
+      "selectors": [
+        "tests/test_downloads.py::TestDownloadUtils::test_unique_filename"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "blocked"
+        },
+        {
+          "profile": "oldpytest",
+          "control": "blocked"
+        },
+        {
+          "profile": "httpie",
+          "control": "blocked"
+        },
+        {
+          "profile": "clean",
+          "control": "blocked"
+        }
+      ],
+      "profile": null,
+      "fixtures": [],
+      "baseline_ids": [],
+      "control_ids": [],
+      "attempts": []
+    },
+    "fastapi/3": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/test_serialize_response_model.py::test_valid",
+        "tests/test_serialize_response_model.py::test_coerce",
+        "tests/test_serialize_response_model.py::test_validlist",
+        "tests/test_serialize_response_model.py::test_validdict",
+        "tests/test_serialize_response_model.py::test_valid_exclude_unset",
+        "tests/test_serialize_response_model.py::test_coerce_exclude_unset",
+        "tests/test_serialize_response_model.py::test_validlist_exclude_unset",
+        "tests/test_serialize_response_model.py::test_validdict_exclude_unset"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "blocked"
+        },
+        {
+          "profile": "fa13",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "fa13",
+      "fixtures": [],
+      "baseline_ids": [
+        "tests/test_serialize_response_model.py::test_coerce",
+        "tests/test_serialize_response_model.py::test_coerce_exclude_unset",
+        "tests/test_serialize_response_model.py::test_valid",
+        "tests/test_serialize_response_model.py::test_valid_exclude_unset",
+        "tests/test_serialize_response_model.py::test_validdict",
+        "tests/test_serialize_response_model.py::test_validdict_exclude_unset",
+        "tests/test_serialize_response_model.py::test_validlist",
+        "tests/test_serialize_response_model.py::test_validlist_exclude_unset"
+      ],
+      "control_ids": [
+        "tests/test_serialize_response_model.py::test_coerce",
+        "tests/test_serialize_response_model.py::test_coerce_exclude_unset",
+        "tests/test_serialize_response_model.py::test_valid",
+        "tests/test_serialize_response_model.py::test_valid_exclude_unset",
+        "tests/test_serialize_response_model.py::test_validdict",
+        "tests/test_serialize_response_model.py::test_validdict_exclude_unset",
+        "tests/test_serialize_response_model.py::test_validlist",
+        "tests/test_serialize_response_model.py::test_validlist_exclude_unset"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "tests/test_serialize_response_model.py::test_coerce",
+            "tests/test_serialize_response_model.py::test_coerce_exclude_unset",
+            "tests/test_serialize_response_model.py::test_valid",
+            "tests/test_serialize_response_model.py::test_valid_exclude_unset",
+            "tests/test_serialize_response_model.py::test_validdict",
+            "tests/test_serialize_response_model.py::test_validdict_exclude_unset",
+            "tests/test_serialize_response_model.py::test_validlist",
+            "tests/test_serialize_response_model.py::test_validlist_exclude_unset"
+          ],
+          "files": [
+            "fastapi/routing.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "tqdm/3": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tqdm/tests/tests_tqdm.py::test_bool"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "tqdm/tests/tests_tqdm.py::test_bool"
+      ],
+      "control_ids": [
+        "tqdm/tests/tests_tqdm.py::test_bool"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "tqdm/tests/tests_tqdm.py::test_bool"
+          ],
+          "files": [
+            "tqdm/_tqdm.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "youtube-dl/14": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "test/test_youtube_chapters.py::TestYoutubeChapters::test_youtube_chapters"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "test/test_youtube_chapters.py::TestYoutubeChapters::test_youtube_chapters"
+      ],
+      "control_ids": [
+        "test/test_youtube_chapters.py::TestYoutubeChapters::test_youtube_chapters"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "test/test_youtube_chapters.py::TestYoutubeChapters::test_youtube_chapters"
+          ],
+          "files": [
+            "youtube_dl/extractor/youtube.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "thefuck/25": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/rules/test_mkdir_p.py::test_get_new_command"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "tests/rules/test_mkdir_p.py::test_get_new_command[command0-mkdir -p foo/bar/baz]",
+        "tests/rules/test_mkdir_p.py::test_get_new_command[command1-hdfs dfs -mkdir -p foo/bar/baz]",
+        "tests/rules/test_mkdir_p.py::test_get_new_command[command2-./bin/hdfs dfs -mkdir -p foo/bar/baz]"
+      ],
+      "control_ids": [
+        "tests/rules/test_mkdir_p.py::test_get_new_command[command0-mkdir -p foo/bar/baz]",
+        "tests/rules/test_mkdir_p.py::test_get_new_command[command1-hdfs dfs -mkdir -p foo/bar/baz]",
+        "tests/rules/test_mkdir_p.py::test_get_new_command[command2-./bin/hdfs dfs -mkdir -p foo/bar/baz]"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "tests/rules/test_mkdir_p.py::test_get_new_command[command0-mkdir -p foo/bar/baz]",
+            "tests/rules/test_mkdir_p.py::test_get_new_command[command1-hdfs dfs -mkdir -p foo/bar/baz]",
+            "tests/rules/test_mkdir_p.py::test_get_new_command[command2-./bin/hdfs dfs -mkdir -p foo/bar/baz]"
+          ],
+          "files": [
+            "thefuck/rules/mkdir_p.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "black/10": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/test_black.py::BlackTestCase::test_comment_indentation"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "tests/test_black.py::BlackTestCase::test_comment_indentation"
+      ],
+      "control_ids": [
+        "tests/test_black.py::BlackTestCase::test_comment_indentation"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "tests/test_black.py::BlackTestCase::test_comment_indentation"
+          ],
+          "files": [
+            "blib2to3/pgen2/driver.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "thefuck/3": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/shells/test_fish.py::TestFish::test_info"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "tests/shells/test_fish.py::TestFish::test_info"
+      ],
+      "control_ids": [
+        "tests/shells/test_fish.py::TestFish::test_info"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "tests/shells/test_fish.py::TestFish::test_info"
+          ],
+          "files": [
+            "thefuck/shells/fish.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "httpie/5": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/tests.py::TestItemParsing::test_escape_longsep"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "tests/tests.py::TestItemParsing::test_escape_longsep"
+      ],
+      "control_ids": [
+        "tests/tests.py::TestItemParsing::test_escape_longsep"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "tests/tests.py::TestItemParsing::test_escape_longsep"
+          ],
+          "files": [
+            "httpie/cli.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "ansible/13": {
+      "status": "control_blocked",
+      "base": "blocked",
+      "control": "blocked",
+      "selectors": [
+        "test/units/cli/test_galaxy.py::test_collection_install_with_url"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "blocked"
+        },
+        {
+          "profile": "clean",
+          "control": "blocked"
+        }
+      ],
+      "profile": null,
+      "fixtures": [],
+      "baseline_ids": [],
+      "control_ids": [],
+      "attempts": []
+    },
+    "youtube-dl/7": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "test/test_utils.py::TestUtil::test_js_to_json_realworld"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "test/test_utils.py::TestUtil::test_js_to_json_realworld"
+      ],
+      "control_ids": [
+        "test/test_utils.py::TestUtil::test_js_to_json_realworld"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "test/test_utils.py::TestUtil::test_js_to_json_realworld"
+          ],
+          "files": [
+            "youtube_dl/utils.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "luigi/21": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "test/interface_test.py::InterfaceTest::test_just_run_main_task_cls"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "test/interface_test.py::InterfaceTest::test_just_run_main_task_cls"
+      ],
+      "control_ids": [
+        "test/interface_test.py::InterfaceTest::test_just_run_main_task_cls"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "test/interface_test.py::InterfaceTest::test_just_run_main_task_cls"
+          ],
+          "files": [
+            "luigi/interface.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "scrapy/8": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/test_item.py::ItemMetaTest::test_new_method_propagates_classcell",
+        "tests/test_item.py::ItemMetaClassCellRegression::test_item_meta_classcell_regression"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "tests/test_item.py::ItemMetaClassCellRegression::test_item_meta_classcell_regression",
+        "tests/test_item.py::ItemMetaTest::test_new_method_propagates_classcell"
+      ],
+      "control_ids": [
+        "tests/test_item.py::ItemMetaClassCellRegression::test_item_meta_classcell_regression",
+        "tests/test_item.py::ItemMetaTest::test_new_method_propagates_classcell"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "tests/test_item.py::ItemMetaClassCellRegression::test_item_meta_classcell_regression",
+            "tests/test_item.py::ItemMetaTest::test_new_method_propagates_classcell"
+          ],
+          "files": [
+            "scrapy/item.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "ansible/14": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "test/units/galaxy/test_api.py::test_get_role_versions_pagination"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "test/units/galaxy/test_api.py::test_get_role_versions_pagination[responses0]",
+        "test/units/galaxy/test_api.py::test_get_role_versions_pagination[responses1]"
+      ],
+      "control_ids": [
+        "test/units/galaxy/test_api.py::test_get_role_versions_pagination[responses0]",
+        "test/units/galaxy/test_api.py::test_get_role_versions_pagination[responses1]"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "test/units/galaxy/test_api.py::test_get_role_versions_pagination[responses0]",
+            "test/units/galaxy/test_api.py::test_get_role_versions_pagination[responses1]"
+          ],
+          "files": [
+            "lib/ansible/galaxy/api.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "tornado/16": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tornado/test/gen_test.py::WaitIteratorTest::test_no_ref"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "tornado/test/gen_test.py::WaitIteratorTest::test_no_ref"
+      ],
+      "control_ids": [
+        "tornado/test/gen_test.py::WaitIteratorTest::test_no_ref"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "tornado/test/gen_test.py::WaitIteratorTest::test_no_ref"
+          ],
+          "files": [
+            "tornado/gen.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "tqdm/5": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tqdm/tests/tests_tqdm.py::test_bool"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "tqdm/tests/tests_tqdm.py::test_bool"
+      ],
+      "control_ids": [
+        "tqdm/tests/tests_tqdm.py::test_bool"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "tqdm/tests/tests_tqdm.py::test_bool"
+          ],
+          "files": [
+            "tqdm/_tqdm.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "thefuck/17": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/shells/test_bash.py::TestBash::test_get_aliases",
+        "tests/shells/test_bash.py::TestBash::test_from_shell"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "tests/shells/test_bash.py::TestBash::test_from_shell[awk-awk]",
+        "tests/shells/test_bash.py::TestBash::test_from_shell[fuck-eval $(thefuck $(fc -ln -1))]",
+        "tests/shells/test_bash.py::TestBash::test_from_shell[ll-ls -alF]",
+        "tests/shells/test_bash.py::TestBash::test_from_shell[pwd-pwd]",
+        "tests/shells/test_bash.py::TestBash::test_get_aliases"
+      ],
+      "control_ids": [
+        "tests/shells/test_bash.py::TestBash::test_from_shell[awk-awk]",
+        "tests/shells/test_bash.py::TestBash::test_from_shell[fuck-eval $(thefuck $(fc -ln -1))]",
+        "tests/shells/test_bash.py::TestBash::test_from_shell[ll-ls -alF]",
+        "tests/shells/test_bash.py::TestBash::test_from_shell[pwd-pwd]",
+        "tests/shells/test_bash.py::TestBash::test_get_aliases"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "tests/shells/test_bash.py::TestBash::test_from_shell[awk-awk]",
+            "tests/shells/test_bash.py::TestBash::test_from_shell[fuck-eval $(thefuck $(fc -ln -1))]",
+            "tests/shells/test_bash.py::TestBash::test_from_shell[ll-ls -alF]",
+            "tests/shells/test_bash.py::TestBash::test_from_shell[pwd-pwd]",
+            "tests/shells/test_bash.py::TestBash::test_get_aliases"
+          ],
+          "files": [
+            "thefuck/shells/bash.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "scrapy/31": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/test_downloadermiddleware_cookies.py::CookiesMiddlewareTest::test_do_not_break_on_non_utf8_header"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "tests/test_downloadermiddleware_cookies.py::CookiesMiddlewareTest::test_do_not_break_on_non_utf8_header"
+      ],
+      "control_ids": [
+        "tests/test_downloadermiddleware_cookies.py::CookiesMiddlewareTest::test_do_not_break_on_non_utf8_header"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "tests/test_downloadermiddleware_cookies.py::CookiesMiddlewareTest::test_do_not_break_on_non_utf8_header"
+          ],
+          "files": [
+            "scrapy/http/cookies.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "tornado/12": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tornado/test/auth_test.py::AuthTest::test_facebook_login"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "tornado/test/auth_test.py::AuthTest::test_facebook_login"
+      ],
+      "control_ids": [
+        "tornado/test/auth_test.py::AuthTest::test_facebook_login"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "tornado/test/auth_test.py::AuthTest::test_facebook_login"
+          ],
+          "files": [
+            "tornado/auth.py"
+          ],
+          "status": "fail"
+        },
+        {
+          "ids": [
+            "tornado/test/auth_test.py::AuthTest::test_facebook_login"
+          ],
+          "files": [
+            "tornado/auth.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "scrapy/4": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/test_contracts.py::ContractsManagerTest::test_errback"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "tests/test_contracts.py::ContractsManagerTest::test_errback"
+      ],
+      "control_ids": [
+        "tests/test_contracts.py::ContractsManagerTest::test_errback"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "tests/test_contracts.py::ContractsManagerTest::test_errback"
+          ],
+          "files": [
+            "scrapy/contracts/__init__.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "black/14": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/test_black.py::BlackTestCase::test_get_future_imports"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "tests/test_black.py::BlackTestCase::test_get_future_imports"
+      ],
+      "control_ids": [
+        "tests/test_black.py::BlackTestCase::test_get_future_imports"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "tests/test_black.py::BlackTestCase::test_get_future_imports"
+          ],
+          "files": [
+            "black.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "fastapi/5": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/test_filter_pydantic_sub_model.py::test_filter_sub_model"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "tests/test_filter_pydantic_sub_model.py::test_filter_sub_model"
+      ],
+      "control_ids": [
+        "tests/test_filter_pydantic_sub_model.py::test_filter_sub_model"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "tests/test_filter_pydantic_sub_model.py::test_filter_sub_model"
+          ],
+          "files": [
+            "fastapi/utils.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "ansible/11": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "test/units/modules/network/ios/test_ios_banner.py::TestIosBannerModule::test_ios_banner_nochange",
+        "test/units/modules/network/ios/test_ios_banner.py::TestIosBannerIos12Module::test_ios_banner_nochange"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "test/units/modules/network/ios/test_ios_banner.py::TestIosBannerIos12Module::test_ios_banner_nochange",
+        "test/units/modules/network/ios/test_ios_banner.py::TestIosBannerModule::test_ios_banner_nochange"
+      ],
+      "control_ids": [
+        "test/units/modules/network/ios/test_ios_banner.py::TestIosBannerIos12Module::test_ios_banner_nochange",
+        "test/units/modules/network/ios/test_ios_banner.py::TestIosBannerModule::test_ios_banner_nochange"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "test/units/modules/network/ios/test_ios_banner.py::TestIosBannerIos12Module::test_ios_banner_nochange",
+            "test/units/modules/network/ios/test_ios_banner.py::TestIosBannerModule::test_ios_banner_nochange"
+          ],
+          "files": [
+            "lib/ansible/modules/network/ios/ios_banner.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "thefuck/15": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/rules/test_git_add.py::test_match"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "tests/rules/test_git_add.py::test_match[git commit unknown-unknown]",
+        "tests/rules/test_git_add.py::test_match[git submodule update unknown-unknown]"
+      ],
+      "control_ids": [
+        "tests/rules/test_git_add.py::test_match[git commit unknown-unknown]",
+        "tests/rules/test_git_add.py::test_match[git submodule update unknown-unknown]"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "tests/rules/test_git_add.py::test_match[git commit unknown-unknown]",
+            "tests/rules/test_git_add.py::test_match[git submodule update unknown-unknown]"
+          ],
+          "files": [
+            "thefuck/rules/git_add.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "youtube-dl/33": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "test/test_utils.py::TestUtil::test_parse_iso8601"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "test/test_utils.py::TestUtil::test_parse_iso8601"
+      ],
+      "control_ids": [
+        "test/test_utils.py::TestUtil::test_parse_iso8601"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "test/test_utils.py::TestUtil::test_parse_iso8601"
+          ],
+          "files": [
+            "youtube_dl/utils.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "ansible/18": {
+      "status": "control_blocked",
+      "base": "blocked",
+      "control": "blocked",
+      "selectors": [
+        "test/units/cli/test_galaxy.py::test_collection_default"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "blocked"
+        },
+        {
+          "profile": "clean",
+          "control": "blocked"
+        }
+      ],
+      "profile": null,
+      "fixtures": [],
+      "baseline_ids": [],
+      "control_ids": [],
+      "attempts": []
+    },
+    "tornado/15": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tornado/test/web_test.py::StaticFileTest::test_path_traversal_protection"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "tornado/test/web_test.py::StaticFileTest::test_path_traversal_protection"
+      ],
+      "control_ids": [
+        "tornado/test/web_test.py::StaticFileTest::test_path_traversal_protection"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "tornado/test/web_test.py::StaticFileTest::test_path_traversal_protection"
+          ],
+          "files": [
+            "tornado/web.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "fastapi/7": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/test_multi_body_errors.py::test_jsonable_encoder_requiring_error"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "tests/test_multi_body_errors.py::test_jsonable_encoder_requiring_error"
+      ],
+      "control_ids": [
+        "tests/test_multi_body_errors.py::test_jsonable_encoder_requiring_error"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "tests/test_multi_body_errors.py::test_jsonable_encoder_requiring_error"
+          ],
+          "files": [
+            "fastapi/exception_handlers.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "black/9": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/test_black.py::BlackTestCase::test_python2_print_function"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "tests/test_black.py::BlackTestCase::test_python2_print_function"
+      ],
+      "control_ids": [
+        "tests/test_black.py::BlackTestCase::test_python2_print_function"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "tests/test_black.py::BlackTestCase::test_python2_print_function"
+          ],
+          "files": [
+            "black.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "black/8": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/test_black.py::BlackTestCase::test_comments7"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "tests/test_black.py::BlackTestCase::test_comments7"
+      ],
+      "control_ids": [
+        "tests/test_black.py::BlackTestCase::test_comments7"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "tests/test_black.py::BlackTestCase::test_comments7"
+          ],
+          "files": [
+            "black.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "ansible/7": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "test/units/modules/network/eos/test_eos_vlans.py::TestEosVlansModule::test_eos_vlan_replaced"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "test/units/modules/network/eos/test_eos_vlans.py::TestEosVlansModule::test_eos_vlan_replaced"
+      ],
+      "control_ids": [
+        "test/units/modules/network/eos/test_eos_vlans.py::TestEosVlansModule::test_eos_vlan_replaced"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "test/units/modules/network/eos/test_eos_vlans.py::TestEosVlansModule::test_eos_vlan_replaced"
+          ],
+          "files": [
+            "lib/ansible/module_utils/network/eos/config/vlans/vlans.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "ansible/3": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin0-CentOS 7.2.1511]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin1-CentOS 6.7]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin10-openSUSE Leap 15.0]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin11-SLES 11.3]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin12-SLES 11.4]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin13-SLES 12 SP0]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin14-SLES 12 SP1]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin15-SLES4SAP 12 SP2]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin16-SLES4SAP 12 SP3]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin17-Debian 10]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin18-Debian stretch/sid]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin19-Debian 7.9]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin2-RedHat 7.7]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin20-SteamOS 2.0]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin21-Devuan]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin22-Devuan]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin23-Ubuntu 18.04]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin24-Ubuntu 16.04]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin25-Ubuntu 10.04 guess]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin26-Ubuntu 14.04]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin27-Ubuntu 12.04]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin28-Kali 2019.1]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin29-Kali 2020.2]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin3-RedHat 7.2]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin30-KDE neon 16.04]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin31-Core OS]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin32-SmartOS Global Zone]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin33-SmartOS Zone]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin34-OpenIndiana]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin35-OmniOS]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin36-Nexenta 3]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin37-Nexenta 4]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin38-Solaris 10]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin39-Solaris 11]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin4-RedHat 6.7]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin40-Solaris 11.3]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin41-Solaris 11.4]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin42-Solaris 10]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin43-Fedora 31]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin44-Fedora 22]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin45-Fedora 25]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin46-SMGL NA]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin47-Archlinux rolling]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin48-Arch Linux NA]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin49-ClearLinux 26580]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin5-Virtuozzo 7.3]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin50-Arch Linux no arch-release NA]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin51-Cumulus Linux 3.7.3]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin52-Cumulus Linux 2.5.4]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin53-Linux Mint 18.2]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin6-openSUSE Leap 42.1]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin7-openSUSE Leap 15.1]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin8-openSUSE 13.2]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin9-openSUSE Tumbleweed 20160917]"
+      ],
+      "control_ids": [
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin0-CentOS 7.2.1511]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin1-CentOS 6.7]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin10-openSUSE Leap 15.0]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin11-SLES 11.3]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin12-SLES 11.4]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin13-SLES 12 SP0]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin14-SLES 12 SP1]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin15-SLES4SAP 12 SP2]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin16-SLES4SAP 12 SP3]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin17-Debian 10]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin18-Debian stretch/sid]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin19-Debian 7.9]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin2-RedHat 7.7]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin20-SteamOS 2.0]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin21-Devuan]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin22-Devuan]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin23-Ubuntu 18.04]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin24-Ubuntu 16.04]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin25-Ubuntu 10.04 guess]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin26-Ubuntu 14.04]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin27-Ubuntu 12.04]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin28-Kali 2019.1]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin29-Kali 2020.2]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin3-RedHat 7.2]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin30-KDE neon 16.04]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin31-Core OS]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin32-SmartOS Global Zone]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin33-SmartOS Zone]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin34-OpenIndiana]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin35-OmniOS]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin36-Nexenta 3]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin37-Nexenta 4]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin38-Solaris 10]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin39-Solaris 11]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin4-RedHat 6.7]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin40-Solaris 11.3]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin41-Solaris 11.4]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin42-Solaris 10]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin43-Fedora 31]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin44-Fedora 22]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin45-Fedora 25]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin46-SMGL NA]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin47-Archlinux rolling]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin48-Arch Linux NA]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin49-ClearLinux 26580]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin5-Virtuozzo 7.3]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin50-Arch Linux no arch-release NA]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin51-Cumulus Linux 3.7.3]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin52-Cumulus Linux 2.5.4]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin53-Linux Mint 18.2]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin6-openSUSE Leap 42.1]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin7-openSUSE Leap 15.1]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin8-openSUSE 13.2]",
+        "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin9-openSUSE Tumbleweed 20160917]"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin0-CentOS 7.2.1511]",
+            "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin1-CentOS 6.7]",
+            "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin10-openSUSE Leap 15.0]",
+            "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin11-SLES 11.3]",
+            "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin12-SLES 11.4]",
+            "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin13-SLES 12 SP0]",
+            "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin14-SLES 12 SP1]",
+            "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin15-SLES4SAP 12 SP2]",
+            "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin16-SLES4SAP 12 SP3]",
+            "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin17-Debian 10]",
+            "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin18-Debian stretch/sid]",
+            "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin19-Debian 7.9]",
+            "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin2-RedHat 7.7]",
+            "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin20-SteamOS 2.0]",
+            "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin21-Devuan]",
+            "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin22-Devuan]",
+            "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin23-Ubuntu 18.04]",
+            "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin24-Ubuntu 16.04]",
+            "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin25-Ubuntu 10.04 guess]",
+            "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin26-Ubuntu 14.04]",
+            "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin27-Ubuntu 12.04]",
+            "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin28-Kali 2019.1]",
+            "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin29-Kali 2020.2]",
+            "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin3-RedHat 7.2]",
+            "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin30-KDE neon 16.04]",
+            "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin31-Core OS]",
+            "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin32-SmartOS Global Zone]",
+            "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin33-SmartOS Zone]",
+            "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin34-OpenIndiana]",
+            "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin35-OmniOS]",
+            "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin36-Nexenta 3]",
+            "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin37-Nexenta 4]",
+            "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin38-Solaris 10]",
+            "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin39-Solaris 11]",
+            "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin4-RedHat 6.7]",
+            "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin40-Solaris 11.3]",
+            "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin41-Solaris 11.4]",
+            "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin42-Solaris 10]",
+            "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin43-Fedora 31]",
+            "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin44-Fedora 22]",
+            "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin45-Fedora 25]",
+            "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin46-SMGL NA]",
+            "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin47-Archlinux rolling]",
+            "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin48-Arch Linux NA]",
+            "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin49-ClearLinux 26580]",
+            "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin5-Virtuozzo 7.3]",
+            "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin50-Arch Linux no arch-release NA]",
+            "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin51-Cumulus Linux 3.7.3]",
+            "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin52-Cumulus Linux 2.5.4]",
+            "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin53-Linux Mint 18.2]",
+            "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin6-openSUSE Leap 42.1]",
+            "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin7-openSUSE Leap 15.1]",
+            "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin8-openSUSE 13.2]",
+            "test/units/module_utils/test_distribution_version.py::test_distribution_version[stdin9-openSUSE Tumbleweed 20160917]"
+          ],
+          "files": [
+            "lib/ansible/module_utils/facts/system/distribution.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "fastapi/13": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/test_additional_responses_router.py::test_openapi_schema"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "blocked"
+        },
+        {
+          "profile": "fa13",
+          "control": "blocked"
+        },
+        {
+          "profile": "forms",
+          "control": "blocked"
+        },
+        {
+          "profile": "fa32",
+          "control": "fail"
+        },
+        {
+          "profile": "fa30",
+          "control": "fail"
+        },
+        {
+          "profile": "fa18",
+          "control": "fail"
+        },
+        {
+          "profile": "legacy",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "legacy",
+      "fixtures": [],
+      "baseline_ids": [
+        "tests/test_additional_responses_router.py::test_openapi_schema"
+      ],
+      "control_ids": [
+        "tests/test_additional_responses_router.py::test_openapi_schema"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "tests/test_additional_responses_router.py::test_openapi_schema"
+          ],
+          "files": [
+            "fastapi/routing.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "ansible/4": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "test/units/playbook/test_collectionsearch.py::test_collection_static_warning"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "test/units/playbook/test_collectionsearch.py::test_collection_static_warning"
+      ],
+      "control_ids": [
+        "test/units/playbook/test_collectionsearch.py::test_collection_static_warning"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "test/units/playbook/test_collectionsearch.py::test_collection_static_warning"
+          ],
+          "files": [
+            "lib/ansible/playbook/collectionsearch.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "fastapi/14": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/test_additional_properties.py::test_additional_properties_schema"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "blocked"
+        },
+        {
+          "profile": "fa13",
+          "control": "blocked"
+        },
+        {
+          "profile": "forms",
+          "control": "blocked"
+        },
+        {
+          "profile": "fa32",
+          "control": "fail"
+        },
+        {
+          "profile": "fa30",
+          "control": "fail"
+        },
+        {
+          "profile": "fa18",
+          "control": "fail"
+        },
+        {
+          "profile": "legacy",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "legacy",
+      "fixtures": [],
+      "baseline_ids": [
+        "tests/test_additional_properties.py::test_additional_properties_schema"
+      ],
+      "control_ids": [
+        "tests/test_additional_properties.py::test_additional_properties_schema"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "tests/test_additional_properties.py::test_additional_properties_schema"
+          ],
+          "files": [
+            "fastapi/openapi/models.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "keras/34": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/test_multiprocessing.py::test_multiprocessing_training"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "tests/test_multiprocessing.py::test_multiprocessing_training"
+      ],
+      "control_ids": [
+        "tests/test_multiprocessing.py::test_multiprocessing_training"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "tests/test_multiprocessing.py::test_multiprocessing_training"
+          ],
+          "files": [
+            "keras/engine/training.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "keras/28": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/keras/preprocessing/sequence_test.py::test_TimeSeriesGenerator_doesnt_miss_any_sample",
+        "tests/keras/preprocessing/sequence_test.py::test_TimeseriesGenerator"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "tests/keras/preprocessing/sequence_test.py::test_TimeSeriesGenerator_doesnt_miss_any_sample",
+        "tests/keras/preprocessing/sequence_test.py::test_TimeseriesGenerator"
+      ],
+      "control_ids": [
+        "tests/keras/preprocessing/sequence_test.py::test_TimeSeriesGenerator_doesnt_miss_any_sample",
+        "tests/keras/preprocessing/sequence_test.py::test_TimeseriesGenerator"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "tests/keras/preprocessing/sequence_test.py::test_TimeSeriesGenerator_doesnt_miss_any_sample",
+            "tests/keras/preprocessing/sequence_test.py::test_TimeseriesGenerator"
+          ],
+          "files": [
+            "keras/preprocessing/sequence.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "keras/32": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/keras/test_callbacks.py::test_ReduceLROnPlateau_patience",
+        "tests/keras/test_callbacks.py::test_ReduceLROnPlateau_backwards_compatibility"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "tests/keras/test_callbacks.py::test_ReduceLROnPlateau_backwards_compatibility",
+        "tests/keras/test_callbacks.py::test_ReduceLROnPlateau_patience"
+      ],
+      "control_ids": [
+        "tests/keras/test_callbacks.py::test_ReduceLROnPlateau_backwards_compatibility",
+        "tests/keras/test_callbacks.py::test_ReduceLROnPlateau_patience"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "tests/keras/test_callbacks.py::test_ReduceLROnPlateau_backwards_compatibility",
+            "tests/keras/test_callbacks.py::test_ReduceLROnPlateau_patience"
+          ],
+          "files": [
+            "keras/callbacks.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "keras/3": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/keras/test_sequential_model.py::test_clone_functional_model_with_multi_outputs"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "tests/keras/test_sequential_model.py::test_clone_functional_model_with_multi_outputs"
+      ],
+      "control_ids": [
+        "tests/keras/test_sequential_model.py::test_clone_functional_model_with_multi_outputs"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "tests/keras/test_sequential_model.py::test_clone_functional_model_with_multi_outputs"
+          ],
+          "files": [
+            "keras/models.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "keras/35": {
+      "status": "control_blocked",
+      "base": "blocked",
+      "control": "blocked",
+      "selectors": [
+        "tests/keras/preprocessing/image_test.py::TestImage::test_directory_iterator"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "blocked"
+        },
+        {
+          "profile": "oldpytest",
+          "control": "blocked"
+        },
+        {
+          "profile": "clean",
+          "control": "blocked"
+        }
+      ],
+      "profile": null,
+      "fixtures": [],
+      "baseline_ids": [],
+      "control_ids": [],
+      "attempts": []
+    },
+    "keras/11": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/integration_tests/test_image_data_tasks.py::test_image_data_generator_training"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "tests/integration_tests/test_image_data_tasks.py::test_image_data_generator_training"
+      ],
+      "control_ids": [
+        "tests/integration_tests/test_image_data_tasks.py::test_image_data_generator_training"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "tests/integration_tests/test_image_data_tasks.py::test_image_data_generator_training"
+          ],
+          "files": [
+            "keras/preprocessing/image.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "keras/2": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/keras/backend/backend_test.py::TestBackend::test_in_top_k"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "tests/keras/backend/backend_test.py::TestBackend::test_in_top_k"
+      ],
+      "control_ids": [
+        "tests/keras/backend/backend_test.py::TestBackend::test_in_top_k"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "tests/keras/backend/backend_test.py::TestBackend::test_in_top_k"
+          ],
+          "files": [
+            "keras/backend/numpy_backend.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "keras/22": {
+      "status": "control_blocked",
+      "base": "blocked",
+      "control": "blocked",
+      "selectors": [
+        "tests/keras/layers/core_test.py::test_sequential_as_downstream_of_masking_layer"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "blocked"
+        },
+        {
+          "profile": "oldpytest",
+          "control": "blocked"
+        },
+        {
+          "profile": "httpie",
+          "control": "blocked"
+        },
+        {
+          "profile": "clean",
+          "control": "blocked"
+        }
+      ],
+      "profile": null,
+      "fixtures": [],
+      "baseline_ids": [],
+      "control_ids": [],
+      "attempts": []
+    },
+    "keras/25": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/keras/applications/imagenet_utils_test.py::test_preprocess_input"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "tests/keras/applications/imagenet_utils_test.py::test_preprocess_input"
+      ],
+      "control_ids": [
+        "tests/keras/applications/imagenet_utils_test.py::test_preprocess_input"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "tests/keras/applications/imagenet_utils_test.py::test_preprocess_input"
+          ],
+          "files": [
+            "keras/applications/imagenet_utils.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "keras/21": {
+      "status": "control_blocked",
+      "base": "blocked",
+      "control": "blocked",
+      "selectors": [
+        "tests/keras/test_callbacks.py::test_EarlyStopping_final_weights_when_restoring_model_weights"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "blocked"
+        },
+        {
+          "profile": "oldpytest",
+          "control": "blocked"
+        },
+        {
+          "profile": "httpie",
+          "control": "blocked"
+        },
+        {
+          "profile": "clean",
+          "control": "blocked"
+        }
+      ],
+      "profile": null,
+      "fixtures": [],
+      "baseline_ids": [],
+      "control_ids": [],
+      "attempts": []
+    },
+    "keras/41": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/keras/utils/data_utils_test.py::test_generator_enqueuer_fail_threads"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "tests/keras/utils/data_utils_test.py::test_generator_enqueuer_fail_threads"
+      ],
+      "control_ids": [
+        "tests/keras/utils/data_utils_test.py::test_generator_enqueuer_fail_threads"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "tests/keras/utils/data_utils_test.py::test_generator_enqueuer_fail_threads"
+          ],
+          "files": [
+            "keras/utils/data_utils.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "keras/31": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/keras/backend/backend_test.py::TestBackend::test_ctc"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "tests/keras/backend/backend_test.py::TestBackend::test_ctc"
+      ],
+      "control_ids": [
+        "tests/keras/backend/backend_test.py::TestBackend::test_ctc"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "tests/keras/backend/backend_test.py::TestBackend::test_ctc"
+          ],
+          "files": [
+            "keras/backend/tensorflow_backend.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "keras/27": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/keras/layers/wrappers_test.py::test_Bidirectional_updates",
+        "tests/keras/layers/wrappers_test.py::test_Bidirectional_losses"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "tests/keras/layers/wrappers_test.py::test_Bidirectional_losses",
+        "tests/keras/layers/wrappers_test.py::test_Bidirectional_updates"
+      ],
+      "control_ids": [
+        "tests/keras/layers/wrappers_test.py::test_Bidirectional_losses",
+        "tests/keras/layers/wrappers_test.py::test_Bidirectional_updates"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "tests/keras/layers/wrappers_test.py::test_Bidirectional_losses",
+            "tests/keras/layers/wrappers_test.py::test_Bidirectional_updates"
+          ],
+          "files": [
+            "keras/layers/wrappers.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "keras/1": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/keras/initializers_test.py::test_statefulness"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "tests/keras/initializers_test.py::test_statefulness[normal]",
+        "tests/keras/initializers_test.py::test_statefulness[orthogonal]",
+        "tests/keras/initializers_test.py::test_statefulness[truncated_normal]",
+        "tests/keras/initializers_test.py::test_statefulness[uniform]",
+        "tests/keras/initializers_test.py::test_statefulness[variance_scaling]"
+      ],
+      "control_ids": [
+        "tests/keras/initializers_test.py::test_statefulness[normal]",
+        "tests/keras/initializers_test.py::test_statefulness[orthogonal]",
+        "tests/keras/initializers_test.py::test_statefulness[truncated_normal]",
+        "tests/keras/initializers_test.py::test_statefulness[uniform]",
+        "tests/keras/initializers_test.py::test_statefulness[variance_scaling]"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "tests/keras/initializers_test.py::test_statefulness[normal]",
+            "tests/keras/initializers_test.py::test_statefulness[orthogonal]",
+            "tests/keras/initializers_test.py::test_statefulness[truncated_normal]",
+            "tests/keras/initializers_test.py::test_statefulness[uniform]",
+            "tests/keras/initializers_test.py::test_statefulness[variance_scaling]"
+          ],
+          "files": [
+            "keras/initializers.py"
+          ],
+          "status": "fail"
+        },
+        {
+          "ids": [
+            "tests/keras/initializers_test.py::test_statefulness[normal]",
+            "tests/keras/initializers_test.py::test_statefulness[orthogonal]",
+            "tests/keras/initializers_test.py::test_statefulness[truncated_normal]",
+            "tests/keras/initializers_test.py::test_statefulness[uniform]",
+            "tests/keras/initializers_test.py::test_statefulness[variance_scaling]"
+          ],
+          "files": [
+            "keras/initializers.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "keras/26": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/keras/backend/backend_test.py::TestBackend::test_rnn_additional_states"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "tests/keras/backend/backend_test.py::TestBackend::test_rnn_additional_states"
+      ],
+      "control_ids": [
+        "tests/keras/backend/backend_test.py::TestBackend::test_rnn_additional_states"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "tests/keras/backend/backend_test.py::TestBackend::test_rnn_additional_states"
+          ],
+          "files": [
+            "keras/backend/tensorflow_backend.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "keras/43": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/keras/utils/np_utils_test.py::test_to_categorical"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "tests/keras/utils/np_utils_test.py::test_to_categorical"
+      ],
+      "control_ids": [
+        "tests/keras/utils/np_utils_test.py::test_to_categorical"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "tests/keras/utils/np_utils_test.py::test_to_categorical"
+          ],
+          "files": [
+            "keras/utils/np_utils.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "keras/36": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/keras/layers/convolutional_test.py::test_separable_conv_1d"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "tests/keras/layers/convolutional_test.py::test_separable_conv_1d"
+      ],
+      "control_ids": [
+        "tests/keras/layers/convolutional_test.py::test_separable_conv_1d"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "tests/keras/layers/convolutional_test.py::test_separable_conv_1d"
+          ],
+          "files": [
+            "keras/backend/tensorflow_backend.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "keras/29": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/keras/metrics_test.py::test_stateful_metrics[dict]"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "tests/keras/metrics_test.py::test_stateful_metrics[dict]"
+      ],
+      "control_ids": [
+        "tests/keras/metrics_test.py::test_stateful_metrics[dict]"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "tests/keras/metrics_test.py::test_stateful_metrics[dict]"
+          ],
+          "files": [
+            "keras/engine/training.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "keras/5": {
+      "status": "control_blocked",
+      "base": "blocked",
+      "control": "blocked",
+      "selectors": [
+        "tests/keras/utils/data_utils_test.py::test_data_utils"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "blocked"
+        },
+        {
+          "profile": "oldpytest",
+          "control": "blocked"
+        },
+        {
+          "profile": "clean",
+          "control": "blocked"
+        }
+      ],
+      "profile": null,
+      "fixtures": [],
+      "baseline_ids": [],
+      "control_ids": [],
+      "attempts": []
+    },
+    "keras/37": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/keras/layers/wrappers_test.py::test_Bidirectional_state_reuse"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "tests/keras/layers/wrappers_test.py::test_Bidirectional_state_reuse"
+      ],
+      "control_ids": [
+        "tests/keras/layers/wrappers_test.py::test_Bidirectional_state_reuse"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "tests/keras/layers/wrappers_test.py::test_Bidirectional_state_reuse"
+          ],
+          "files": [
+            "keras/layers/wrappers.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "keras/30": {
+      "status": "control_blocked",
+      "base": "blocked",
+      "control": "blocked",
+      "selectors": [
+        "tests/keras/engine/test_training.py::test_model_with_external_loss"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "blocked"
+        },
+        {
+          "profile": "oldpytest",
+          "control": "blocked"
+        },
+        {
+          "profile": "clean",
+          "control": "blocked"
+        }
+      ],
+      "profile": null,
+      "fixtures": [],
+      "baseline_ids": [],
+      "control_ids": [],
+      "attempts": []
+    },
+    "keras/20": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/keras/layers/convolutional_test.py::test_conv2d_transpose_dilation"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "tests/keras/layers/convolutional_test.py::test_conv2d_transpose_dilation"
+      ],
+      "control_ids": [
+        "tests/keras/layers/convolutional_test.py::test_conv2d_transpose_dilation"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "tests/keras/layers/convolutional_test.py::test_conv2d_transpose_dilation"
+          ],
+          "files": [
+            "keras/layers/convolutional.py"
+          ],
+          "status": "fail"
+        },
+        {
+          "ids": [
+            "tests/keras/layers/convolutional_test.py::test_conv2d_transpose_dilation"
+          ],
+          "files": [
+            "keras/layers/convolutional.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "keras/9": {
+      "status": "unresolved",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/test_doc_auto_generation.py::test_doc_lists[docs_descriptor1]"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "tests/test_doc_auto_generation.py::test_doc_lists[docs_descriptor1]"
+      ],
+      "control_ids": [
+        "tests/test_doc_auto_generation.py::test_doc_lists[docs_descriptor1]"
+      ],
+      "attempts": [
+        {
+          "ids": [],
+          "files": [
+            null
+          ],
+          "status": "empty"
+        },
+        {
+          "ids": [],
+          "files": [
+            null
+          ],
+          "status": "empty"
+        },
+        {
+          "ids": [],
+          "files": [
+            null
+          ],
+          "status": "empty"
+        }
+      ]
+    },
+    "keras/13": {
+      "status": "control_blocked",
+      "base": "blocked",
+      "control": "blocked",
+      "selectors": [
+        "tests/keras/engine/test_training.py::test_model_methods"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "blocked"
+        },
+        {
+          "profile": "oldpytest",
+          "control": "blocked"
+        },
+        {
+          "profile": "clean",
+          "control": "blocked"
+        }
+      ],
+      "profile": null,
+      "fixtures": [],
+      "baseline_ids": [],
+      "control_ids": [],
+      "attempts": []
+    },
+    "keras/44": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/keras/layers/recurrent_test.py::test_trainability"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "tests/keras/layers/recurrent_test.py::test_trainability[GRU]",
+        "tests/keras/layers/recurrent_test.py::test_trainability[LSTM]",
+        "tests/keras/layers/recurrent_test.py::test_trainability[SimpleRNN]"
+      ],
+      "control_ids": [
+        "tests/keras/layers/recurrent_test.py::test_trainability[GRU]",
+        "tests/keras/layers/recurrent_test.py::test_trainability[LSTM]",
+        "tests/keras/layers/recurrent_test.py::test_trainability[SimpleRNN]"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "tests/keras/layers/recurrent_test.py::test_trainability[GRU]",
+            "tests/keras/layers/recurrent_test.py::test_trainability[LSTM]",
+            "tests/keras/layers/recurrent_test.py::test_trainability[SimpleRNN]"
+          ],
+          "files": [
+            "keras/layers/recurrent.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "keras/42": {
+      "status": "control_blocked",
+      "base": "blocked",
+      "control": "blocked",
+      "selectors": [
+        "tests/keras/engine/test_training.py::test_model_methods"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "blocked"
+        },
+        {
+          "profile": "oldpytest",
+          "control": "blocked"
+        },
+        {
+          "profile": "httpie",
+          "control": "blocked"
+        },
+        {
+          "profile": "clean",
+          "control": "blocked"
+        }
+      ],
+      "profile": null,
+      "fixtures": [],
+      "baseline_ids": [],
+      "control_ids": [],
+      "attempts": []
+    },
+    "keras/40": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/keras/layers/recurrent_test.py::test_stacked_rnn_compute_output_shape"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "tests/keras/layers/recurrent_test.py::test_stacked_rnn_compute_output_shape"
+      ],
+      "control_ids": [
+        "tests/keras/layers/recurrent_test.py::test_stacked_rnn_compute_output_shape"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "tests/keras/layers/recurrent_test.py::test_stacked_rnn_compute_output_shape"
+          ],
+          "files": [
+            "keras/layers/recurrent.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "keras/23": {
+      "status": "control_blocked",
+      "base": "blocked",
+      "control": "blocked",
+      "selectors": [
+        "tests/keras/test_sequential_model.py::test_nested_sequential_deferred_build"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "blocked"
+        },
+        {
+          "profile": "oldpytest",
+          "control": "blocked"
+        },
+        {
+          "profile": "httpie",
+          "control": "blocked"
+        },
+        {
+          "profile": "clean",
+          "control": "blocked"
+        }
+      ],
+      "profile": null,
+      "fixtures": [],
+      "baseline_ids": [],
+      "control_ids": [],
+      "attempts": []
+    },
+    "keras/18": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/keras/backend/backend_test.py::TestBackend::test_function_tf_run_options_with_run_metadata"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "tests/keras/backend/backend_test.py::TestBackend::test_function_tf_run_options_with_run_metadata"
+      ],
+      "control_ids": [
+        "tests/keras/backend/backend_test.py::TestBackend::test_function_tf_run_options_with_run_metadata"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "tests/keras/backend/backend_test.py::TestBackend::test_function_tf_run_options_with_run_metadata"
+          ],
+          "files": [
+            "keras/backend/tensorflow_backend.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "keras/8": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/keras/engine/test_topology.py::test_layer_sharing_at_heterogeneous_depth_order"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "tests/keras/engine/test_topology.py::test_layer_sharing_at_heterogeneous_depth_order"
+      ],
+      "control_ids": [
+        "tests/keras/engine/test_topology.py::test_layer_sharing_at_heterogeneous_depth_order"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "tests/keras/engine/test_topology.py::test_layer_sharing_at_heterogeneous_depth_order"
+          ],
+          "files": [
+            "keras/engine/network.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "keras/10": {
+      "status": "control_blocked",
+      "base": "blocked",
+      "control": "blocked",
+      "selectors": [
+        "tests/keras/engine/test_training.py::test_sample_weights"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "blocked"
+        },
+        {
+          "profile": "oldpytest",
+          "control": "blocked"
+        },
+        {
+          "profile": "clean",
+          "control": "blocked"
+        }
+      ],
+      "profile": null,
+      "fixtures": [],
+      "baseline_ids": [],
+      "control_ids": [],
+      "attempts": []
+    },
+    "keras/17": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/keras/metrics_test.py::test_sparse_categorical_accuracy_correctness"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "tests/keras/metrics_test.py::test_sparse_categorical_accuracy_correctness"
+      ],
+      "control_ids": [
+        "tests/keras/metrics_test.py::test_sparse_categorical_accuracy_correctness"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "tests/keras/metrics_test.py::test_sparse_categorical_accuracy_correctness"
+          ],
+          "files": [
+            "keras/metrics.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "keras/19": {
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
+      "selectors": [
+        "tests/keras/layers/recurrent_test.py::test_inconsistent_output_state_size",
+        "tests/keras/layers/recurrent_test.py::test_minimal_rnn_cell_non_layer_multiple_states"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "pass",
+          "base": "fail"
+        }
+      ],
+      "profile": "default",
+      "fixtures": [],
+      "baseline_ids": [
+        "tests/keras/layers/recurrent_test.py::test_inconsistent_output_state_size",
+        "tests/keras/layers/recurrent_test.py::test_minimal_rnn_cell_non_layer_multiple_states"
+      ],
+      "control_ids": [
+        "tests/keras/layers/recurrent_test.py::test_inconsistent_output_state_size",
+        "tests/keras/layers/recurrent_test.py::test_minimal_rnn_cell_non_layer_multiple_states"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "tests/keras/layers/recurrent_test.py::test_inconsistent_output_state_size",
+            "tests/keras/layers/recurrent_test.py::test_minimal_rnn_cell_non_layer_multiple_states"
+          ],
+          "files": [
+            "keras/layers/recurrent.py"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    "keras/16": {
+      "status": "control_blocked",
+      "base": "fail",
+      "control": "fail",
+      "selectors": [
+        "tests/keras/test_sequential_model.py::test_sequential",
+        "tests/keras/test_sequential_model.py::test_sequential_deferred_build"
+      ],
+      "environments": [
+        {
+          "profile": "default",
+          "control": "fail"
+        },
+        {
+          "profile": "oldpytest",
+          "control": "fail"
+        },
+        {
+          "profile": "clean",
+          "control": "fail"
+        }
+      ],
+      "profile": null,
+      "fixtures": [],
+      "baseline_ids": [
+        "tests/keras/test_sequential_model.py::test_sequential",
+        "tests/keras/test_sequential_model.py::test_sequential_deferred_build"
+      ],
+      "control_ids": [
+        "tests/keras/test_sequential_model.py::test_sequential",
+        "tests/keras/test_sequential_model.py::test_sequential_deferred_build"
+      ],
+      "attempts": []
+    }
+  }
+}
