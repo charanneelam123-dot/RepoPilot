@@ -1,0 +1,40 @@
+name: Fresh autonomous trials
+on:
+  workflow_dispatch:
+  push:
+    paths: ['bench/newset-*.jsonl', '.github/workflows/fresh.yml']
+permissions:
+  contents: read
+jobs:
+  original:
+    runs-on: ubuntu-latest
+    timeout-minutes: 42
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: soarsmu/BugsInPy
+          ref: 11c5f1eea954a42132cfd06bf257766a7963e0fd
+          path: reports/data
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: docker build --build-arg PY=${{ matrix.group >= 5 && '3.7.17' || '3.8.20' }} --build-arg GROUP=${{ matrix.group >= 5 && 'ml' || 'core' }} -t history-base -f bench/history.Dockerfile bench
+      - if: matrix.group < 5
+        run: docker build -t history -f bench/holdout.Dockerfile bench
+      - if: matrix.group >= 5
+        run: docker tag history-base history
+      - run: python -m bench.fresh_run ${{ matrix.group }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: history-native${{ matrix.group }}
+          path: reports/history-*.jsonl

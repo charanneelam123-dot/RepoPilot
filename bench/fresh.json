@@ -1,0 +1,1181 @@
+[
+  {
+    "case": "youtube-dl/42",
+    "repo": "https://github.com/ytdl-org/youtube-dl",
+    "base": "b853d2e1555dbb4a09fe3d7857c6d2bc044646f4",
+    "fix": "5aafe895fce2a7be9595cb2e56b7bd73a748e6b6",
+    "test": "test/test_utils.py",
+    "tests": [
+      "test/test_utils.py::TestUtil::test_fix_xml_ampersands"
+    ],
+    "file": ""
+  },
+  {
+    "case": "luigi/14",
+    "repo": "https://github.com/spotify/luigi",
+    "base": "f7219c38121098d464011a094156d99b5b320362",
+    "fix": "43f2de2646c8e1efd6e17ffabbb11accc21e70b6",
+    "test": "test/central_planner_test.py",
+    "tests": [
+      "test/central_planner_test.py::CentralPlannerTest::test_no_crash_on_only_disable_hard_timeout"
+    ],
+    "file": ""
+  },
+  {
+    "case": "ansible/8",
+    "repo": "https://github.com/ansible/ansible",
+    "base": "81378b3e744cd0d13b33d18a4f8a38aeb8a6e97a",
+    "fix": "fc7980af9a42676913b4054163570ee438b82e9c",
+    "test": "test/units/plugins/shell/test_powershell.py",
+    "tests": [
+      "test/units/plugins/shell/test_powershell.py::test_join_path_unc"
+    ],
+    "file": ""
+  },
+  {
+    "case": "thefuck/3",
+    "repo": "https://github.com/nvbn/thefuck",
+    "base": "ac343fb1bd7dadbb9e1a9fd7e3071f5778e338a4",
+    "fix": "ce5feaebf7fd5c1190b5e14fbc1e962cc8db5f39",
+    "test": "tests/shells/test_fish.py",
+    "tests": [
+      "tests/shells/test_fish.py::TestFish::test_info"
+    ],
+    "file": ""
+  },
+  {
+    "case": "keras/34",
+    "repo": "https://github.com/keras-team/keras",
+    "base": "7ef5244a2f1f7f7b76e3c804b82cbb20cdf4d139",
+    "fix": "4b74fc5418944c9f449eb88ed4b40ada280fa5ca",
+    "test": "tests/test_multiprocessing.py",
+    "tests": [
+      "tests/test_multiprocessing.py::test_multiprocessing_training"
+    ],
+    "file": ""
+  },
+  {
+    "case": "fastapi/5",
+    "repo": "https://github.com/tiangolo/fastapi",
+    "base": "7cea84b74ca3106a7f861b774e9d215e5228728f",
+    "fix": "75a07f24bf01a31225ee687f3e2b3fc1981b67ab",
+    "test": "tests/test_filter_pydantic_sub_model.py",
+    "tests": [
+      "tests/test_filter_pydantic_sub_model.py::test_filter_sub_model"
+    ],
+    "file": ""
+  },
+  {
+    "case": "keras/22",
+    "repo": "https://github.com/keras-team/keras",
+    "base": "54386efa549f850dff13f79fc3af67799a4e5d4f",
+    "fix": "ee02d256611b17d11e37b86bd4f618d7f2a37d84",
+    "test": "tests/keras/layers/core_test.py",
+    "tests": [
+      "tests/keras/layers/core_test.py::test_sequential_as_downstream_of_masking_layer"
+    ],
+    "file": ""
+  },
+  {
+    "case": "scrapy/1",
+    "repo": "https://github.com/scrapy/scrapy",
+    "base": "c57512fa669e6f6b1b766a7639206a380f0d10ce",
+    "fix": "9d9dea0d69709ef0f7aef67ddba1bd7bda25d273",
+    "test": "tests/test_spidermiddleware_offsite.py",
+    "tests": [
+      "tests/test_spidermiddleware_offsite.py::TestOffsiteMiddleware4::_get_spiderargs",
+      "tests/test_spidermiddleware_offsite.py::TestOffsiteMiddleware4::test_process_spider_output"
+    ],
+    "file": ""
+  },
+  {
+    "case": "youtube-dl/39",
+    "repo": "https://github.com/ytdl-org/youtube-dl",
+    "base": "b04c8f735805ea2671429ac8d683c2887a6b4db8",
+    "fix": "a020a0dc20ced6468ec46214c394f6f360735b1d",
+    "test": "test/test_utils.py",
+    "tests": [
+      "test/test_utils.py::TestUtil::test_limit_length"
+    ],
+    "file": ""
+  },
+  {
+    "case": "keras/26",
+    "repo": "https://github.com/keras-team/keras",
+    "base": "87417470c8168772559be0531e297120c569a422",
+    "fix": "97d5fa920e4f8248128f7c1b460fd9bb20d3478f",
+    "test": "tests/keras/backend/backend_test.py",
+    "tests": [
+      "tests/keras/backend/backend_test.py::TestBackend::test_rnn_additional_states"
+    ],
+    "file": ""
+  },
+  {
+    "case": "youtube-dl/2",
+    "repo": "https://github.com/ytdl-org/youtube-dl",
+    "base": "84f085d4bdb66ee025fb337bcd571eab7469da97",
+    "fix": "9d6ac71c27b1dfb662c795ef598dbfd0286682da",
+    "test": "test/test_InfoExtractor.py",
+    "tests": [
+      "test/test_InfoExtractor.py::TestInfoExtractor::test_parse_mpd_formats"
+    ],
+    "file": ""
+  },
+  {
+    "case": "keras/20",
+    "repo": "https://github.com/keras-team/keras",
+    "base": "76da5f0a21ca98e4bf6706e182fb825243e76204",
+    "fix": "6dd087ab73b09e449144ff17450cc14f981b9ac2",
+    "test": "tests/keras/layers/convolutional_test.py",
+    "tests": [
+      "tests/keras/layers/convolutional_test.py::test_conv2d_transpose_dilation"
+    ],
+    "file": ""
+  },
+  {
+    "case": "httpie/5",
+    "repo": "https://github.com/jakubroztocil/httpie/",
+    "base": "16df8848e81eefac830f407e4b985f42b52970da",
+    "fix": "90af1f742230831792d74d303d1e7ce56c96d4bd",
+    "test": "tests/tests.py",
+    "tests": [
+      "tests/tests.py::TestItemParsing::test_escape_longsep"
+    ],
+    "file": ""
+  },
+  {
+    "case": "ansible/11",
+    "repo": "https://github.com/ansible/ansible",
+    "base": "da07b98b7a433493728ddb7ac7efbd20b8988776",
+    "fix": "52f3ce8a808f943561803bd664e695fed1841fe8",
+    "test": "test/units/modules/network/ios/test_ios_banner.py",
+    "tests": [
+      "test/units/modules/network/ios/test_ios_banner.py::TestIosBannerModule::test_ios_banner_nochange",
+      "test/units/modules/network/ios/test_ios_banner.py::TestIosBannerIos12Module::test_ios_banner_nochange"
+    ],
+    "file": ""
+  },
+  {
+    "case": "keras/18",
+    "repo": "https://github.com/keras-team/keras",
+    "base": "9400be98783135a1d42dd238f4e6c3aa048eceea",
+    "fix": "244546c2fe5165b6770eb456afd5fac8878473c5",
+    "test": "tests/keras/backend/backend_test.py",
+    "tests": [
+      "tests/keras/backend/backend_test.py::TestBackend::test_function_tf_run_options_with_run_metadata"
+    ],
+    "file": ""
+  },
+  {
+    "case": "fastapi/4",
+    "repo": "https://github.com/tiangolo/fastapi",
+    "base": "7ccd81f70653857bd8f3a15ee946aa3fb0edc2cb",
+    "fix": "74c4d1c1dbe6bfdb05d6e4fc767ffe062398f0a3",
+    "test": "tests/test_param_in_path_and_dependency.py",
+    "tests": [
+      "tests/test_param_in_path_and_dependency.py::test_reused_param"
+    ],
+    "file": ""
+  },
+  {
+    "case": "black/6",
+    "repo": "https://github.com/psf/black",
+    "base": "8c8adedc2a74a494c24f93e405b6418ac32f54cd",
+    "fix": "f8617f975d56e81cfb4070ce65584f7b29a77e7a",
+    "test": "tests/test_black.py;tests/data/comment_after_escaped_newline.py",
+    "tests": [
+      "tests/test_black.py::BlackTestCase::test_async_as_identifier",
+      "tests/test_black.py::BlackTestCase::test_python37"
+    ],
+    "file": ""
+  },
+  {
+    "case": "youtube-dl/4",
+    "repo": "https://github.com/ytdl-org/youtube-dl",
+    "base": "bc40b3a5ba44006c23daf7fe0ed872af5e33bdc5",
+    "fix": "189935f15960300d316e8b07108b076ac6c2186a",
+    "test": "test/test_jsinterp.py",
+    "tests": [
+      "test/test_jsinterp.py::TestJSInterpreter::test_call"
+    ],
+    "file": ""
+  },
+  {
+    "case": "ansible/13",
+    "repo": "https://github.com/ansible/ansible",
+    "base": "41472ee3878be215af8b933b2b04b4a72b9165ca",
+    "fix": "694ef5660d45fcb97c9beea5b2750f6eadcf5e93",
+    "test": "test/units/cli/test_galaxy.py",
+    "tests": [
+      "test/units/cli/test_galaxy.py::test_collection_install_with_url"
+    ],
+    "file": ""
+  },
+  {
+    "case": "thefuck/15",
+    "repo": "https://github.com/nvbn/thefuck",
+    "base": "3a39deb485995e67afb1919972cd1c9aaedf4c32",
+    "fix": "41707b80c61acadb7c87b0efcbf10f4186dc5937",
+    "test": "tests/rules/test_git_add.py",
+    "tests": [
+      "tests/rules/test_git_add.py::test_match"
+    ],
+    "file": ""
+  },
+  {
+    "case": "ansible/5",
+    "repo": "https://github.com/ansible/ansible",
+    "base": "2af76f16be8cf2239daaec4c2f31c3dcb4e3469e",
+    "fix": "3c3ffc09c203d1b2262f6a319cceadd727749761",
+    "test": "test/units/module_utils/common/validation/test_check_required_arguments.py",
+    "tests": [
+      "test/units/module_utils/common/validation/test_check_required_arguments.py::test_check_required_arguments_missing_multiple"
+    ],
+    "file": ""
+  },
+  {
+    "case": "keras/28",
+    "repo": "https://github.com/keras-team/keras",
+    "base": "6171b3656ebd9b6038f709ba83f7475de284ba4e",
+    "fix": "5422fdd38baad36730cb6aeb946e17eeae6a551c",
+    "test": "tests/keras/preprocessing/sequence_test.py",
+    "tests": [
+      "tests/keras/preprocessing/sequence_test.py::test_TimeSeriesGenerator_doesnt_miss_any_sample",
+      "tests/keras/preprocessing/sequence_test.py::test_TimeseriesGenerator"
+    ],
+    "file": ""
+  },
+  {
+    "case": "sanic/2",
+    "repo": "https://github.com/huge-success/sanic",
+    "base": "ba9b432993019b0af0c4827a5ed42aaa091bd17d",
+    "fix": "801595e24acdf8050b8d3ffa512d424147848d32",
+    "test": "tests/test_app.py",
+    "tests": [
+      "tests/test_app.py::test_asyncio_server_start_serving"
+    ],
+    "file": ""
+  },
+  {
+    "case": "youtube-dl/13",
+    "repo": "https://github.com/ytdl-org/youtube-dl",
+    "base": "6945b9e78f38284eb4e440b7badea2fc60b66c2f",
+    "fix": "fad4ceb53404227f471af2f3544c4c14a5df4acb",
+    "test": "test/test_utils.py",
+    "tests": [
+      "test/test_utils.py::TestUtil::test_urljoin"
+    ],
+    "file": ""
+  },
+  {
+    "case": "youtube-dl/7",
+    "repo": "https://github.com/ytdl-org/youtube-dl",
+    "base": "63a64948342ebfe46db8c258765e698a04a61904",
+    "fix": "d01949dc89feb2441f251e42e8a6bfa4711b9715",
+    "test": "test/test_utils.py",
+    "tests": [
+      "test/test_utils.py::TestUtil::test_js_to_json_realworld"
+    ],
+    "file": ""
+  },
+  {
+    "case": "youtube-dl/33",
+    "repo": "https://github.com/ytdl-org/youtube-dl",
+    "base": "50c8266ef0b2b6d011257a909f47fd623dda8eb2",
+    "fix": "6ad4013d40e839211e2896129eed05ccd40ee963",
+    "test": "test/test_utils.py",
+    "tests": [
+      "test/test_utils.py::TestUtil::test_parse_iso8601"
+    ],
+    "file": ""
+  },
+  {
+    "case": "ansible/1",
+    "repo": "https://github.com/ansible/ansible",
+    "base": "25c5388fdec9e56517a93feb5e8d485680946c25",
+    "fix": "343ffaa18b63c92e182b16c3ad84b8d81ca4df69",
+    "test": "test/units/galaxy/test_collection.py",
+    "tests": [
+      "test/units/galaxy/test_collection.py::test_verify_collections_no_version"
+    ],
+    "file": ""
+  },
+  {
+    "case": "ansible/16",
+    "repo": "https://github.com/ansible/ansible",
+    "base": "2a9964ede8b2b77a62a005f6f5abc964b2819b0e",
+    "fix": "93d9d640380252084855885ad27873b4377898ec",
+    "test": "test/units/module_utils/facts/hardware/test_linux_get_cpu_info.py",
+    "tests": [
+      "test/units/module_utils/facts/hardware/test_linux_get_cpu_info.py::test_get_cpu_info_missing_arch"
+    ],
+    "file": ""
+  },
+  {
+    "case": "black/11",
+    "repo": "https://github.com/psf/black",
+    "base": "283a5d53a8d57e8e186a08c9fbf249e1fbe7bc94",
+    "fix": "024c9cab55da7bd3236fd88759c9735d6149b464",
+    "test": "tests/data/comments6.py;tests/test_black.py",
+    "tests": [
+      "tests/test_black.py::BlackTestCase::test_comments6"
+    ],
+    "file": ""
+  },
+  {
+    "case": "luigi/21",
+    "repo": "https://github.com/spotify/luigi",
+    "base": "b7768da963570bd2223d97c1035f811c2eaf30b4",
+    "fix": "1a6a89d8b510089392bb407d4ec660451deb1f23",
+    "test": "test/interface_test.py",
+    "tests": [
+      "test/interface_test.py::InterfaceTest::test_just_run_main_task_cls"
+    ],
+    "file": ""
+  },
+  {
+    "case": "ansible/18",
+    "repo": "https://github.com/ansible/ansible",
+    "base": "bb1256ca9aa4c22225dbeef0ef23a20fa9388b2f",
+    "fix": "056aac1e3012d0e65991b73f2478b844b7cbdfc8",
+    "test": "test/units/cli/test_galaxy.py",
+    "tests": [
+      "test/units/cli/test_galaxy.py::test_collection_default"
+    ],
+    "file": ""
+  },
+  {
+    "case": "luigi/1",
+    "repo": "https://github.com/spotify/luigi",
+    "base": "1164eb6b85b8a70f596dbb99452bec513e72c12e",
+    "fix": "aec5dc2ed8db53fc282a0bd24aabe59031b6d1ba",
+    "test": "test/server_test.py",
+    "tests": [
+      "test/server_test.py::MetricsHandlerTest::test_get"
+    ],
+    "file": ""
+  },
+  {
+    "case": "keras/25",
+    "repo": "https://github.com/keras-team/keras",
+    "base": "b470a595f7278acf5e7e47521edf25d3c4f479f1",
+    "fix": "84e168b5fa55933e02e767ff7c86fcc0232aecc6",
+    "test": "tests/keras/applications/imagenet_utils_test.py",
+    "tests": [
+      "tests/keras/applications/imagenet_utils_test.py::test_preprocess_input"
+    ],
+    "file": ""
+  },
+  {
+    "case": "keras/43",
+    "repo": "https://github.com/keras-team/keras",
+    "base": "e3e97c401aa8251e957b73fba8ed4d108c106f12",
+    "fix": "b17169ca5d6cd1c8aeb237fc2bb0555c9e1b6a02",
+    "test": "tests/keras/utils/np_utils_test.py",
+    "tests": [
+      "tests/keras/utils/np_utils_test.py::test_to_categorical"
+    ],
+    "file": ""
+  },
+  {
+    "case": "ansible/6",
+    "repo": "https://github.com/ansible/ansible",
+    "base": "90898132e456ee1993db99a1531379f1b98ee915",
+    "fix": "4881af2e7e0506ada0225fd764e874e20569d5b2",
+    "test": "test/units/galaxy/test_collection_install.py",
+    "tests": [
+      "test/units/galaxy/test_collection_install.py::test_build_requirement_from_path_with_manifest",
+      "test/units/galaxy/test_collection_install.py::test_build_requirement_from_path_no_version",
+      "test/units/galaxy/test_collection_install.py::test_add_collection_requirement_to_unknown_installed_version"
+    ],
+    "file": ""
+  },
+  {
+    "case": "scrapy/7",
+    "repo": "https://github.com/scrapy/scrapy",
+    "base": "e1ceaf3b5fa29326f032c4ed3f50943384b9e63d",
+    "fix": "074caf434e255bc96f106e57e3e288028f372485",
+    "test": "tests/test_http_request.py",
+    "tests": [
+      "tests/test_http_request.py::FormRequestTest::test_spaces_in_action"
+    ],
+    "file": ""
+  },
+  {
+    "case": "keras/9",
+    "repo": "https://github.com/keras-team/keras",
+    "base": "0cd3b07eb5de1aaaad84d1ff7f7c2ed7dab4b23c",
+    "fix": "0505393746d56ddacc34bb1c016dba79429c9ac9",
+    "test": "tests/test_doc_auto_generation.py",
+    "tests": [
+      "tests/test_doc_auto_generation.py::test_doc_lists[docs_descriptor1]"
+    ],
+    "file": ""
+  },
+  {
+    "case": "scrapy/8",
+    "repo": "https://github.com/scrapy/scrapy",
+    "base": "f2f9350c47db73bdfb60773601b59b0633e1595a",
+    "fix": "4e765acaed7a914630ee5320fa6f6523890a2b9d",
+    "test": "tests/test_item.py",
+    "tests": [
+      "tests/test_item.py::ItemMetaTest::test_new_method_propagates_classcell",
+      "tests/test_item.py::ItemMetaClassCellRegression::test_item_meta_classcell_regression"
+    ],
+    "file": ""
+  },
+  {
+    "case": "tornado/15",
+    "repo": "https://github.com/tornadoweb/tornado",
+    "base": "fdfaf3dffa49479c7461050eacca07bc5ee8d207",
+    "fix": "ecb3ea7543cc942659faf3d2144853018afa6139",
+    "test": "tornado/test/web_test.py",
+    "tests": [
+      "tornado/test/web_test.py::StaticFileTest::test_path_traversal_protection"
+    ],
+    "file": ""
+  },
+  {
+    "case": "httpie/2",
+    "repo": "https://github.com/jakubroztocil/httpie/",
+    "base": "356e0436510fee70b4071fac58be81c0a0a7db59",
+    "fix": "e18b609ef7d867d6efa0efe42c832be5e0d09338",
+    "test": "tests/test_redirects.py",
+    "tests": [
+      "tests/test_redirects.py::TestRedirects::test_max_redirects"
+    ],
+    "file": ""
+  },
+  {
+    "case": "scrapy/3",
+    "repo": "https://github.com/scrapy/scrapy",
+    "base": "be2e910dd06ba4904e7b10eb5a7e3251e8dab099",
+    "fix": "66cbceeb0a9104fc0fa238898e38d0d9ce9cbcf6",
+    "test": "tests/test_downloadermiddleware_redirect.py",
+    "tests": [
+      "tests/test_downloadermiddleware_redirect.py::RedirectMiddlewareTest::test_redirect_302_relative"
+    ],
+    "file": ""
+  },
+  {
+    "case": "ansible/17",
+    "repo": "https://github.com/ansible/ansible",
+    "base": "9cb47832d15c61884b30d70f9d4e0f816b064b05",
+    "fix": "b38cb37728df76e0529243bdce694b18ca0e1163",
+    "test": "test/units/module_utils/facts/test_facts.py",
+    "tests": [
+      "test/units/module_utils/facts/test_facts.py::TestFactsLinuxHardwareGetMountFacts::test_get_mount_facts"
+    ],
+    "file": ""
+  },
+  {
+    "case": "keras/8",
+    "repo": "https://github.com/keras-team/keras",
+    "base": "87540a2a2f42e00c4a2ca7ca35d19f96e62e6cb0",
+    "fix": "d78c982b326adeed6ac25200dc6892ff8f518ca6",
+    "test": "tests/keras/engine/test_topology.py",
+    "tests": [
+      "tests/keras/engine/test_topology.py::test_layer_sharing_at_heterogeneous_depth_order"
+    ],
+    "file": ""
+  },
+  {
+    "case": "ansible/14",
+    "repo": "https://github.com/ansible/ansible",
+    "base": "a1ab093ddbd32f1002cbf6d6f184c7d0041d890d",
+    "fix": "7acae62fa849481b2a5e2e2d56961c5e1dcea96c",
+    "test": "test/units/galaxy/test_api.py",
+    "tests": [
+      "test/units/galaxy/test_api.py::test_get_role_versions_pagination"
+    ],
+    "file": ""
+  },
+  {
+    "case": "fastapi/7",
+    "repo": "https://github.com/tiangolo/fastapi",
+    "base": "cc4c13e4ae3f65fc76c23962b316df4a60e0c7e0",
+    "fix": "19c77e35bdde33aeec1eb2cfa680f95016492b69",
+    "test": "tests/test_multi_body_errors.py",
+    "tests": [
+      "tests/test_multi_body_errors.py::test_jsonable_encoder_requiring_error"
+    ],
+    "file": ""
+  },
+  {
+    "case": "keras/32",
+    "repo": "https://github.com/keras-team/keras",
+    "base": "a3d160b9467c99cbb27f9aa0382c759f45c8ee66",
+    "fix": "709f791af201caaab4aa180bda259989087cfe47",
+    "test": "tests/keras/test_callbacks.py",
+    "tests": [
+      "tests/keras/test_callbacks.py::test_ReduceLROnPlateau_patience",
+      "tests/keras/test_callbacks.py::test_ReduceLROnPlateau_backwards_compatibility"
+    ],
+    "file": ""
+  },
+  {
+    "case": "luigi/8",
+    "repo": "https://github.com/spotify/luigi",
+    "base": "61ee32e9968978c32be12a6af0affa3a5750e87e",
+    "fix": "8874b93165953c4f6bbe7b747804654d13290018",
+    "test": "test/contrib/redshift_test.py",
+    "tests": [
+      "test/contrib/redshift_test.py::TestS3CopyToSchemaTable::test_s3_copy_to_table"
+    ],
+    "file": ""
+  },
+  {
+    "case": "keras/21",
+    "repo": "https://github.com/keras-team/keras",
+    "base": "c7b7328cc99fd5d7c298e57c6020043451d89a61",
+    "fix": "1fc585adb57f20a2acf69f0cd08b731259b8d2f8",
+    "test": "tests/keras/test_callbacks.py",
+    "tests": [
+      "tests/keras/test_callbacks.py::test_EarlyStopping_final_weights_when_restoring_model_weights"
+    ],
+    "file": ""
+  },
+  {
+    "case": "youtube-dl/21",
+    "repo": "https://github.com/ytdl-org/youtube-dl",
+    "base": "96182695e4e37795a30ab143129c91dab18a9865",
+    "fix": "4b5de77bdb7765df4797bf068592926285ba709a",
+    "test": "test/test_utils.py",
+    "tests": [
+      "test/test_utils.py::TestUtil::test_urljoin"
+    ],
+    "file": ""
+  },
+  {
+    "case": "keras/36",
+    "repo": "https://github.com/keras-team/keras",
+    "base": "85f011df5a5c0fcf1f01b39eca338eb6b7e58401",
+    "fix": "fb1887d132a8ce8548ff53d868a6ba531cd63b34",
+    "test": "tests/keras/layers/convolutional_test.py",
+    "tests": [
+      "tests/keras/layers/convolutional_test.py::test_separable_conv_1d"
+    ],
+    "file": ""
+  },
+  {
+    "case": "keras/13",
+    "repo": "https://github.com/keras-team/keras",
+    "base": "2bfd1f2c950df5fc3f40b903c1966f1b0a48bee4",
+    "fix": "a07253d8269e1b750f0a64767cc9a07da8a3b7ea",
+    "test": "tests/keras/engine/test_training.py",
+    "tests": [
+      "tests/keras/engine/test_training.py::test_model_methods"
+    ],
+    "file": ""
+  },
+  {
+    "case": "keras/10",
+    "repo": "https://github.com/keras-team/keras",
+    "base": "8f41e41eda6e8ea96403cae5798a5a89c8bb5605",
+    "fix": "c1c4afe60b1355a6c0e83577791a0423f37a3324",
+    "test": "tests/keras/engine/test_training.py",
+    "tests": [
+      "tests/keras/engine/test_training.py::test_sample_weights"
+    ],
+    "file": ""
+  },
+  {
+    "case": "luigi/29",
+    "repo": "https://github.com/spotify/luigi",
+    "base": "07efdd9136966ffe143ea57e15b1a57b5698fd5a",
+    "fix": "2898a2d2d178499435892d7a69bb1dfc90c70b29",
+    "test": "test/task_test.py",
+    "tests": [
+      "test/task_test.py::TaskTest::test_external_tasks_loadable"
+    ],
+    "file": ""
+  },
+  {
+    "case": "tornado/16",
+    "repo": "https://github.com/tornadoweb/tornado",
+    "base": "b450ff270df0395ee80f4ee5896a92bfe7f9b6ae",
+    "fix": "d1676810ef5972c4defb0a710a1d8f8a0018983b",
+    "test": "tornado/test/gen_test.py",
+    "tests": [
+      "tornado/test/gen_test.py::WaitIteratorTest::test_no_ref"
+    ],
+    "file": ""
+  },
+  {
+    "case": "keras/3",
+    "repo": "https://github.com/keras-team/keras",
+    "base": "c0d1709cbae3d05efc6dd224230012bc120be8e5",
+    "fix": "c13d2723d01212d09dfdda39b0ad439803ec9230",
+    "test": "tests/keras/test_sequential_model.py",
+    "tests": [
+      "tests/keras/test_sequential_model.py::test_clone_functional_model_with_multi_outputs"
+    ],
+    "file": ""
+  },
+  {
+    "case": "keras/41",
+    "repo": "https://github.com/keras-team/keras",
+    "base": "a27b4a51f4880ad3a7669531b667c1ef44b173ef",
+    "fix": "4a58b178073f0ba3b166220f7ebd7d56149bfb20",
+    "test": "tests/keras/utils/data_utils_test.py",
+    "tests": [
+      "tests/keras/utils/data_utils_test.py::test_generator_enqueuer_fail_threads"
+    ],
+    "file": ""
+  },
+  {
+    "case": "keras/29",
+    "repo": "https://github.com/keras-team/keras",
+    "base": "a341c014412cbfc86a9dd9816ae228e398dff3a2",
+    "fix": "adc321b4d7a4e22f6bdb00b404dfe5e23d4887aa",
+    "test": "tests/keras/metrics_test.py",
+    "tests": [
+      "tests/keras/metrics_test.py::test_stateful_metrics[dict]"
+    ],
+    "file": ""
+  },
+  {
+    "case": "keras/44",
+    "repo": "https://github.com/keras-team/keras",
+    "base": "cc08f0f01fe97a9659e3da8fa9b290a54992c74a",
+    "fix": "3292aa5a30350c67627f173ceac713956f68271f",
+    "test": "tests/keras/layers/recurrent_test.py",
+    "tests": [
+      "tests/keras/layers/recurrent_test.py::test_trainability"
+    ],
+    "file": ""
+  },
+  {
+    "case": "keras/17",
+    "repo": "https://github.com/keras-team/keras",
+    "base": "c913b6da92f6ab9a3f4c897caa4085e782a14680",
+    "fix": "5a6af4bc6d44e9adbc2a21804bfcd18c4ce849ef",
+    "test": "tests/keras/metrics_test.py",
+    "tests": [
+      "tests/keras/metrics_test.py::test_sparse_categorical_accuracy_correctness"
+    ],
+    "file": ""
+  },
+  {
+    "case": "black/9",
+    "repo": "https://github.com/psf/black",
+    "base": "026c81b83454f176a9f9253cbfb70be2c159d822",
+    "fix": "d6db1c12a8e14833fe22da377cddc2bd1f43dc14",
+    "test": "tests/data/python2_print_function.py;tests/test_black.py",
+    "tests": [
+      "tests/test_black.py::BlackTestCase::test_python2_print_function"
+    ],
+    "file": ""
+  },
+  {
+    "case": "keras/35",
+    "repo": "https://github.com/keras-team/keras",
+    "base": "06eaeebecfb73c23bfd531013ca172ee3bf5069c",
+    "fix": "738819de0b7e6bc45abed8d0640f02b81c6ac4e9",
+    "test": "tests/keras/preprocessing/image_test.py",
+    "tests": [
+      "tests/keras/preprocessing/image_test.py::TestImage::test_directory_iterator"
+    ],
+    "file": ""
+  },
+  {
+    "case": "luigi/6",
+    "repo": "https://github.com/spotify/luigi",
+    "base": "d9667b7c8ce75f17efa383e8f64e27e5852e6f89",
+    "fix": "ce881b2a95743887c6147ff4ba23ce5f622b3f5e",
+    "test": "test/parameter_test.py",
+    "tests": [
+      "test/parameter_test.py::TestParametersHashability::test_list_dict",
+      "test/parameter_test.py::TestParametersHashability::test_tuple_dict"
+    ],
+    "file": ""
+  },
+  {
+    "case": "tornado/13",
+    "repo": "https://github.com/tornadoweb/tornado",
+    "base": "d7d9c467cda38f4c9352172ba7411edc29a85196",
+    "fix": "34903f9e1a99441b2729bbe6f1d65d46cf352ea7",
+    "test": "tornado/test/http1connection_test.py",
+    "tests": [
+      "tornado/test/http1connection_test.py::HTTP1ConnectionTest::test_http10_no_content_length"
+    ],
+    "file": ""
+  },
+  {
+    "case": "keras/31",
+    "repo": "https://github.com/keras-team/keras",
+    "base": "ced81968b0e9d8b1389e6580721ac60d9cf3ca60",
+    "fix": "e2a10a5e6e156a45e946c4d08db7133f997c1f9a",
+    "test": "tests/keras/backend/backend_test.py",
+    "tests": [
+      "tests/keras/backend/backend_test.py::TestBackend::test_ctc"
+    ],
+    "file": ""
+  },
+  {
+    "case": "httpie/1",
+    "repo": "https://github.com/jakubroztocil/httpie/",
+    "base": "001bda19450ad85c91345eea3cfa3991e1d492ba",
+    "fix": "5300b0b490b8db48fac30b5e32164be93dc574b7",
+    "test": "tests/test_downloads.py",
+    "tests": [
+      "tests/test_downloads.py::TestDownloadUtils::test_unique_filename"
+    ],
+    "file": ""
+  },
+  {
+    "case": "keras/5",
+    "repo": "https://github.com/keras-team/keras",
+    "base": "b847b4601d608050bab6eccd049fce28b7bf1b1f",
+    "fix": "e11c48d9ce3ee47bb8a966549b14cbd5b10ee70d",
+    "test": "tests/keras/utils/data_utils_test.py",
+    "tests": [
+      "tests/keras/utils/data_utils_test.py::test_data_utils"
+    ],
+    "file": ""
+  },
+  {
+    "case": "tqdm/5",
+    "repo": "https://github.com/tqdm/tqdm",
+    "base": "19b08ab34fdbfa0275bc5cb2430436c724c7e759",
+    "fix": "4f340697af69b71850aad496387c9c5aa1904136",
+    "test": "tqdm/tests/tests_tqdm.py",
+    "tests": [
+      "tqdm/tests/tests_tqdm.py::test_bool"
+    ],
+    "file": ""
+  },
+  {
+    "case": "black/8",
+    "repo": "https://github.com/psf/black",
+    "base": "e6ddb68c786256e1cb0c76b42d10c212ef34cb2a",
+    "fix": "6b994fdb8ab70ce4c2eafb8f2f0ff2648f3ff1ef",
+    "test": "tests/data/comments7.py;tests/test_black.py",
+    "tests": [
+      "tests/test_black.py::BlackTestCase::test_comments7"
+    ],
+    "file": ""
+  },
+  {
+    "case": "luigi/26",
+    "repo": "https://github.com/spotify/luigi",
+    "base": "ed351ca3c3baf3657de584db08dfe0414fa000a3",
+    "fix": "13673fd488c25325db633b1d49e664fb937fabc2",
+    "test": "test/contrib/hadoop_jar_test.py",
+    "tests": [
+      "test/contrib/hadoop_jar_test.py::HadoopJarJobTaskTest::test_missing_jar"
+    ],
+    "file": ""
+  },
+  {
+    "case": "ansible/2",
+    "repo": "https://github.com/ansible/ansible",
+    "base": "de59b17c7f69d5cfb72479b71776cc8b97e29a6b",
+    "fix": "5b9418c06ca6d51507468124250bb58046886be6",
+    "test": "test/units/utils/test_version.py",
+    "tests": [
+      "test/units/utils/test_version.py::test_alpha",
+      "test/units/utils/test_version.py::test_numeric"
+    ],
+    "file": ""
+  },
+  {
+    "case": "keras/42",
+    "repo": "https://github.com/keras-team/keras",
+    "base": "67a432c273cbd65866b1d2cb1e2c62714b633b6e",
+    "fix": "2f3edf96078d78450b985bdf3bfffe7e0c627169",
+    "test": "tests/keras/engine/test_training.py",
+    "tests": [
+      "tests/keras/engine/test_training.py::test_model_methods"
+    ],
+    "file": ""
+  },
+  {
+    "case": "fastapi/3",
+    "repo": "https://github.com/tiangolo/fastapi",
+    "base": "869c7389e22dc9ad659940fa271da76c4f3ba3b1",
+    "fix": "aea04ee32ee1942e6e1a904527bb8da6ba76abd9",
+    "test": "tests/test_serialize_response_model.py",
+    "tests": [
+      "tests/test_serialize_response_model.py::test_valid",
+      "tests/test_serialize_response_model.py::test_coerce",
+      "tests/test_serialize_response_model.py::test_validlist",
+      "tests/test_serialize_response_model.py::test_validdict",
+      "tests/test_serialize_response_model.py::test_valid_exclude_unset",
+      "tests/test_serialize_response_model.py::test_coerce_exclude_unset",
+      "tests/test_serialize_response_model.py::test_validlist_exclude_unset",
+      "tests/test_serialize_response_model.py::test_validdict_exclude_unset"
+    ],
+    "file": ""
+  },
+  {
+    "case": "thefuck/17",
+    "repo": "https://github.com/nvbn/thefuck",
+    "base": "f7f0660114a02fe49578ec5684dd02c81042d175",
+    "fix": "7ce4307c87c1e2e4106db2c961e48e249be987be",
+    "test": "tests/shells/test_bash.py",
+    "tests": [
+      "tests/shells/test_bash.py::TestBash::test_get_aliases",
+      "tests/shells/test_bash.py::TestBash::test_from_shell"
+    ],
+    "file": ""
+  },
+  {
+    "case": "ansible/7",
+    "repo": "https://github.com/ansible/ansible",
+    "base": "cd146b836e032df785ecd9eb711c6ef23c2228b8",
+    "fix": "4ec1437212b2fb3c313e44ed5a76b105f2151622",
+    "test": "test/units/modules/network/eos/test_eos_vlans.py",
+    "tests": [
+      "test/units/modules/network/eos/test_eos_vlans.py::TestEosVlansModule::test_eos_vlan_replaced"
+    ],
+    "file": ""
+  },
+  {
+    "case": "sanic/3",
+    "repo": "https://github.com/huge-success/sanic",
+    "base": "91f6abaa81248189fbcbdf685e8bdcbb7846609f",
+    "fix": "861e87347a2d373d6ffa387965a6887c83af632c",
+    "test": "tests/test_url_for.py",
+    "tests": [
+      "tests/test_url_for.py::test_routes_with_host"
+    ],
+    "file": ""
+  },
+  {
+    "case": "thefuck/7",
+    "repo": "https://github.com/nvbn/thefuck",
+    "base": "64d6835e15a22cf8803d398cbb593f748c550e8a",
+    "fix": "75d2c43997ca703150cbdb4c46ed7b2e2e71fd11",
+    "test": "tests/rules/test_php_s.py",
+    "tests": [
+      "tests/rules/test_php_s.py::test_match"
+    ],
+    "file": ""
+  },
+  {
+    "case": "tqdm/3",
+    "repo": "https://github.com/tqdm/tqdm",
+    "base": "c2599e3cd6087429f48bae34347ec5d2473c8392",
+    "fix": "73962a47026dd980ac0758820efc9c41cbf938e0",
+    "test": "tqdm/tests/tests_tqdm.py",
+    "tests": [
+      "tqdm/tests/tests_tqdm.py::test_bool"
+    ],
+    "file": ""
+  },
+  {
+    "case": "keras/19",
+    "repo": "https://github.com/keras-team/keras",
+    "base": "f9210387088fe91b5bc8999cf0cb41a0fe9eacf6",
+    "fix": "66f8cc7ac4942f7f9fe0164a2a854a6264b87735",
+    "test": "tests/keras/layers/recurrent_test.py",
+    "tests": [
+      "tests/keras/layers/recurrent_test.py::test_inconsistent_output_state_size",
+      "tests/keras/layers/recurrent_test.py::test_minimal_rnn_cell_non_layer_multiple_states"
+    ],
+    "file": ""
+  },
+  {
+    "case": "keras/11",
+    "repo": "https://github.com/keras-team/keras",
+    "base": "36b9e4c055f32718a036cabaf767325b010c7485",
+    "fix": "d6b5c5ebb410e3366c9d7aca41977a60134bfe10",
+    "test": "tests/integration_tests/test_image_data_tasks.py",
+    "tests": [
+      "tests/integration_tests/test_image_data_tasks.py::test_image_data_generator_training"
+    ],
+    "file": ""
+  },
+  {
+    "case": "scrapy/31",
+    "repo": "https://github.com/scrapy/scrapy",
+    "base": "5f02ef82e8560242eb34b336f385addfdef3211d",
+    "fix": "dba7e39f61cbe2c22d3c9064f32f6e36d74f14b2",
+    "test": "tests/test_downloadermiddleware_cookies.py",
+    "tests": [
+      "tests/test_downloadermiddleware_cookies.py::CookiesMiddlewareTest::test_do_not_break_on_non_utf8_header"
+    ],
+    "file": ""
+  },
+  {
+    "case": "ansible/3",
+    "repo": "https://github.com/ansible/ansible",
+    "base": "70219df9056ffb1e2766f572fbe71f7a1800c9f5",
+    "fix": "9d48884e36fb4fd9551f000b87d264383de74e75",
+    "test": "test/units/module_utils/test_distribution_version.py",
+    "tests": [
+      "test/units/module_utils/test_distribution_version.py::test_distribution_version"
+    ],
+    "file": ""
+  },
+  {
+    "case": "ansible/9",
+    "repo": "https://github.com/ansible/ansible",
+    "base": "9276dd2007a73172ed99ab5a56cded4298d3cd2b",
+    "fix": "6f1bb37feb81acd99157f5ba0933fecd747015a2",
+    "test": "test/units/modules/packaging/os/test_redhat_subscription.py",
+    "tests": [
+      "test/units/modules/packaging/os/test_redhat_subscription.py::test_redhat_subscribtion"
+    ],
+    "file": ""
+  },
+  {
+    "case": "ansible/10",
+    "repo": "https://github.com/ansible/ansible",
+    "base": "e368f788f71c338cd3f049d5d6bdc643a51c0514",
+    "fix": "a4b59d021368285490f7cda50c11ac4f7a8030b5",
+    "test": "test/units/modules/system/test_pamd.py",
+    "tests": [
+      "test/units/modules/system/test_pamd.py::PamdServiceTestCase::test_remove_first_rule",
+      "test/units/modules/system/test_pamd.py::PamdServiceTestCase::test_remove_last_rule"
+    ],
+    "file": ""
+  },
+  {
+    "case": "youtube-dl/14",
+    "repo": "https://github.com/ytdl-org/youtube-dl",
+    "base": "562de77f41d0c08df9dbb08cfa86ba6c7d239c5a",
+    "fix": "84213ea8d41d5fe1608333a16ac578dccdf9a915",
+    "test": "test/test_youtube_chapters.py",
+    "tests": [
+      "test/test_youtube_chapters.py::TestYoutubeChapters::test_youtube_chapters"
+    ],
+    "file": ""
+  },
+  {
+    "case": "tornado/12",
+    "repo": "https://github.com/tornadoweb/tornado",
+    "base": "4ee9ba94de11aaa4f932560fa2b3d8ceb8c61d2a",
+    "fix": "301f52b532c071a0d2fec1eb7c23f2714bb38567",
+    "test": "tornado/test/auth_test.py",
+    "tests": [
+      "tornado/test/auth_test.py::AuthTest::test_facebook_login"
+    ],
+    "file": ""
+  },
+  {
+    "case": "fastapi/13",
+    "repo": "https://github.com/tiangolo/fastapi",
+    "base": "6f7f9268f6b03f42831dcfeaa5c15ba9813333ec",
+    "fix": "c8df3ae57c57e119d115dd3c1f44efa78de1022a",
+    "test": "tests/test_additional_responses_router.py",
+    "tests": [
+      "tests/test_additional_responses_router.py::test_openapi_schema"
+    ],
+    "file": ""
+  },
+  {
+    "case": "black/16",
+    "repo": "https://github.com/psf/black",
+    "base": "fb34c9e19589d05f92084a28940837151251ebd6",
+    "fix": "42a3fe53319a8c02858c2a96989ed1339f84515a",
+    "test": "tests/test_black.py",
+    "tests": [
+      "tests/test_black.py::BlackTestCase::test_symlink_out_of_root_directory"
+    ],
+    "file": ""
+  },
+  {
+    "case": "thefuck/11",
+    "repo": "https://github.com/nvbn/thefuck",
+    "base": "92f3c8fb52b32b79005b4864c31a5c2d8c45f4b1",
+    "fix": "db7dffdb44ae5c7be8de088765463fbda96197d1",
+    "test": "tests/rules/test_git_push.py",
+    "tests": [
+      "tests/rules/test_git_push.py::test_get_new_command"
+    ],
+    "file": ""
+  },
+  {
+    "case": "thefuck/25",
+    "repo": "https://github.com/nvbn/thefuck",
+    "base": "42a8b4f639269886e468762e6d100b6f01aad8ab",
+    "fix": "298c04f89c081dc16c8653aa017ca85dd14bfad6",
+    "test": "tests/rules/test_mkdir_p.py",
+    "tests": [
+      "tests/rules/test_mkdir_p.py::test_get_new_command"
+    ],
+    "file": ""
+  },
+  {
+    "case": "keras/27",
+    "repo": "https://github.com/keras-team/keras",
+    "base": "49f5b931410bc2e56378f20a15e8ac919e0efb88",
+    "fix": "b076e227da6beaf87d6c84eff1a92285e4662acf",
+    "test": "tests/keras/layers/wrappers_test.py",
+    "tests": [
+      "tests/keras/layers/wrappers_test.py::test_Bidirectional_updates",
+      "tests/keras/layers/wrappers_test.py::test_Bidirectional_losses"
+    ],
+    "file": ""
+  },
+  {
+    "case": "scrapy/4",
+    "repo": "https://github.com/scrapy/scrapy",
+    "base": "c8f3d07e86dd41074971b5423fb932c2eda6db1e",
+    "fix": "16dad81715d3970149c0cf7a318e73a0d84be1ff",
+    "test": "tests/test_contracts.py",
+    "tests": [
+      "tests/test_contracts.py::ContractsManagerTest::test_errback"
+    ],
+    "file": ""
+  },
+  {
+    "case": "keras/37",
+    "repo": "https://github.com/keras-team/keras",
+    "base": "81f6b3aa5b2b6215a533180e848a3b4dff851d03",
+    "fix": "1d2ad790dd43a2d702176c1170b2f3fd592a385a",
+    "test": "tests/keras/layers/wrappers_test.py",
+    "tests": [
+      "tests/keras/layers/wrappers_test.py::test_Bidirectional_state_reuse"
+    ],
+    "file": ""
+  },
+  {
+    "case": "ansible/4",
+    "repo": "https://github.com/ansible/ansible",
+    "base": "d91658ec0c8434c82c3ef98bfe9eb4e1027a43a3",
+    "fix": "18a66e291dad71128a32d662aa808213acefe0e9",
+    "test": "test/units/playbook/test_collectionsearch.py",
+    "tests": [
+      "test/units/playbook/test_collectionsearch.py::test_collection_static_warning"
+    ],
+    "file": ""
+  },
+  {
+    "case": "youtube-dl/20",
+    "repo": "https://github.com/ytdl-org/youtube-dl",
+    "base": "b6c9fe416243373bcb59eb8aa5ef0baca8f3c97c",
+    "fix": "609ff8ca19f1c4c168a81121074b91cc0f0d4c47",
+    "test": "test/test_utils.py",
+    "tests": [
+      "test/test_utils.py::TestUtil::test_get_element_by_attribute"
+    ],
+    "file": ""
+  },
+  {
+    "case": "scrapy/34",
+    "repo": "https://github.com/scrapy/scrapy",
+    "base": "e521740b3951bacc80d3c9c1db8652ed5e914b89",
+    "fix": "773ea5a5ef76426dd91a8669542d2602082a5746",
+    "test": "tests/test_item.py",
+    "tests": [
+      "tests/test_item.py::ItemTest::test_metaclass_with_fields_attribute",
+      "tests/test_item.py::ItemTest::test_metaclass_multiple_inheritance_simple",
+      "tests/test_item.py::ItemTest::test_metaclass_multiple_inheritance_diamond"
+    ],
+    "file": ""
+  },
+  {
+    "case": "black/10",
+    "repo": "https://github.com/psf/black",
+    "base": "f6643c4f0cfbae1f2493fdfce46cfbae3d26f46b",
+    "fix": "66aa676278948368dff251dffd58c850cb8b889e",
+    "test": "tests/test_black.py",
+    "tests": [
+      "tests/test_black.py::BlackTestCase::test_comment_indentation"
+    ],
+    "file": ""
+  },
+  {
+    "case": "keras/40",
+    "repo": "https://github.com/keras-team/keras",
+    "base": "871007dbb0e6211459b9d16244cc3c9683459df7",
+    "fix": "4cad455ef4da600c96ddc69800bab39d0e52b677",
+    "test": "tests/keras/layers/recurrent_test.py",
+    "tests": [
+      "tests/keras/layers/recurrent_test.py::test_stacked_rnn_compute_output_shape"
+    ],
+    "file": ""
+  },
+  {
+    "case": "keras/16",
+    "repo": "https://github.com/keras-team/keras",
+    "base": "514aca20c6f076a86819d7180f36c3b2e8bcc33b",
+    "fix": "fe38f9dfc8c732a77ac03507b63c79b1d2acfba2",
+    "test": "tests/keras/test_sequential_model.py",
+    "tests": [
+      "tests/keras/test_sequential_model.py::test_sequential",
+      "tests/keras/test_sequential_model.py::test_sequential_deferred_build"
+    ],
+    "file": ""
+  },
+  {
+    "case": "keras/2",
+    "repo": "https://github.com/keras-team/keras",
+    "base": "2f55055a9f053b35fa721d3eb75dd07ea5a5f1e3",
+    "fix": "c24d16af155e20976bdf61e468ba760408e676ff",
+    "test": "tests/keras/backend/backend_test.py",
+    "tests": [
+      "tests/keras/backend/backend_test.py::TestBackend::test_in_top_k"
+    ],
+    "file": ""
+  },
+  {
+    "case": "keras/1",
+    "repo": "https://github.com/keras-team/keras",
+    "base": "331d5b0102ab0cc79cece1f03cc551d8105db3c9",
+    "fix": "8e23a3ec47a2ccbf6cdd222a80886c6b9f17264f",
+    "test": "tests/keras/initializers_test.py",
+    "tests": [
+      "tests/keras/initializers_test.py::test_statefulness"
+    ],
+    "file": ""
+  },
+  {
+    "case": "black/14",
+    "repo": "https://github.com/psf/black",
+    "base": "3bdd42389128bbbe8b64a8e050563f09bff99979",
+    "fix": "dd8bde6d2fbfe8a7a11093e761a0cb5837efa96a",
+    "test": "tests/test_black.py",
+    "tests": [
+      "tests/test_black.py::BlackTestCase::test_get_future_imports"
+    ],
+    "file": ""
+  },
+  {
+    "case": "fastapi/14",
+    "repo": "https://github.com/tiangolo/fastapi",
+    "base": "2ddb804940bbcad4ed730b2a910c8fd3c1167127",
+    "fix": "b7d184363fad5f6b55d15ec3a3a844aa81092bbd",
+    "test": "tests/test_additional_properties.py",
+    "tests": [
+      "tests/test_additional_properties.py::test_additional_properties_schema"
+    ],
+    "file": ""
+  },
+  {
+    "case": "tqdm/8",
+    "repo": "https://github.com/tqdm/tqdm",
+    "base": "08b8ad1ff3bd003ef8309faaa0cc108ffa40317d",
+    "fix": "cae9d139c6df5614be3bf6e25ccbd600ee3286dc",
+    "test": "tqdm/tests/tests_tqdm.py",
+    "tests": [
+      "tqdm/tests/tests_tqdm.py::test_format_meter"
+    ],
+    "file": ""
+  },
+  {
+    "case": "keras/30",
+    "repo": "https://github.com/keras-team/keras",
+    "base": "c08ef613af27da896cee168daeee5c6fad1980b6",
+    "fix": "2c8d1d03599cc03243bce8f07ed9c4a3d5f384f9",
+    "test": "tests/keras/engine/test_training.py",
+    "tests": [
+      "tests/keras/engine/test_training.py::test_model_with_external_loss"
+    ],
+    "file": ""
+  },
+  {
+    "case": "keras/23",
+    "repo": "https://github.com/keras-team/keras",
+    "base": "3dcd9c767ce6875fc8b69c74971ac8a552e23131",
+    "fix": "69c30a150f0b2caee7961ca1c0080960ef5ad6f6",
+    "test": "tests/keras/test_sequential_model.py",
+    "tests": [
+      "tests/keras/test_sequential_model.py::test_nested_sequential_deferred_build"
+    ],
+    "file": ""
+  }
+]
