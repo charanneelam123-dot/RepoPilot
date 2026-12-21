@@ -29,9 +29,11 @@ jobs:
       - run: pip install -r requirements.txt
       - run: docker build --build-arg PY=${{ matrix.group >= 5 && '3.7.17' || '3.8.20' }} --build-arg GROUP=${{ matrix.group >= 5 && 'ml' || 'core' }} -t history-base -f bench/history.Dockerfile bench
       - if: matrix.group < 5
-        run: docker build -t history -f bench/holdout.Dockerfile bench
+        run: docker build -t history-core -f bench/holdout.Dockerfile bench
+      - if: matrix.group < 5
+        run: docker build -t history -f bench/core-extra.Dockerfile bench
       - if: matrix.group >= 5
-        run: docker tag history-base history
+        run: docker build -t history -f bench/ml-extra.Dockerfile bench
       - run: python -m bench.fresh_run ${{ matrix.group }}
       - uses: actions/upload-artifact@v4
         if: always()

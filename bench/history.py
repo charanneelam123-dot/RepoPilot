@@ -102,8 +102,11 @@ def checkout(x, folder, project):
         archive.write_bytes(
             download(f"https://codeload.github.com/{repo}/tar.gz/{revision}")
         )
+        links = []
         with tarfile.open(archive) as tar:
             for member in tar:
+                if member.issym() and member.name.endswith(".py"):
+                    links.append((Path(*Path(member.name).parts[1:]), member.linkname))
                 if not member.isfile() or member.size > 8000000:
                     continue
                 path = Path(*Path(member.name).parts[1:])
@@ -118,6 +121,18 @@ def checkout(x, folder, project):
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 with tar.extractfile(member) as src, dest.open("wb") as out:
                     shutil.copyfileobj(src, out)
+        for rel, link in links:
+            dest = (folder / rel).resolve()
+            target = (dest.parent / link).resolve()
+            if (
+                dest.is_relative_to(folder.resolve())
+                and target.is_relative_to(folder.resolve())
+                and target.suffix == ".py"
+                and target.is_file()
+                and not dest.exists()
+            ):
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(target, dest)
     else:
         package = project
         lib = (

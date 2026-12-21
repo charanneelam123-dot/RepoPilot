@@ -12,7 +12,7 @@ from .history import checkout
 from .file_model import apply, digest, infer
 from .repo_model import agent, is_code, MODEL
 
-ROOT = Path("reports/fresh")
+ROOT = Path("reports/fresh-v2")
 ITEMS = json.loads(MANIFEST.read_text())
 
 

@@ -18,6 +18,13 @@ def dependencies(x):
 
 def profiles(folder, requirements):
     yield "default"
+    if (folder / "sanic").exists():
+        yield "sanic11"
+        yield "clean"
+    if (folder / "httpie").exists():
+        yield "clean"
+    if "keras-applications" in requirements:
+        yield "legacykeras"
     meta = folder / "pyproject.toml"
     if meta.exists():
         requirements += "\n" + meta.read_text(errors="replace")
@@ -70,9 +77,9 @@ def trial(x, rows, req):
             ):
                 continue
             if (
-                file.suffix in {".py", ".pyc", ".so", ".sh"}
-                or file.stat().st_size > 2000000
-            ):
+                file.suffix in {".pyc", ".so", ".sh"}
+                or (file.suffix == ".py" and "data" not in rel.parts)
+            ) or file.stat().st_size > 2000000:
                 continue
             if not set(rel.parts) & {
                 "fixtures",

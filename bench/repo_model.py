@@ -16,7 +16,7 @@ def is_code(name):
         name.endswith(".py")
         and not (
             set(p.parts)
-            & {"test", "tests", "testing", "benchmarks", "docs", "examples"}
+            & {"test", "tests", "testing", "benchmarks", "examples"}
         )
         and not p.name.startswith(("test_", "conftest."))
         and not name.endswith("_test.py")
