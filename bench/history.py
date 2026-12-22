@@ -42,7 +42,22 @@ if os.path.isdir('httpie'):
             self.end_headers()
     server=http.server.HTTPServer(('127.0.0.1',80),LocalGet)
     threading.Thread(target=server.serve_forever,daemon=True).start()
-sys.exit(subprocess.call([sys.executable,'-B','-m','pytest','-v','--tb=short','-o','addopts=','--disable-warnings','-rs','-p','no:cacheprovider',*sys.argv[1:]]))
+python = os.environ.get("TRIAL_PYTHON", sys.executable)
+args = sys.argv[1:]
+# Some upstream unittest manifests explicitly invoke private helpers alongside
+# normal tests. Require those calls to succeed, but never score them as tests.
+helpers = [a for a in args if a.count("::") == 2 and a.split("::")[-1].startswith("_")]
+if helpers:
+    tests = [a for a in args if a not in helpers]
+    for helper in helpers:
+        path, cls, method = helper.split("::")
+        if not path.endswith(".py") or not any(t.startswith(path+"::"+cls+"::test") for t in tests):
+            sys.exit(4)
+        target = ".".join([path[:-3].replace("/", "."), cls, method])
+        if subprocess.call([python, "-B", "-m", "unittest", "-q", target]):
+            sys.exit(4)
+    args = tests
+sys.exit(subprocess.call([python,'-B','-m','pytest','-v','--tb=short','-o','addopts=','--disable-warnings','-rs','-p','no:cacheprovider',*args]))
 """
 
 
@@ -374,6 +389,7 @@ def execute(folder, tests, environment=None):
             if (folder / "cookiecutter").exists() or (folder / "pysnooper").exists()
             else []
         ),
+        *(["-e", "TRIAL_PYTHON=/opt/pytest36/bin/python"] if environment == "pytest36" else []),
         "history-py370"
         if (folder / "tornado").exists() and environment == "py370"
         else "history-py383"
