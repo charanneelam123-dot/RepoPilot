@@ -7,14 +7,21 @@ import pytest
 from bench.history import BOOT
 
 
-@pytest.mark.parametrize("helper,expected", [("return 1", 0), ("raise ValueError()", 4)])
-def test_explicit_helper_is_required_but_not_scored(tmp_path, helper, expected):
+@pytest.mark.parametrize(
+    "helper,body,expected",
+    [
+        ("return 1", "pass", 0),
+        ("raise ValueError()", "pass", 4),
+        ("raise ValueError()", "assert False", 1),
+    ],
+)
+def test_explicit_helper_is_required_but_not_scored(tmp_path, helper, body, expected):
     source = tmp_path / "src"
     source.mkdir()
     (source / "test_sample.py").write_text(
         "import unittest\nclass TestSample(unittest.TestCase):\n"
         f"    def _helper(self): {helper}\n"
-        "    def test_normal(self): pass\n"
+        f"    def test_normal(self): {body}\n"
     )
     script = BOOT.replace("'/src'", repr(str(source))).replace(
         "'/tmp/work'", repr(str(tmp_path / "work"))
@@ -25,5 +32,6 @@ def test_explicit_helper_is_required_but_not_scored(tmp_path, helper, expected):
         capture_output=True, text=True,
     )
     assert proc.returncode == expected, proc.stderr + proc.stdout
-    assert "test_normal PASSED" in proc.stdout
+    state = "FAILED" if expected == 1 else "PASSED"
+    assert f"test_normal {state}" in proc.stdout
     assert "_helper PASSED" not in proc.stdout
