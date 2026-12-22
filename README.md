@@ -114,3 +114,7 @@ The last command starts an MCP stdio server. Configure your client to use the vi
 The local service targets small, trusted, public Python repositories using the standard library and pytest. No dependency installation, non-Python fixtures, private clones or cross-repository forks. A passing suite stops the run unless the issue contains a literal example that can reproduce the failure. Missing dependencies can prevent reproduction. The model sees limited context and can misdiagnose an issue.
 
 Treat model output and repository code as untrusted. Docker reduces exposure but is not a hostile-code security boundary. Use a disposable machine for unfamiliar code. Repository tests can falsify logs, hide failures or miss the reported problem. Check the evidence yourself and review any CI workflows that a branch push might trigger. Do not put sensitive data in issues or reports.
+
+## License
+
+[MIT License](LICENSE) © 2026 Charan Neelam.
