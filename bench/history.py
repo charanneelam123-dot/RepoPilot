@@ -47,6 +47,7 @@ args = sys.argv[1:]
 # Some upstream unittest manifests explicitly invoke private helpers alongside
 # normal tests. Require those calls to succeed, but never score them as tests.
 helpers = [a for a in args if a.count("::") == 2 and a.split("::")[-1].startswith("_")]
+helper_failed = False
 if helpers:
     tests = [a for a in args if a not in helpers]
     for helper in helpers:
@@ -55,9 +56,12 @@ if helpers:
             sys.exit(4)
         target = ".".join([path[:-3].replace("/", "."), cls, method])
         if subprocess.call([python, "-B", "-m", "unittest", "-q", target]):
-            sys.exit(4)
+            helper_failed = True
     args = tests
-sys.exit(subprocess.call([python,'-B','-m','pytest','-v','--tb=short','-o','addopts=','--disable-warnings','-rs','-p','no:cacheprovider',*args]))
+rc = subprocess.call([python,'-B','-m','pytest','-v','--tb=short','-o','addopts=','--disable-warnings','-rs','-p','no:cacheprovider',*args])
+# Only a named pytest failure can establish the baseline. A broken helper
+# blocks an otherwise passing patch or control.
+sys.exit(4 if helper_failed and rc == 0 else rc)
 """
 
 
@@ -371,7 +375,7 @@ def execute(folder, tests, environment=None):
         "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1"
         if extra
         in (
-            ":/opt/pytest36",
+            ":/opt/pytest32",
             ":/opt/httpold",
             ":/opt/oldpytest",
             ":/opt/httpie",
@@ -389,7 +393,7 @@ def execute(folder, tests, environment=None):
             if (folder / "cookiecutter").exists() or (folder / "pysnooper").exists()
             else []
         ),
-        *(["-e", "TRIAL_PYTHON=/opt/pytest36/bin/python"] if environment == "pytest36" else []),
+        *(["-e", "TRIAL_PYTHON=/opt/pytest32/bin/python"] if environment == "pytest32" else []),
         "history-py370"
         if (folder / "tornado").exists() and environment == "py370"
         else "history-py383"
@@ -399,6 +403,7 @@ def execute(folder, tests, environment=None):
         "-I",
         "-c",
         BOOT,
+        *(["--assert=plain"] if environment == "pytest32" else []),
         *(["-p", "pytest_mock"] if extra == ":/opt/oldpytest" else []),
         *tests,
     ]

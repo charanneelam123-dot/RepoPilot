@@ -26,7 +26,7 @@ def profiles(folder, requirements):
     yield "default"
     if "pytest==3." in requirements:
         yield "httpold"
-        yield "pytest36"
+        yield "pytest32"
     if (folder / "sanic").exists():
         yield "sanic11"
         yield "clean"

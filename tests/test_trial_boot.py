@@ -25,5 +25,5 @@ def test_explicit_helper_is_required_but_not_scored(tmp_path, helper, expected):
         capture_output=True, text=True,
     )
     assert proc.returncode == expected, proc.stderr + proc.stdout
-    assert ("test_normal PASSED" in proc.stdout) == (expected == 0)
+    assert "test_normal PASSED" in proc.stdout
     assert "_helper PASSED" not in proc.stdout
