@@ -2,17 +2,16 @@
 
 ## Final evaluation · 105 additional bugs across 12 projects
 
-**98/105 (93.3%) passed strict verification.** Across those 98 cases, the same 202 test IDs ran on the failing originals, passing maintainer controls and passing AI patches. Two additional repairs restored imports. They receive no strict credit because the original tests could not be collected.
+**101/105 (96.2%) passed strict verification.** Across those 101 cases, the same 215 test IDs ran on the failing originals, passing maintainer controls and passing AI patches. Two additional repairs restored imports. They receive no strict credit because the original tests could not be collected.
 
-[Final Docker run](https://github.com/charanneelam123-dot/RepoPilot/actions/runs/50784680639) · [Case evidence](docs/assets/fresh.json) · [Fixed manifest](bench/fresh.json)
+[Final Docker run](https://github.com/charanneelam123-dot/RepoPilot/actions/runs/51064166750) · [Case evidence](docs/assets/fresh.json) · [Fixed manifest](bench/fresh.json)
 
 | Outcome | Cases |
 | --- | --- |
-| Already passed before repair | sanic/2, scrapy/7, keras/17 |
-| Maintainer control blocked | scrapy/1, httpie/1 |
+| Already passed before repair | sanic/2, scrapy/7 |
 | Import recovered | youtube-dl/39, youtube-dl/42 |
 
-The [preceding replay](https://github.com/charanneelam123-dot/RepoPilot/actions/runs/50783471890) also scored 98. Sanic/3 passed after another model attempt, while keras/17 no longer failed before repair. The score uses one run and keeps all 105 cases. No wins were combined across runs.
+The [earlier run](https://github.com/charanneelam123-dot/RepoPilot/actions/runs/50784680639) scored 98/105. Isolating legacy pytest plugins and running explicit unittest helpers alongside named tests let us reproduce two previously blocked bugs. RepoPilot then generated patches for both. Some baseline results vary between runs. The score above uses a single replay and keeps all 105 cases in the denominator.
 
 The initial three-round evaluation scored [80/105](https://github.com/charanneelam123-dot/RepoPilot/actions/runs/50773969238). The final result includes subsequent environment work and model retries. GPT-6.3 Astra selected files and generated edits using repository search, public tests and failure logs. No per-bug repair rules supplied patches. People updated the harness and restarted interrupted runs. The cases were new to this evaluation, with unknown training exposure. These results cover the named tests only.
 

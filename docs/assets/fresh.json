@@ -1,10 +1,9 @@
 {
-  "run": "50784680639",
+  "run": "51064166750",
   "counts": {
     "collection_repaired": 2,
-    "control_blocked": 2,
-    "verified": 98,
-    "baseline_blocked": 3
+    "verified": 101,
+    "baseline_blocked": 2
   },
   "cases": {
     "youtube-dl/42": {
@@ -41,9 +40,9 @@
       ]
     },
     "scrapy/1": {
-      "status": "control_blocked",
-      "base": "blocked",
-      "control": "blocked",
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
       "selectors": [
         "tests/test_spidermiddleware_offsite.py::TestOffsiteMiddleware4::_get_spiderargs",
         "tests/test_spidermiddleware_offsite.py::TestOffsiteMiddleware4::test_process_spider_output"
@@ -52,39 +51,39 @@
         {
           "profile": "default",
           "control": "blocked",
-          "diagnostic": "============================= test session starts ==============================\nplatform linux -- Python 3.8.20, pytest-7.4.4, pluggy-1.5.0 -- /usr/local/bin/python\nrootdir: /tmp/work\nconfigfile: pytest.ini\nplugins: httpbin-1.0.0, cov-4.1.0, anyio-4.5.2, timeout-2.3.1, mock-3.11.1, asyncio-0.21.2\nasyncio: mode=strict\ncollecting ... collected 1 item\n\n============================= 2 warnings in 0.16s ==============================\nERROR: not found: /tmp/work/tests/test_spidermiddleware_offsite.py::TestOffsiteMiddleware4::_get_spiderargs\n(no name '/tmp/work/tests/test_spidermiddleware_offsite.py::TestOffsiteMiddleware4::_get_spiderargs' in any of [<Module test_spidermiddleware_offsite.py>])\n\n"
+          "diagnostic": "20, pytest-7.4.4, pluggy-1.5.0 -- /usr/local/bin/python\nrootdir: /tmp/work\nconfigfile: pytest.ini\nplugins: httpbin-1.0.0, cov-4.1.0, anyio-4.5.2, timeout-2.3.1, mock-3.11.1, asyncio-0.21.2\nasyncio: mode=strict\ncollecting ... collected 1 item\n\ntests/test_spidermiddleware_offsite.py::TestOffsiteMiddleware4::test_process_spider_output ERROR [100%]\n\n==================================== ERRORS ====================================\n_____ ERROR at setup of TestOffsiteMiddleware4.test_process_spider_output ______\n/usr/local/lib/python3.8/site-packages/_pytest/config/__init__.py:1611: in getoption\n    val = getattr(self.option, name)\nE   AttributeError: 'Namespace' object has no attribute '--reactor'\n\nThe above exception was the direct cause of the following exception:\nconftest.py:46: in reactor_pytest\n    request.cls.reactor_pytest = request.config.getoption(\"--reactor\")\nE   ValueError: no option named '--reactor'\n========================= 2 warnings, 1 error in 0.17s =========================\n"
         },
         {
           "profile": "tw20",
           "control": "blocked",
-          "diagnostic": "============================= test session starts ==============================\nplatform linux -- Python 3.8.20, pytest-7.4.4, pluggy-1.5.0 -- /usr/local/bin/python\nrootdir: /tmp/work\nconfigfile: pytest.ini\nplugins: httpbin-1.0.0, cov-4.1.0, anyio-4.5.2, timeout-2.3.1, mock-3.11.1, asyncio-0.21.2\nasyncio: mode=strict\ncollecting ... collected 1 item\n\n============================= 2 warnings in 0.15s ==============================\nERROR: not found: /tmp/work/tests/test_spidermiddleware_offsite.py::TestOffsiteMiddleware4::_get_spiderargs\n(no name '/tmp/work/tests/test_spidermiddleware_offsite.py::TestOffsiteMiddleware4::_get_spiderargs' in any of [<Module test_spidermiddleware_offsite.py>])\n\n"
+          "diagnostic": "20, pytest-7.4.4, pluggy-1.5.0 -- /usr/local/bin/python\nrootdir: /tmp/work\nconfigfile: pytest.ini\nplugins: httpbin-1.0.0, cov-4.1.0, anyio-4.5.2, timeout-2.3.1, mock-3.11.1, asyncio-0.21.2\nasyncio: mode=strict\ncollecting ... collected 1 item\n\ntests/test_spidermiddleware_offsite.py::TestOffsiteMiddleware4::test_process_spider_output ERROR [100%]\n\n==================================== ERRORS ====================================\n_____ ERROR at setup of TestOffsiteMiddleware4.test_process_spider_output ______\n/usr/local/lib/python3.8/site-packages/_pytest/config/__init__.py:1611: in getoption\n    val = getattr(self.option, name)\nE   AttributeError: 'Namespace' object has no attribute '--reactor'\n\nThe above exception was the direct cause of the following exception:\nconftest.py:46: in reactor_pytest\n    request.cls.reactor_pytest = request.config.getoption(\"--reactor\")\nE   ValueError: no option named '--reactor'\n========================= 2 warnings, 1 error in 0.16s =========================\n"
         },
         {
           "profile": "reactor",
-          "control": "blocked",
-          "diagnostic": "============================= test session starts ==============================\nplatform linux -- Python 3.8.20, pytest-7.4.4, pluggy-1.5.0 -- /usr/local/bin/python\nrootdir: /tmp/work\nconfigfile: pytest.ini\nplugins: twisted-1.14.0, httpbin-1.0.0, cov-4.1.0, anyio-4.5.2, timeout-2.3.1, mock-3.11.1, asyncio-0.21.2\nasyncio: mode=strict\ncollecting ... collected 1 item\n\n============================= 2 warnings in 0.15s ==============================\nERROR: not found: /tmp/work/tests/test_spidermiddleware_offsite.py::TestOffsiteMiddleware4::_get_spiderargs\n(no name '/tmp/work/tests/test_spidermiddleware_offsite.py::TestOffsiteMiddleware4::_get_spiderargs' in any of [<Module test_spidermiddleware_offsite.py>])\n\n"
-        },
-        {
-          "profile": "tw20ssl",
-          "control": "blocked",
-          "diagnostic": "============================= test session starts ==============================\nplatform linux -- Python 3.8.20, pytest-7.4.4, pluggy-1.5.0 -- /usr/local/bin/python\nrootdir: /tmp/work\nconfigfile: pytest.ini\nplugins: httpbin-1.0.0, cov-4.1.0, anyio-4.5.2, timeout-2.3.1, mock-3.11.1, asyncio-0.21.2\nasyncio: mode=strict\ncollecting ... ERROR: not found: /tmp/work/tests/test_spidermiddleware_offsite.py::TestOffsiteMiddleware4::_get_spiderargs\n(no name '/tmp/work/tests/test_spidermiddleware_offsite.py::TestOffsiteMiddleware4::_get_spiderargs' in any of [<Module test_spidermiddleware_offsite.py>])\n\ncollected 1 item\n\n============================= 2 warnings in 0.14s ==============================\n"
-        },
-        {
-          "profile": "oldpytest",
-          "control": "blocked",
-          "diagnostic": "============================= test session starts ==============================\nplatform linux -- Python 3.8.20, pytest-3.10.1, py-1.11.0, pluggy-0.13.1 -- /usr/local/bin/python\nrootdir: /tmp/work, inifile: pytest.ini\ncollecting ... \n========================= no tests ran in 0.24 seconds =========================\nERROR: not found: /tmp/work/tests/test_spidermiddleware_offsite.py::TestOffsiteMiddleware4::_get_spiderargs\n(no name '/tmp/work/tests/test_spidermiddleware_offsite.py::TestOffsiteMiddleware4::_get_spiderargs' in any of [<UnitTestCase 'TestOffsiteMiddleware4'>])\n\n"
-        },
-        {
-          "profile": "clean",
-          "control": "blocked",
-          "diagnostic": "============================= test session starts ==============================\nplatform linux -- Python 3.8.20, pytest-7.4.4, pluggy-1.5.0 -- /usr/local/bin/python\nrootdir: /tmp/work\nconfigfile: pytest.ini\nplugins: httpbin-1.0.0, cov-4.1.0, anyio-4.5.2, timeout-2.3.1, mock-3.11.1, asyncio-0.21.2\nasyncio: mode=strict\ncollecting ... collected 1 item\n\n============================= 2 warnings in 0.15s ==============================\nERROR: not found: /tmp/work/tests/test_spidermiddleware_offsite.py::TestOffsiteMiddleware4::_get_spiderargs\n(no name '/tmp/work/tests/test_spidermiddleware_offsite.py::TestOffsiteMiddleware4::_get_spiderargs' in any of [<Module test_spidermiddleware_offsite.py>])\n\n"
+          "control": "pass",
+          "diagnostic": "",
+          "base": "fail"
         }
       ],
-      "profile": null,
+      "profile": "reactor",
       "fixtures": [],
-      "baseline_ids": [],
-      "control_ids": [],
-      "attempts": []
+      "baseline_ids": [
+        "tests/test_spidermiddleware_offsite.py::TestOffsiteMiddleware4::test_process_spider_output"
+      ],
+      "control_ids": [
+        "tests/test_spidermiddleware_offsite.py::TestOffsiteMiddleware4::test_process_spider_output"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "tests/test_spidermiddleware_offsite.py::TestOffsiteMiddleware4::test_process_spider_output"
+          ],
+          "files": [
+            "scrapy/spidermiddlewares/offsite.py"
+          ],
+          "status": "pass"
+        }
+      ]
     },
     "fastapi/4": {
       "status": "verified",
@@ -1383,9 +1382,9 @@
       ]
     },
     "httpie/1": {
-      "status": "control_blocked",
-      "base": "blocked",
-      "control": "blocked",
+      "status": "verified",
+      "base": "fail",
+      "control": "pass",
       "selectors": [
         "tests/test_downloads.py::TestDownloadUtils::test_unique_filename"
       ],
@@ -1401,31 +1400,61 @@
           "diagnostic": "ImportError while loading conftest '/tmp/work/tests/conftest.py'.\ntests/conftest.py:6: in <module>\n    pytest.fixture(autouse=True)(httpbin_ca_bundle)\nE   ValueError: fixture is being applied more than once to the same function\n"
         },
         {
-          "profile": "pytest36",
-          "control": "blocked",
-          "diagnostic": "t/pytest36/pluggy/callers.py\", line 196, in _multicall\n    gen.send(outcome)\n  File \"/opt/pytest36/_pytest/helpconfig.py\", line 89, in pytest_cmdline_parse\n    config = outcome.get_result()\n  File \"/opt/pytest36/pluggy/callers.py\", line 76, in get_result\n    raise ex[1].with_traceback(ex[2])\n  File \"/opt/pytest36/pluggy/callers.py\", line 180, in _multicall\n    res = hook_impl.function(*args)\n  File \"/opt/pytest36/_pytest/config/__init__.py\", line 612, in pytest_cmdline_parse\n    self.parse(args)\n  File \"/opt/pytest36/_pytest/config/__init__.py\", line 777, in parse\n    self._preparse(args, addopts=addopts)\n  File \"/opt/pytest36/_pytest/config/__init__.py\", line 729, in _preparse\n    self.pluginmanager.load_setuptools_entrypoints(\"pytest11\")\n  File \"/opt/pytest36/pluggy/manager.py\", line 257, in load_setuptools_entrypoints\n    raise PluginValidationError(\npluggy.manager.PluginValidationError: Plugin 'anyio' could not be loaded: (idna 2.7 (/opt/pytest36), Requirement.parse('idna>=2.8'))!\n"
-        },
-        {
-          "profile": "clean",
-          "control": "blocked",
-          "diagnostic": "/usr/local/lib/python3.8/site-packages/_pytest/config/__init__.py:331: PluggyTeardownRaisedWarning: A plugin raised an exception during an old-style hookwrapper teardown.\nPlugin: helpconfig, Hook: pytest_cmdline_parse\nConftestImportFailure: ValueError: fixture is being applied more than once to the same function (from /tmp/work/tests/conftest.py)\nFor more information see https://pluggy.readthedocs.io/en/stable/api_reference.html#pluggy.PluggyTeardownRaisedWarning\n  config = pluginmanager.hook.pytest_cmdline_parse(\nImportError while loading conftest '/tmp/work/tests/conftest.py'.\ntests/conftest.py:6: in <module>\n    pytest.fixture(autouse=True)(httpbin_ca_bundle)\nE   ValueError: fixture is being applied more than once to the same function\n"
-        },
-        {
-          "profile": "oldpytest",
-          "control": "blocked",
-          "diagnostic": "ImportError while loading conftest '/tmp/work/tests/conftest.py'.\ntests/conftest.py:6: in <module>\n    pytest.fixture(autouse=True)(httpbin_ca_bundle)\nE   ValueError: fixture is being applied more than once to the same function\n"
-        },
-        {
-          "profile": "httpie",
-          "control": "blocked",
-          "diagnostic": "/usr/local/lib/python3.8/site-packages/_pytest/config/__init__.py:331: PluggyTeardownRaisedWarning: A plugin raised an exception during an old-style hookwrapper teardown.\nPlugin: helpconfig, Hook: pytest_cmdline_parse\nConftestImportFailure: ValueError: fixture is being applied more than once to the same function (from /tmp/work/tests/conftest.py)\nFor more information see https://pluggy.readthedocs.io/en/stable/api_reference.html#pluggy.PluggyTeardownRaisedWarning\n  config = pluginmanager.hook.pytest_cmdline_parse(\nImportError while loading conftest '/tmp/work/tests/conftest.py'.\ntests/conftest.py:6: in <module>\n    pytest.fixture(autouse=True)(httpbin_ca_bundle)\nE   ValueError: fixture is being applied more than once to the same function\n"
+          "profile": "pytest32",
+          "control": "pass",
+          "diagnostic": "",
+          "base": "fail"
         }
       ],
-      "profile": null,
+      "profile": "pytest32",
       "fixtures": [],
-      "baseline_ids": [],
-      "control_ids": [],
-      "attempts": []
+      "baseline_ids": [
+        "tests/test_downloads.py::TestDownloadUtils::test_unique_filename[AAAAAAAAAAAAAAAAAAAA-0-AAAAAAAAAA]",
+        "tests/test_downloads.py::TestDownloadUtils::test_unique_filename[AAAAAAAAAAAAAAAAAAAA-1-AAAAAAAA-1]",
+        "tests/test_downloads.py::TestDownloadUtils::test_unique_filename[AAAAAAAAAAAAAAAAAAAA-10-AAAAAAA-10]",
+        "tests/test_downloads.py::TestDownloadUtils::test_unique_filename[AAAAAAAAAAAAAAAAAAAA.txt-0-AAAAAA.txt]",
+        "tests/test_downloads.py::TestDownloadUtils::test_unique_filename[AAAAAAAAAAAAAAAAAAAA.txt-1-AAAA.txt-1]",
+        "tests/test_downloads.py::TestDownloadUtils::test_unique_filename[foo.AAAAAAAAAAAAAAAAAAAA-0-foo.AAAAAA]",
+        "tests/test_downloads.py::TestDownloadUtils::test_unique_filename[foo.AAAAAAAAAAAAAAAAAAAA-1-foo.AAAA-1]",
+        "tests/test_downloads.py::TestDownloadUtils::test_unique_filename[foo.AAAAAAAAAAAAAAAAAAAA-10-foo.AAA-10]",
+        "tests/test_downloads.py::TestDownloadUtils::test_unique_filename[foo.bar-0-foo.bar]",
+        "tests/test_downloads.py::TestDownloadUtils::test_unique_filename[foo.bar-1-foo.bar-1]",
+        "tests/test_downloads.py::TestDownloadUtils::test_unique_filename[foo.bar-10-foo.bar-10]"
+      ],
+      "control_ids": [
+        "tests/test_downloads.py::TestDownloadUtils::test_unique_filename[AAAAAAAAAAAAAAAAAAAA-0-AAAAAAAAAA]",
+        "tests/test_downloads.py::TestDownloadUtils::test_unique_filename[AAAAAAAAAAAAAAAAAAAA-1-AAAAAAAA-1]",
+        "tests/test_downloads.py::TestDownloadUtils::test_unique_filename[AAAAAAAAAAAAAAAAAAAA-10-AAAAAAA-10]",
+        "tests/test_downloads.py::TestDownloadUtils::test_unique_filename[AAAAAAAAAAAAAAAAAAAA.txt-0-AAAAAA.txt]",
+        "tests/test_downloads.py::TestDownloadUtils::test_unique_filename[AAAAAAAAAAAAAAAAAAAA.txt-1-AAAA.txt-1]",
+        "tests/test_downloads.py::TestDownloadUtils::test_unique_filename[foo.AAAAAAAAAAAAAAAAAAAA-0-foo.AAAAAA]",
+        "tests/test_downloads.py::TestDownloadUtils::test_unique_filename[foo.AAAAAAAAAAAAAAAAAAAA-1-foo.AAAA-1]",
+        "tests/test_downloads.py::TestDownloadUtils::test_unique_filename[foo.AAAAAAAAAAAAAAAAAAAA-10-foo.AAA-10]",
+        "tests/test_downloads.py::TestDownloadUtils::test_unique_filename[foo.bar-0-foo.bar]",
+        "tests/test_downloads.py::TestDownloadUtils::test_unique_filename[foo.bar-1-foo.bar-1]",
+        "tests/test_downloads.py::TestDownloadUtils::test_unique_filename[foo.bar-10-foo.bar-10]"
+      ],
+      "attempts": [
+        {
+          "ids": [
+            "tests/test_downloads.py::TestDownloadUtils::test_unique_filename[AAAAAAAAAAAAAAAAAAAA-0-AAAAAAAAAA]",
+            "tests/test_downloads.py::TestDownloadUtils::test_unique_filename[AAAAAAAAAAAAAAAAAAAA-1-AAAAAAAA-1]",
+            "tests/test_downloads.py::TestDownloadUtils::test_unique_filename[AAAAAAAAAAAAAAAAAAAA-10-AAAAAAA-10]",
+            "tests/test_downloads.py::TestDownloadUtils::test_unique_filename[AAAAAAAAAAAAAAAAAAAA.txt-0-AAAAAA.txt]",
+            "tests/test_downloads.py::TestDownloadUtils::test_unique_filename[AAAAAAAAAAAAAAAAAAAA.txt-1-AAAA.txt-1]",
+            "tests/test_downloads.py::TestDownloadUtils::test_unique_filename[foo.AAAAAAAAAAAAAAAAAAAA-0-foo.AAAAAA]",
+            "tests/test_downloads.py::TestDownloadUtils::test_unique_filename[foo.AAAAAAAAAAAAAAAAAAAA-1-foo.AAAA-1]",
+            "tests/test_downloads.py::TestDownloadUtils::test_unique_filename[foo.AAAAAAAAAAAAAAAAAAAA-10-foo.AAA-10]",
+            "tests/test_downloads.py::TestDownloadUtils::test_unique_filename[foo.bar-0-foo.bar]",
+            "tests/test_downloads.py::TestDownloadUtils::test_unique_filename[foo.bar-1-foo.bar-1]",
+            "tests/test_downloads.py::TestDownloadUtils::test_unique_filename[foo.bar-10-foo.bar-10]"
+          ],
+          "files": [
+            "httpie/downloads.py"
+          ],
+          "status": "pass"
+        }
+      ]
     },
     "fastapi/3": {
       "status": "verified",
@@ -2722,17 +2751,17 @@
         {
           "profile": "default",
           "control": "blocked",
-          "diagnostic": "io-0.21.2, mock-3.11.1\nasyncio: mode=strict\ncollecting ... collected 0 items / 1 error\n\n==================================== ERRORS ====================================\n__________ ERROR collecting tests/test_additional_responses_router.py __________\ntests/test_additional_responses_router.py:1: in <module>\n    from fastapi import APIRouter, FastAPI\nfastapi/__init__.py:7: in <module>\n    from .applications import FastAPI\nfastapi/applications.py:3: in <module>\n    from fastapi import routing\nfastapi/routing.py:6: in <module>\n    from fastapi import params\nfastapi/params.py:14: in <module>\n    class Param(Schema):\nE   TypeError: cannot create 'cython_function_or_method' instances\n=============================== 1 error in 0.06s ===============================\nERROR: not found: /tmp/work/tests/test_additional_responses_router.py::test_openapi_schema\n(no name '/tmp/work/tests/test_additional_responses_router.py::test_openapi_schema' in any of [<Module test_additional_responses_router.py>])\n\n"
+          "diagnostic": "io-0.21.2, mock-3.11.1\nasyncio: mode=strict\ncollecting ... ERROR: not found: /tmp/work/tests/test_additional_responses_router.py::test_openapi_schema\n(no name '/tmp/work/tests/test_additional_responses_router.py::test_openapi_schema' in any of [<Module test_additional_responses_router.py>])\n\ncollected 0 items / 1 error\n\n==================================== ERRORS ====================================\n__________ ERROR collecting tests/test_additional_responses_router.py __________\ntests/test_additional_responses_router.py:1: in <module>\n    from fastapi import APIRouter, FastAPI\nfastapi/__init__.py:7: in <module>\n    from .applications import FastAPI\nfastapi/applications.py:3: in <module>\n    from fastapi import routing\nfastapi/routing.py:6: in <module>\n    from fastapi import params\nfastapi/params.py:14: in <module>\n    class Param(Schema):\nE   TypeError: cannot create 'cython_function_or_method' instances\n=============================== 1 error in 0.06s ===============================\n"
         },
         {
           "profile": "fa13",
           "control": "blocked",
-          "diagnostic": "io-0.21.2, mock-3.11.1\nasyncio: mode=strict\ncollecting ... collected 0 items / 1 error\n\n==================================== ERRORS ====================================\n__________ ERROR collecting tests/test_additional_responses_router.py __________\ntests/test_additional_responses_router.py:1: in <module>\n    from fastapi import APIRouter, FastAPI\nfastapi/__init__.py:7: in <module>\n    from .applications import FastAPI\nfastapi/applications.py:3: in <module>\n    from fastapi import routing\nfastapi/routing.py:6: in <module>\n    from fastapi import params\nfastapi/params.py:14: in <module>\n    class Param(Schema):\nE   TypeError: cannot create 'cython_function_or_method' instances\n=============================== 1 error in 0.07s ===============================\nERROR: not found: /tmp/work/tests/test_additional_responses_router.py::test_openapi_schema\n(no name '/tmp/work/tests/test_additional_responses_router.py::test_openapi_schema' in any of [<Module test_additional_responses_router.py>])\n\n"
+          "diagnostic": "io-0.21.2, mock-3.11.1\nasyncio: mode=strict\ncollecting ... ERROR: not found: /tmp/work/tests/test_additional_responses_router.py::test_openapi_schema\n(no name '/tmp/work/tests/test_additional_responses_router.py::test_openapi_schema' in any of [<Module test_additional_responses_router.py>])\n\ncollected 0 items / 1 error\n\n==================================== ERRORS ====================================\n__________ ERROR collecting tests/test_additional_responses_router.py __________\ntests/test_additional_responses_router.py:1: in <module>\n    from fastapi import APIRouter, FastAPI\nfastapi/__init__.py:7: in <module>\n    from .applications import FastAPI\nfastapi/applications.py:3: in <module>\n    from fastapi import routing\nfastapi/routing.py:6: in <module>\n    from fastapi import params\nfastapi/params.py:14: in <module>\n    class Param(Schema):\nE   TypeError: cannot create 'cython_function_or_method' instances\n=============================== 1 error in 0.06s ===============================\n"
         },
         {
           "profile": "forms",
           "control": "blocked",
-          "diagnostic": "io-0.21.2, mock-3.11.1\nasyncio: mode=strict\ncollecting ... collected 0 items / 1 error\n\n==================================== ERRORS ====================================\n__________ ERROR collecting tests/test_additional_responses_router.py __________\ntests/test_additional_responses_router.py:1: in <module>\n    from fastapi import APIRouter, FastAPI\nfastapi/__init__.py:7: in <module>\n    from .applications import FastAPI\nfastapi/applications.py:3: in <module>\n    from fastapi import routing\nfastapi/routing.py:6: in <module>\n    from fastapi import params\nfastapi/params.py:14: in <module>\n    class Param(Schema):\nE   TypeError: cannot create 'cython_function_or_method' instances\n=============================== 1 error in 0.06s ===============================\nERROR: not found: /tmp/work/tests/test_additional_responses_router.py::test_openapi_schema\n(no name '/tmp/work/tests/test_additional_responses_router.py::test_openapi_schema' in any of [<Module test_additional_responses_router.py>])\n\n"
+          "diagnostic": "io-0.21.2, mock-3.11.1\nasyncio: mode=strict\ncollecting ... ERROR: not found: /tmp/work/tests/test_additional_responses_router.py::test_openapi_schema\n(no name '/tmp/work/tests/test_additional_responses_router.py::test_openapi_schema' in any of [<Module test_additional_responses_router.py>])\n\ncollected 0 items / 1 error\n\n==================================== ERRORS ====================================\n__________ ERROR collecting tests/test_additional_responses_router.py __________\ntests/test_additional_responses_router.py:1: in <module>\n    from fastapi import APIRouter, FastAPI\nfastapi/__init__.py:7: in <module>\n    from .applications import FastAPI\nfastapi/applications.py:3: in <module>\n    from fastapi import routing\nfastapi/routing.py:6: in <module>\n    from fastapi import params\nfastapi/params.py:14: in <module>\n    class Param(Schema):\nE   TypeError: cannot create 'cython_function_or_method' instances\n=============================== 1 error in 0.06s ===============================\n"
         },
         {
           "profile": "fa32",
@@ -2837,12 +2866,12 @@
         {
           "profile": "fa32",
           "control": "fail",
-          "diagnostic": "l__\n    await route(scope, receive, send)\n/opt/fa32/starlette/routing.py:208: in __call__\n    await self.app(scope, receive, send)\n/opt/fa32/starlette/routing.py:43: in app\n    response = await run_in_threadpool(func, request)\n/opt/fa32/starlette/concurrency.py:25: in run_in_threadpool\n    return await loop.run_in_executor(None, func, *args)\n/usr/local/lib/python3.8/concurrent/futures/thread.py:57: in run\n    result = self.fn(*self.args, **self.kwargs)\nfastapi/applications.py:83: in <lambda>\n    lambda req: JSONResponse(self.openapi()),\nfastapi/applications.py:69: in openapi\n    self.openapi_schema = get_openapi(\nfastapi/openapi/utils.py:227: in get_openapi\n    flat_models = get_flat_models_from_routes(routes)\nfastapi/utils.py:33: in get_flat_models_from_routes\n    flat_models = get_flat_models_from_fields(\nE   TypeError: get_flat_models_from_fields() missing 1 required positional argument: 'known_models'\n============================== 1 failed in 0.16s ===============================\n"
+          "diagnostic": "l__\n    await route(scope, receive, send)\n/opt/fa32/starlette/routing.py:208: in __call__\n    await self.app(scope, receive, send)\n/opt/fa32/starlette/routing.py:43: in app\n    response = await run_in_threadpool(func, request)\n/opt/fa32/starlette/concurrency.py:25: in run_in_threadpool\n    return await loop.run_in_executor(None, func, *args)\n/usr/local/lib/python3.8/concurrent/futures/thread.py:57: in run\n    result = self.fn(*self.args, **self.kwargs)\nfastapi/applications.py:83: in <lambda>\n    lambda req: JSONResponse(self.openapi()),\nfastapi/applications.py:69: in openapi\n    self.openapi_schema = get_openapi(\nfastapi/openapi/utils.py:227: in get_openapi\n    flat_models = get_flat_models_from_routes(routes)\nfastapi/utils.py:33: in get_flat_models_from_routes\n    flat_models = get_flat_models_from_fields(\nE   TypeError: get_flat_models_from_fields() missing 1 required positional argument: 'known_models'\n============================== 1 failed in 0.15s ===============================\n"
         },
         {
           "profile": "fa30",
           "control": "fail",
-          "diagnostic": "l__\n    await route(scope, receive, send)\n/opt/fa30/starlette/routing.py:208: in __call__\n    await self.app(scope, receive, send)\n/opt/fa30/starlette/routing.py:43: in app\n    response = await run_in_threadpool(func, request)\n/opt/fa30/starlette/concurrency.py:25: in run_in_threadpool\n    return await loop.run_in_executor(None, func, *args)\n/usr/local/lib/python3.8/concurrent/futures/thread.py:57: in run\n    result = self.fn(*self.args, **self.kwargs)\nfastapi/applications.py:83: in <lambda>\n    lambda req: JSONResponse(self.openapi()),\nfastapi/applications.py:69: in openapi\n    self.openapi_schema = get_openapi(\nfastapi/openapi/utils.py:227: in get_openapi\n    flat_models = get_flat_models_from_routes(routes)\nfastapi/utils.py:33: in get_flat_models_from_routes\n    flat_models = get_flat_models_from_fields(\nE   TypeError: get_flat_models_from_fields() missing 1 required positional argument: 'known_models'\n============================== 1 failed in 0.16s ===============================\n"
+          "diagnostic": "l__\n    await route(scope, receive, send)\n/opt/fa30/starlette/routing.py:208: in __call__\n    await self.app(scope, receive, send)\n/opt/fa30/starlette/routing.py:43: in app\n    response = await run_in_threadpool(func, request)\n/opt/fa30/starlette/concurrency.py:25: in run_in_threadpool\n    return await loop.run_in_executor(None, func, *args)\n/usr/local/lib/python3.8/concurrent/futures/thread.py:57: in run\n    result = self.fn(*self.args, **self.kwargs)\nfastapi/applications.py:83: in <lambda>\n    lambda req: JSONResponse(self.openapi()),\nfastapi/applications.py:69: in openapi\n    self.openapi_schema = get_openapi(\nfastapi/openapi/utils.py:227: in get_openapi\n    flat_models = get_flat_models_from_routes(routes)\nfastapi/utils.py:33: in get_flat_models_from_routes\n    flat_models = get_flat_models_from_fields(\nE   TypeError: get_flat_models_from_fields() missing 1 required positional argument: 'known_models'\n============================== 1 failed in 0.15s ===============================\n"
         },
         {
           "profile": "fa18",
@@ -3140,7 +3169,7 @@
         {
           "profile": "default",
           "control": "blocked",
-          "diagnostic": "io: mode=strict\ncollecting ... collected 0 items / 1 error\n\n==================================== ERRORS ====================================\n_______________ ERROR collecting tests/keras/layers/core_test.py _______________\ntests/keras/layers/core_test.py:5: in <module>\n    from keras import backend as K\nkeras/__init__.py:5: in <module>\n    from . import applications\nkeras/applications/__init__.py:13: in <module>\n    keras_applications.set_keras_submodules(\nE   AttributeError: module 'keras_applications' has no attribute 'set_keras_submodules'\n------------------------------- Captured stderr --------------------------------\nUsing TensorFlow backend.\n========================= 7 warnings, 1 error in 2.85s =========================\nERROR: not found: /tmp/work/tests/keras/layers/core_test.py::test_sequential_as_downstream_of_masking_layer\n(no name '/tmp/work/tests/keras/layers/core_test.py::test_sequential_as_downstream_of_masking_layer' in any of [<Module tests/keras/layers/core_test.py>])\n\n"
+          "diagnostic": "io: mode=strict\ncollecting ... collected 0 items / 1 error\n\n==================================== ERRORS ====================================\n_______________ ERROR collecting tests/keras/layers/core_test.py _______________\ntests/keras/layers/core_test.py:5: in <module>\n    from keras import backend as K\nkeras/__init__.py:5: in <module>\n    from . import applications\nkeras/applications/__init__.py:13: in <module>\n    keras_applications.set_keras_submodules(\nE   AttributeError: module 'keras_applications' has no attribute 'set_keras_submodules'\n------------------------------- Captured stderr --------------------------------\nUsing TensorFlow backend.\n========================= 7 warnings, 1 error in 2.28s =========================\nERROR: not found: /tmp/work/tests/keras/layers/core_test.py::test_sequential_as_downstream_of_masking_layer\n(no name '/tmp/work/tests/keras/layers/core_test.py::test_sequential_as_downstream_of_masking_layer' in any of [<Module tests/keras/layers/core_test.py>])\n\n"
         },
         {
           "profile": "legacykeras",
@@ -3215,7 +3244,7 @@
         {
           "profile": "default",
           "control": "blocked",
-          "diagnostic": "ecting ... collected 0 items / 1 error\n\n==================================== ERRORS ====================================\n________________ ERROR collecting tests/keras/test_callbacks.py ________________\ntests/keras/test_callbacks.py:9: in <module>\n    from keras import optimizers\nkeras/__init__.py:5: in <module>\n    from . import applications\nkeras/applications/__init__.py:13: in <module>\n    keras_applications.set_keras_submodules(\nE   AttributeError: module 'keras_applications' has no attribute 'set_keras_submodules'\n------------------------------- Captured stderr --------------------------------\nUsing TensorFlow backend.\n========================= 7 warnings, 1 error in 2.87s =========================\nERROR: not found: /tmp/work/tests/keras/test_callbacks.py::test_EarlyStopping_final_weights_when_restoring_model_weights\n(no name '/tmp/work/tests/keras/test_callbacks.py::test_EarlyStopping_final_weights_when_restoring_model_weights' in any of [<Module tests/keras/test_callbacks.py>])\n\n"
+          "diagnostic": "ecting ... collected 0 items / 1 error\n\n==================================== ERRORS ====================================\n________________ ERROR collecting tests/keras/test_callbacks.py ________________\ntests/keras/test_callbacks.py:9: in <module>\n    from keras import optimizers\nkeras/__init__.py:5: in <module>\n    from . import applications\nkeras/applications/__init__.py:13: in <module>\n    keras_applications.set_keras_submodules(\nE   AttributeError: module 'keras_applications' has no attribute 'set_keras_submodules'\n------------------------------- Captured stderr --------------------------------\nUsing TensorFlow backend.\n========================= 7 warnings, 1 error in 2.44s =========================\nERROR: not found: /tmp/work/tests/keras/test_callbacks.py::test_EarlyStopping_final_weights_when_restoring_model_weights\n(no name '/tmp/work/tests/keras/test_callbacks.py::test_EarlyStopping_final_weights_when_restoring_model_weights' in any of [<Module tests/keras/test_callbacks.py>])\n\n"
         },
         {
           "profile": "legacykeras",
@@ -3915,7 +3944,7 @@
         {
           "profile": "default",
           "control": "blocked",
-          "diagnostic": ": mode=strict\ncollecting ... ERROR: not found: /tmp/work/tests/keras/test_sequential_model.py::test_nested_sequential_deferred_build\n(no name '/tmp/work/tests/keras/test_sequential_model.py::test_nested_sequential_deferred_build' in any of [<Module tests/keras/test_sequential_model.py>])\n\ncollected 0 items / 1 error\n\n==================================== ERRORS ====================================\n____________ ERROR collecting tests/keras/test_sequential_model.py _____________\ntests/keras/test_sequential_model.py:8: in <module>\n    from keras import backend as K\nkeras/__init__.py:5: in <module>\n    from . import applications\nkeras/applications/__init__.py:13: in <module>\n    keras_applications.set_keras_submodules(\nE   AttributeError: module 'keras_applications' has no attribute 'set_keras_submodules'\n------------------------------- Captured stderr --------------------------------\nUsing TensorFlow backend.\n========================= 6 warnings, 1 error in 1.86s =========================\n"
+          "diagnostic": ": mode=strict\ncollecting ... collected 0 items / 1 error\n\n==================================== ERRORS ====================================\n____________ ERROR collecting tests/keras/test_sequential_model.py _____________\ntests/keras/test_sequential_model.py:8: in <module>\n    from keras import backend as K\nkeras/__init__.py:5: in <module>\n    from . import applications\nkeras/applications/__init__.py:13: in <module>\n    keras_applications.set_keras_submodules(\nE   AttributeError: module 'keras_applications' has no attribute 'set_keras_submodules'\n------------------------------- Captured stderr --------------------------------\nUsing TensorFlow backend.\n========================= 6 warnings, 1 error in 1.93s =========================\nERROR: not found: /tmp/work/tests/keras/test_sequential_model.py::test_nested_sequential_deferred_build\n(no name '/tmp/work/tests/keras/test_sequential_model.py::test_nested_sequential_deferred_build' in any of [<Module tests/keras/test_sequential_model.py>])\n\n"
         },
         {
           "profile": "legacykeras",
@@ -4050,8 +4079,8 @@
       ]
     },
     "keras/17": {
-      "status": "baseline_blocked",
-      "base": "pass",
+      "status": "verified",
+      "base": "fail",
       "control": "pass",
       "selectors": [
         "tests/keras/metrics_test.py::test_sparse_categorical_accuracy_correctness"
@@ -4061,7 +4090,7 @@
           "profile": "default",
           "control": "pass",
           "diagnostic": "",
-          "base": "pass"
+          "base": "fail"
         }
       ],
       "profile": "default",
@@ -4072,7 +4101,17 @@
       "control_ids": [
         "tests/keras/metrics_test.py::test_sparse_categorical_accuracy_correctness"
       ],
-      "attempts": []
+      "attempts": [
+        {
+          "ids": [
+            "tests/keras/metrics_test.py::test_sparse_categorical_accuracy_correctness"
+          ],
+          "files": [
+            "keras/metrics.py"
+          ],
+          "status": "pass"
+        }
+      ]
     },
     "keras/19": {
       "status": "verified",
