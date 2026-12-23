@@ -75,6 +75,7 @@ def test_green_suite_generated_example(monkeypatch):
 
 def test_history_and_job_local_headers():
     c = TestClient(api.app)
+    assert "trialPanel" in c.get("/").text
     for path in ["/jobs/random", "/history", "/history/random"]:
         assert c.get(path).status_code == 422
     assert c.get("/history", headers={"x-pilot": "local"}).json() == []

@@ -40,7 +40,7 @@ Give RepoPilot a public GitHub issue URL, or a repository URL and a reproducible
 
 The first proposals matched the maintainer file in 102 cases. Final passing edits matched it in 103. The agent receives a regression excerpt and failure output, which can include paths. These are known single-hunk Python cases. Full suites and unseen issues remain unmeasured.
 
-[Review the edits](https://charanneelam123-dot.github.io/RepoPilot/#trialPanel) | [Method and limits](BENCHMARK.md#repository-discovery)
+[Review the edits](https://charanneelam123-dot.github.io/RepoPilot/desk.html#trialPanel) | [Method and limits](BENCHMARK.md#repository-discovery)
 
 For a separate live loop, run `python -m bench.autopilot /path/to/public-checkout "Describe the bug" tests/test_module.py::test_name` from RepoPilot. This requires a signed-in Codex CLI and a compatible Docker image tagged `history` with the project's dependencies. Use public, non-sensitive inputs only. Selected files and logs go to the model. The command runs a baseline and up to three model repairs in a temporary copy and prints a JSON report. It leaves the checkout unchanged.
 

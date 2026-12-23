@@ -35,7 +35,7 @@ class Approval(BaseModel):
 
 @app.get("/")
 def home():
-    return FileResponse(Path(__file__).parents[1] / "docs" / "index.html")
+    return FileResponse(Path(__file__).parents[1] / "docs" / "desk.html")
 
 
 @app.get("/walkthrough.mp4")

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RepoPilot — repair desk</title>
+<meta name="description" content="Run a Python repair in your browser and compare two generations of repairs on historical bugs across 17 GitHub projects.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header><nav><a class="brand" href="./"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#2445da"/><path d="M11 10v17M11 22c0-7 13-1 13-12" stroke="white" stroke-width="2.5" fill="none"/><g fill="white"><circle cx="11" cy="10" r="3"/><circle cx="11" cy="26" r="3"/><circle cx="24" cy="10" r="3"/></g></svg>RepoPilot</a>
+<div class="links"><a href="#lab">Repair desk</a><a href="#results">Benchmark</a><a href="https://github.com/charanneelam123-dot/RepoPilot" class="git">GitHub ↗</a></div>
+</nav></header>
+<main>
+<section class="intro"><div><div class="eyebrow"><i></i> SOFTWARE REPAIR LAB &nbsp; / &nbsp; CHARAN NEELAM</div>
+<h1>Can the fix survive<br>the <em>tests?</em></h1>
+<p>Trace a failing case from the original code to a proposed patch. Check the evidence before deciding what to ship.</p>
+<div class="links"><a class="primary" href="#lab">Try a repair &nbsp; ↓</a><a href="walkthrough.mp4">Watch the walkthrough ↗</a></div></div>
+<div class="trace"><div class="bar"><b>Execution path</b><span id="mode">BROWSER</span></div>
+<svg viewBox="0 0 420 192" role="img" aria-label="Two branches show failure on the original and verification of the patch">
+<defs><pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".9" fill="#c4cbd7"/></pattern></defs>
+<rect width="100%" height="100%" fill="url(#dots)"/>
+<g stroke-width="3" fill="none"><path d="M32 72H385" stroke="#acb6cb"/><path id="route" d="M32 72H91C151 72 110 144 180 144H255C325 144 288 72 352 72H385" stroke="#2445da"/></g>
+<g fill="white" stroke-width="3" stroke="#2445da"><circle cx="42" cy="72" r="7"/><circle cx="208" cy="144" r="7"/><circle cx="377" cy="72" r="7"/></g>
+<circle cx="208" cy="72" r="10" fill="#c34b2e"/><path d="M204 68l8 8m-8 0 8-8" stroke="white" stroke-width="2"/>
+<g text-anchor="middle"><text x="42" y="48">Issue</text><text x="208" y="48">Failure</text><text x="208" y="175">Patch</text><text x="377" y="48">Review</text></g>
+<circle r="5" fill="#2445da"><animateMotion dur="6s" repeatCount="indefinite"><mpath href="#route"/></animateMotion></circle></svg>
+<div class="bar"><span>01 / 03</span><span>HUMAN APPROVAL REQUIRED</span></div></div></section>
+<section id="lab"><div class="sectionhead"><h2>Repair desk</h2><span class="tag" id="runtime">PYTHON · WEB WORKER</span></div>
+<div class="desk"><aside>
+<form id="job"><div id="sample"><label for="example">Choose a case</label><select id="example"><option value="0">01 &nbsp; Incorrect sum</option><option value="1">02 &nbsp; Shell command match</option><option value="2">03 &nbsp; Numeric input</option></select><p id="issue"></p><small id="details"></small></div>
+<div hidden id="local"><label>GitHub repository or issue URL<input type="url" name="url" placeholder="https://github.com/org/repo"></label><label>Issue (optional with issue URL)<textarea name="issue" maxlength="2000" placeholder="add(2,3) == 5"></textarea></label>
+<label>Local model<select name="model"><option value="">Server default</option><option value="qwen2.5-coder:14b">Qwen2.5-Coder 14B</option><option value="qwen2.5-coder:7b">Qwen2.5-Coder 7B</option><option value="qwen2.5-coder:3b">Qwen2.5-Coder 3B</option><option value="llama3.2">Llama 3.2</option></select></label></div>
+<button id="go">Run repair &nbsp; →</button></form>
+<ol id="steps"><li>Load source</li><li>Reproduce failure</li><li>Apply candidate</li><li>Verify &amp; review</li></ol>
+<div id="history" hidden><label>Run history<select id="saved"><option>Previous reports</option></select></label></div>
+</aside>
+<article><div class="bar"><b id="filename">calc.py</b><span id="phase">READY</span></div>
+<pre id="code"></pre>
+<div id="evidence"><h3>Test evidence</h3><div id="output" aria-live="polite">Start a run to compare the original and patched code.</div></div>
+<div id="approval" hidden><label>Review key<input id="key" type="password" autocomplete="off"></label><button id="approve">Approve and open draft PR</button></div>
+</article></div>
+<p class="note" id="note">The browser runs packaged Python cases in a disposable Pyodide worker. The first uses a recorded Qwen proposal. The other two use reference edits for illustration. No repository is modified.</p>
+</section>
+<section id="results"><div class="sectionhead"><h2>How the repairs compare</h2><a href="https://github.com/charanneelam123-dot/RepoPilot/blob/main/BENCHMARK.md">Methodology ↗</a></div>
+<section id="final-results">
+<h3>Latest evaluation · 12 projects</h3>
+<p><strong>101 of 105 bugs passed strict verification (96.2%).</strong> Two more patches restored imports. The remaining 2 cases passed before repair.</p>
+<p>The model selected files and wrote the patches. The final run includes retries and human updates to the test environments.</p>
+<p><a href="https://github.com/charanneelam123-dot/RepoPilot/actions/runs/51064166750">Docker run ↗</a> · <a href="assets/fresh.json">Case evidence</a></p>
+</section>
+<div id="trialPanel" hidden>
+<h3>Earlier development set · 17 projects</h3>
+<p id="trialScore"></p>
+<p id="trialSources"></p>
+<p>GPT-6.3 Astra searches a Python repository using a regression excerpt and failure output. It selects the file and writes the patch without a supplied target or repair rules.</p>
+<p>Docker checks the same named tests on the original code, maintainer fix and model patch. A different file can pass. These public development cases do not measure unseen bugs or full-suite correctness.</p>
+<details><summary>Inspect all 105 cases</summary>
+<div class="filters"><select id="trialFilter" aria-label="Filter by test result"><option value="">All results</option><option value="verified">Passed</option><option value="unresolved">Unresolved</option><option value="blocked">Blocked</option></select><a id="trialRun">Docker logs ↗</a></div>
+<div id="trialList"></div></details>
+<h3>Syntax-tree comparison</h3>
+</div>
+<p>105 historical bugs · 17 GitHub projects · 4 local models. Each received the affected lines. Compare Qwen 14B, 7B and 3B on identical test-guided prompts. Fallback rows replay smaller models in descending size after invalid or unchanged edits. The original round only included Qwen 3B and Llama. A match means the patched file has the same Python syntax tree as the maintainer’s fix. It does not establish that the full test suite passes.</p>
+<div class="versions" role="group" aria-label="Evaluation mode">
+<button data-version="base">Original</button>
+<button data-version="raw">Test-guided model</button>
+<button data-version="hybrid" aria-pressed="true">Model + rules</button>
+</div>
+<p id="protocol" aria-live="polite"></p>
+<div id="summary"></div>
+<div class="filters"><input type="search" id="query" placeholder="Search by project or file" aria-label="Search cases"><select id="modelFilter" aria-label="Filter by model"><option value="">All models</option></select><select id="outcome" aria-label="Filter by outcome"><option value="">All outcomes</option></select><span id="count"></span></div>
+<div class="table"><table><thead><tr><th>Bug</th><th>Model</th><th>Patch result</th><th>Time</th><th>Evidence</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="note">Times cover local generation and retries. Select a prediction for the exact proposed change. Open a bug ID for its BugsInPy record or a commit for the upstream change.</p></section>
+<footer>Built by Charan Neelam <a href="https://charanneelam123-dot.github.io/">Portfolio ↗</a></footer>
+</main><script src="assets/app.js"></script></body></html>
