@@ -1,6 +1,18 @@
 # RepoPilot
 
-## Final evaluation · 105 additional bugs across 12 projects
+[![Repair checks](https://github.com/charanneelam123-dot/RepoPilot/actions/workflows/ci.yml/badge.svg)](https://github.com/charanneelam123-dot/RepoPilot/actions/workflows/ci.yml)
+
+[Try the interactive demo](https://charanneelam123-dot.github.io/RepoPilot/) | [Watch the walkthrough](https://charanneelam123-dot.github.io/RepoPilot/walkthrough.mp4) | [Benchmark history](BENCHMARK.md) | [Architecture](ARCHITECTURE.md)
+
+[![101 verified repairs from 105 cases across 12 projects](docs/assets/replay.svg)](https://charanneelam123-dot.github.io/RepoPilot/#results)
+
+Give RepoPilot a public GitHub issue URL, or a repository URL and a reproducible Python bug. It runs the original tests first. If they fail, a local language model proposes edits. You can inspect the diff, compare test output and decide whether to open a draft pull request.
+
+**[Follow a real Scrapy repair](CASE_STUDY.md)** · [Inspect the 105 cases](https://charanneelam123-dot.github.io/RepoPilot/#results)
+
+## Latest benchmark · 12 Python projects
+
+The benchmark uses recorded model patches and pinned test environments. The browser demo illustrates the workflow. Run the local service to investigate your own issue.
 
 **101/105 (96.2%) passed strict verification.** Across those 101 cases, the same 215 test IDs ran on the failing originals, passing maintainer controls and passing AI patches. Two additional repairs restored imports. They receive no strict credit because the original tests could not be collected.
 
@@ -15,7 +27,7 @@ The [earlier run](https://github.com/charanneelam123-dot/RepoPilot/actions/runs/
 
 The initial three-round evaluation scored [80/105](https://github.com/charanneelam123-dot/RepoPilot/actions/runs/50773969238). The final result includes subsequent environment work and model retries. GPT-6.3 Astra selected files and generated edits using repository search, public tests and failure logs. No per-bug repair rules supplied patches. People updated the harness and restarted interrupted runs. The cases were new to this evaluation, with unknown training exposure. These results cover the named tests only.
 
-## Follow-up on 105 additional bugs
+## Earlier benchmark · second set of 105 bugs
 
 [Docker run 50714255008](https://github.com/charanneelam123-dot/RepoPilot/actions/runs/50714255008) · [Case evidence](docs/assets/followup.json) · [Frozen manifest](bench/holdout.json)
 
@@ -26,15 +38,7 @@ Five cases remain outside the strict score. YouTube-dl/38, YouTube-dl/40 and Scr
 The first frozen evaluation produced 80/105. Later rounds used corrected dependencies and fixtures, more model retries and coordinated multi-file edits. Humans adjusted the harness and restarted runs. The model selected files and generated patches without rule-based fixes. This is development on a previously held-out set, not an untouched first-pass score. Training exposure is unknown.
 
 
-[![Repair checks](https://github.com/charanneelam123-dot/RepoPilot/actions/workflows/ci.yml/badge.svg)](https://github.com/charanneelam123-dot/RepoPilot/actions/workflows/ci.yml)
-
-[Try the interactive demo](https://charanneelam123-dot.github.io/RepoPilot/) | [Watch the walkthrough](https://charanneelam123-dot.github.io/RepoPilot/walkthrough.mp4) | [105-bug study](BENCHMARK.md) | [Architecture](ARCHITECTURE.md)
-
-![RepoPilot repair desk with the original failure and a proposed patch](docs/assets/preview.png)
-
-Give RepoPilot a public GitHub issue URL, or a repository URL and a reproducible Python bug. It runs the original tests first. If they fail, a local language model proposes edits. You can inspect the diff, compare test output and decide whether to open a draft pull request.
-
-## What improved on 105 BugsInPy cases
+## Original benchmark · first set of 105 bugs
 
 **105/105 named regression cases passed after repository search, without repair rules.** GPT-6.3 Astra selected the files and generated the edits. The [first run](https://github.com/charanneelam123-dot/RepoPilot/actions/runs/50494081322) passed 103. Two model revisions passed in the [full Docker replay](https://github.com/charanneelam123-dot/RepoPilot/actions/runs/50570549988).
 
