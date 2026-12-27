@@ -10,6 +10,17 @@ Give RepoPilot a public GitHub issue URL, or a repository URL and a reproducible
 
 **[Follow a real Scrapy repair](CASE_STUDY.md)** · [Inspect the 105 cases](https://charanneelam123-dot.github.io/RepoPilot/#results)
 
+## Check the results without Docker
+
+From the repository root, run the following with Python 3.12. No installation or model account is needed.
+
+~~~sh
+python -m bench.audit_replay
+python -m bench.audit_replay --case scrapy/1
+~~~
+
+The checker reads saved evidence and compares test IDs. It does not run the original repositories. [Why four cases stayed out of the score](EVIDENCE.md) · [Contribute](CONTRIBUTING.md) · [Report a bug](https://github.com/charanneelam123-dot/RepoPilot/issues/new/choose)
+
 ## Latest benchmark · 12 Python projects
 
 The benchmark uses recorded model patches and pinned test environments. The browser demo illustrates the workflow. Run the local service to investigate your own issue.
